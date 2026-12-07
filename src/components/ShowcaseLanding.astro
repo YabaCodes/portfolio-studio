@@ -1,5 +1,6 @@
 ---
 import { SHOWCASE_DEMOS } from '../lib/clientLoader';
+import { withBase } from '../lib/paths';
 ---
 
 <div class="min-h-screen px-5 sm:px-10 py-12 font-display-sans" style="background:#0B1120; color:#F8FAFC;">
@@ -22,7 +23,7 @@ import { SHOWCASE_DEMOS } from '../lib/clientLoader';
     <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
       {SHOWCASE_DEMOS.map((demo) => (
         <a
-          href={`/demo/${demo.slug}`}
+          href={withBase(`/demo/${demo.slug}`)}
           class="group rounded-2xl p-6 flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5"
           style="background:#111827; border:1px solid #1F2937;"
         >

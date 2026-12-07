@@ -1,0 +1,74 @@
+name: Verify & Deploy Showcase to GitHub Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Validate & Build All Flagship Themes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Engineer Demo
+        env:
+          CLIENT: _demo-engineer
+        run: npm run build
+
+      - name: Build Manager Demo
+        env:
+          CLIENT: _demo-manager
+        run: npm run build
+
+      - name: Build Student Demo
+        env:
+          CLIENT: _demo-student
+        run: npm run build
+
+      - name: Build Showcase Catalog (GitHub Pages subpath)
+        env:
+          CLIENT: _showcase
+          SITE_URL: https://yabacodes.github.io
+          BASE_PATH: /portfolio-studio
+        run: npm run build
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

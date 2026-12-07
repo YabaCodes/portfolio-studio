@@ -1,5 +1,6 @@
 ---
 import type { PortfolioProfile } from '../schema/profile.schema';
+import { withBase } from '../lib/paths';
 
 interface Props {
   data: PortfolioProfile;
@@ -38,7 +39,7 @@ const primaryEdu = data.education[0];
       <div class="flex items-start gap-4">
         {data.profile.avatarUrl ? (
           <img
-            src={data.profile.avatarUrl}
+            src={withBase(data.profile.avatarUrl)}
             alt={data.profile.name}
             class="w-16 h-16 rounded-2xl object-cover shrink-0"
           />
@@ -72,7 +73,7 @@ const primaryEdu = data.education[0];
       <div class="no-print flex flex-wrap items-center gap-2.5">
         {data.profile.resumeUrl ? (
           <a
-            href={data.profile.resumeUrl}
+            href={withBase(data.profile.resumeUrl)}
             target="_blank"
             rel="noopener noreferrer"
             class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white hover:opacity-90"

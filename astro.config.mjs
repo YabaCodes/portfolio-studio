@@ -9,6 +9,8 @@ const hasClientAssets = clientSlug !== '_showcase' && fs.existsSync(clientAssets
 
 export default defineConfig({
   output: 'static',
+  site: process.env.SITE_URL || undefined,
+  base: process.env.BASE_PATH || '/',
   publicDir: hasClientAssets ? clientAssetsDir : './public',
   vite: {
     plugins: [tailwindcss()],

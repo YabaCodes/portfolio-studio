@@ -1,5 +1,6 @@
 ---
 import type { PortfolioProfile } from '../schema/profile.schema';
+import { withBase } from '../lib/paths';
 
 interface Props {
   data: PortfolioProfile;
@@ -35,7 +36,7 @@ const primaryLink = data.contact.links[0];
         {data.experience.length > 0 && <a href="#experience" class="hover:underline">TRACK RECORD</a>}
         {data.competencies.length > 0 && <a href="#competencies" class="hover:underline">SPECS</a>}
         {data.profile.resumeUrl ? (
-          <a href={data.profile.resumeUrl} target="_blank" rel="noopener noreferrer" style={`color:${accent};`} class="font-semibold hover:underline">
+          <a href={withBase(data.profile.resumeUrl)} target="_blank" rel="noopener noreferrer" style={`color:${accent};`} class="font-semibold hover:underline">
             [ DOWNLOAD CV ]
           </a>
         ) : (
@@ -66,7 +67,7 @@ const primaryLink = data.contact.links[0];
       <div class="flex flex-col sm:flex-row sm:items-start gap-5">
         {data.profile.avatarUrl && (
           <img
-            src={data.profile.avatarUrl}
+            src={withBase(data.profile.avatarUrl)}
             alt={data.profile.name}
             class="w-20 h-20 object-cover shrink-0"
             style={`border:1px solid ${accent};`}
@@ -111,7 +112,7 @@ const primaryLink = data.contact.links[0];
         </a>
         {data.profile.resumeUrl && (
           <a
-            href={data.profile.resumeUrl}
+            href={withBase(data.profile.resumeUrl)}
             target="_blank"
             rel="noopener noreferrer"
             class="px-4 py-2.5 transition-opacity hover:opacity-80"

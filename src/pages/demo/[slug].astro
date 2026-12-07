@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../components/BaseLayout.astro';
 import ThemeRenderer from '../../themes/ThemeRenderer.astro';
+import { withBase } from '../../lib/paths';
 import {
   SHOWCASE_DEMOS,
   isShowcaseMode,
@@ -31,13 +32,13 @@ const { meta, profile } = loadDemoProfile(slug!);
     class="no-print sticky top-0 z-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-display-sans"
     style="background:rgba(15,23,42,0.95); color:#F8FAFC; border-bottom:1px solid rgba(148,163,184,0.22); backdrop-filter:blur(8px);"
   >
-    <a href="/" class="font-semibold hover:underline" style="color:#38BDF8;">
+    <a href={withBase('/')} class="font-semibold hover:underline" style="color:#38BDF8;">
       ← All Templates
     </a>
     <div class="flex flex-wrap items-center gap-1.5">
       {SHOWCASE_DEMOS.map((item) => (
         <a
-          href={`/demo/${item.slug}`}
+          href={withBase(`/demo/${item.slug}`)}
           class="px-2.5 py-1 rounded-md transition-colors"
           style={
             item.slug === slug

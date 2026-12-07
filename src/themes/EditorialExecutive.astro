@@ -1,5 +1,6 @@
 ---
 import type { PortfolioProfile } from '../schema/profile.schema';
+import { withBase } from '../lib/paths';
 
 interface Props {
   data: PortfolioProfile;
@@ -26,7 +27,7 @@ const primaryLink = data.contact.links[0];
         {data.competencies.length > 0 && <a href="#capabilities" class="hover:underline">Capabilities</a>}
         {data.profile.resumeUrl ? (
           <a
-            href={data.profile.resumeUrl}
+            href={withBase(data.profile.resumeUrl)}
             target="_blank"
             rel="noopener noreferrer"
             class="font-semibold hover:underline"

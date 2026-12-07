@@ -4,7 +4,17 @@ Standard operating procedure for deploying your public showcase and managing 10�
 
 ---
 
-## 1. Deploy Your Public Showcase Catalog (One-Time)
+## 0. Instant Preview on GitHub Pages *(Included via GitHub Actions)*
+
+This repo includes `.github/workflows/deploy-pages.yml`:
+- **On every Pull Request:** GitHub Actions automatically validates and builds all 3 demo clients (`_demo-engineer`, `_demo-manager`, `_demo-student`) plus the `_showcase` catalog so you get a green CI check before merging.
+- **On merge to `main`:** Automatically deploys the live showcase to **`https://yabacodes.github.io/portfolio-studio/`** (with subpath routing handled via `BASE_PATH=/portfolio-studio`).
+
+**One-time GitHub setting:** Open **Settings → Pages → Build and deployment → Source** and set it to **GitHub Actions**.
+
+---
+
+## 1. Deploy Your Public Showcase Catalog on Cloudflare Pages *(Optional Custom Domain)*
 
 1. Push `portfolio-studio` to `https://github.com/YabaCodes/portfolio-studio`.
 2. In **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**, select `YabaCodes/portfolio-studio`.
