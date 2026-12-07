@@ -11,7 +11,7 @@ const accent = data.theme.accentColor || '#2563EB';
 const primaryEdu = data.education[0];
 ---
 
-<div class="min-h-screen px-4 sm:px-8 py-6 sm:py-12 font-display-sans" style="background:#F4F5F7; color:#111827;">
+<div data-theme-root class="min-h-screen px-4 sm:px-8 py-6 sm:py-12 font-display-sans" style={`--theme-accent:${accent}; background:#F4F5F7; color:#111827;`}>
   <main class="max-w-5xl mx-auto grid grid-cols-12 gap-4">
     <!-- Hero Bento Tile -->
     <section
@@ -46,7 +46,7 @@ const primaryEdu = data.education[0];
         ) : (
           <div
             class="w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-extrabold shrink-0 text-white"
-            style={`background:${accent};`}
+            style="background:var(--theme-accent);"
           >
             {data.profile.monogram}
           </div>
@@ -55,7 +55,7 @@ const primaryEdu = data.education[0];
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
             {data.profile.name}
           </h1>
-          <p class="text-sm font-semibold" style={`color:${accent};`}>
+          <p class="text-sm font-semibold" style="color:var(--theme-accent);">
             {data.profile.role}
           </p>
           <p class="text-sm sm:text-base leading-relaxed pt-1" style="color:#4B5563;">
@@ -82,12 +82,24 @@ const primaryEdu = data.education[0];
             Download Resume PDF
           </a>
         ) : (
-          <a
-            href={`mailto:${data.contact.email}`}
-            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white hover:opacity-90"
+          <button
+            type="button"
+            data-copy-email={data.contact.email}
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white cursor-pointer hover:opacity-90"
             style="background:#111827;"
           >
-            Email Me
+            Copy Email
+          </button>
+        )}
+        {data.contact.calendarUrl && (
+          <a
+            href={data.contact.calendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white hover:opacity-90"
+            style="background:var(--theme-accent);"
+          >
+            Book Chat ↗
           </a>
         )}
         {data.contact.links.map((l) => (
@@ -109,7 +121,7 @@ const primaryEdu = data.education[0];
       {data.metrics.slice(0, 2).map((m, idx) => (
         <div
           class="rounded-2xl p-5 flex flex-col justify-between text-white"
-          style={idx === 0 ? `background:${accent};` : 'background:#111827;'}
+          style={idx === 0 ? 'background:var(--theme-accent);' : 'background:#111827;'}
         >
           <span class="text-xs opacity-80">{m.label}</span>
           <span class="text-3xl font-extrabold tracking-tight mt-2">{m.value}</span>
@@ -152,7 +164,7 @@ const primaryEdu = data.education[0];
           <h2 class="text-xs font-bold uppercase tracking-wider" style="color:#6B7280;">
             Featured Projects &amp; Builds
           </h2>
-          <span class="text-xs font-semibold" style={`color:${accent};`}>
+          <span class="text-xs font-semibold" style="color:var(--theme-accent);">
             {data.projects.length} Highlighted
           </span>
         </div>
@@ -163,6 +175,15 @@ const primaryEdu = data.education[0];
             style="background:#FFFFFF; border:1px solid #E5E7EB;"
           >
             <div class="space-y-2.5">
+              {p.image && (
+                <img
+                  src={withBase(p.image)}
+                  alt={p.title}
+                  loading="lazy"
+                  class="w-full aspect-video object-cover rounded-xl mb-1"
+                  style="border:1px solid #E5E7EB;"
+                />
+              )}
               <div class="flex items-center justify-between gap-2 text-xs">
                 {p.stage && (
                   <span
@@ -192,7 +213,7 @@ const primaryEdu = data.education[0];
                 </div>
               )}
               {p.links.length > 0 && (
-                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold" style={`color:${accent};`}>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold" style="color:var(--theme-accent);">
                   {p.links.map((l) => (
                     <a href={l.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
                       {l.label} ↗
@@ -220,7 +241,7 @@ const primaryEdu = data.education[0];
           {data.experience.map((e) => (
             <article class="space-y-1">
               <div class="text-sm font-bold">{e.role}</div>
-              <div class="text-xs font-semibold" style={`color:${accent};`}>
+              <div class="text-xs font-semibold" style="color:var(--theme-accent);">
                 {e.organization} · {e.period}
               </div>
               {e.highlights.length > 0 ? (
@@ -271,14 +292,28 @@ const primaryEdu = data.education[0];
           <h2 class="text-base font-bold">{data.contact.heading}</h2>
           {data.contact.note && <p class="text-xs" style="color:#9CA3AF;">{data.contact.note}</p>}
         </div>
-        <a
-          href={`mailto:${data.contact.email}`}
-          class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white hover:opacity-90"
-          style={`background:${accent};`}
+        <button
+          type="button"
+          data-copy-email={data.contact.email}
+          class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white cursor-pointer hover:opacity-90"
+          style="background:var(--theme-accent);"
         >
-          {data.contact.email} →
-        </a>
+          {data.contact.email} (Copy)
+        </button>
       </footer>
     </div>
+
+    {data.testimonials.length > 0 && (
+      <section class="col-span-12 grid grid-cols-1 md:grid-cols-2 gap-4">
+        {data.testimonials.map((t) => (
+          <blockquote class="rounded-2xl p-5 space-y-2" style="background:#FFFFFF; border:1px solid #E5E7EB;">
+            <p class="text-sm text-gray-700 leading-relaxed">“{t.quote}”</p>
+            <footer class="text-xs text-gray-500">
+              — <span class="font-bold text-gray-900">{t.author}</span>, {t.role}
+            </footer>
+          </blockquote>
+        ))}
+      </section>
+    )}
   </main>
 </div>

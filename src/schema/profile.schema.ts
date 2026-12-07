@@ -16,6 +16,7 @@ export const SectionKeySchema = z.enum([
   'experience',
   'projects',
   'competencies',
+  'testimonials',
   'education',
   'publications',
   'contact',
@@ -98,6 +99,7 @@ export const ProfileSchema = z.object({
         stage: z.string().optional().default(''),
         summary: z.string().min(1),
         impact: z.string().optional().default(''),
+        image: z.string().nullable().optional(),
         tags: z.array(z.string().min(1)).default([]),
         links: z.array(LinkSchema).default([]),
       }),
@@ -134,10 +136,20 @@ export const ProfileSchema = z.object({
       }),
     )
     .default([]),
+  testimonials: z
+    .array(
+      z.object({
+        quote: z.string().min(1),
+        author: z.string().min(1),
+        role: z.string().min(1),
+      }),
+    )
+    .default([]),
   contact: z.object({
     heading: z.string().min(1),
     note: z.string().optional().default(''),
     email: z.string().email(),
+    calendarUrl: z.string().nullable().optional(),
     links: z.array(SocialLinkSchema).default([]),
   }),
 });

@@ -78,5 +78,26 @@ const fontHref = FONT_URLS[fontPreset] || FONT_URLS['campus-bento'];
   </head>
   <body class="m-0 p-0 font-body-sans">
     <slot />
+    <script is:inline>
+      document.addEventListener('click', async (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const btn = target.closest('[data-copy-email]');
+        if (!btn) return;
+        const email = btn.getAttribute('data-copy-email');
+        if (!email) return;
+        const original = btn.getAttribute('data-original-label') || btn.textContent || 'Copy Email';
+        btn.setAttribute('data-original-label', original);
+        try {
+          await navigator.clipboard.writeText(email);
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1800);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    </script>
   </body>
 </html>

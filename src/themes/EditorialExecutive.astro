@@ -11,7 +11,7 @@ const accent = data.theme.accentColor || '#1B4332';
 const primaryLink = data.contact.links[0];
 ---
 
-<div class="min-h-screen px-5 sm:px-10 py-8 sm:py-14 font-display-sans" style="background:#F7F4EF; color:#1C1917;">
+<div data-theme-root class="min-h-screen px-5 sm:px-10 py-8 sm:py-14 font-display-sans" style={`--theme-accent:${accent}; background:#F7F4EF; color:#1C1917;`}>
   <main class="max-w-4xl mx-auto space-y-12">
     <!-- Editorial Masthead -->
     <header
@@ -31,7 +31,7 @@ const primaryLink = data.contact.links[0];
             target="_blank"
             rel="noopener noreferrer"
             class="font-semibold hover:underline"
-            style={`color:${accent};`}
+            style="color:var(--theme-accent);"
           >
             Executive Bio PDF ↗
           </a>
@@ -40,7 +40,7 @@ const primaryLink = data.contact.links[0];
             type="button"
             onclick="window.print()"
             class="font-semibold uppercase tracking-widest cursor-pointer hover:underline"
-            style={`color:${accent};`}
+            style="color:var(--theme-accent);"
           >
             Print Bio PDF ↗
           </button>
@@ -50,7 +50,7 @@ const primaryLink = data.contact.links[0];
 
     <!-- Editorial Hero -->
     <section id="hero" class="space-y-5">
-      <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest font-semibold" style={`color:${accent};`}>
+      <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
         <span>{data.profile.role}</span>
         <span style="color:#A8A29E;">·</span>
         <span style="color:#6B655E;">{data.profile.location}</span>
@@ -66,14 +66,34 @@ const primaryLink = data.contact.links[0];
         </div>
       )}
 
-      <div class="no-print flex flex-wrap items-center gap-5 pt-2 text-xs font-semibold">
-        <a
-          href={`mailto:${data.contact.email}`}
-          class="px-5 py-3 rounded-sm transition-opacity hover:opacity-90"
-          style={`background:${accent}; color:#FFFFFF;`}
+      <div class="no-print flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold">
+        {data.contact.calendarUrl ? (
+          <a
+            href={data.contact.calendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-3 rounded-sm transition-opacity hover:opacity-90"
+            style="background:var(--theme-accent); color:#FFFFFF;"
+          >
+            Schedule Conversation ↗
+          </a>
+        ) : (
+          <a
+            href={`mailto:${data.contact.email}`}
+            class="px-5 py-3 rounded-sm transition-opacity hover:opacity-90"
+            style="background:var(--theme-accent); color:#FFFFFF;"
+          >
+            Email Directly
+          </a>
+        )}
+        <button
+          type="button"
+          data-copy-email={data.contact.email}
+          class="px-4 py-3 rounded-sm cursor-pointer hover:opacity-80"
+          style="border:1px solid #C8BFB2; color:#1C1917;"
         >
-          Schedule Conversation
-        </a>
+          Copy Email
+        </button>
         {primaryLink && (
           <a
             href={primaryLink.url}
@@ -97,7 +117,7 @@ const primaryLink = data.contact.links[0];
       >
         {data.metrics.map((m) => (
           <div>
-            <div class="font-display-serif text-4xl font-normal" style={`color:${accent};`}>
+            <div class="font-display-serif text-4xl font-normal" style="color:var(--theme-accent);">
               {m.value}
             </div>
             <div class="text-xs font-semibold uppercase tracking-widest mt-1.5">{m.label}</div>
@@ -117,7 +137,7 @@ const primaryLink = data.contact.links[0];
           <div class="space-y-4">
             {data.experience.map((e) => (
               <article class="p-6 space-y-2" style="background:#FFFFFF; border:1px solid #E5DFD5;">
-                <div class="text-xs font-semibold" style={`color:${accent};`}>{e.period}</div>
+                <div class="text-xs font-semibold" style="color:var(--theme-accent);">{e.period}</div>
                 <h3 class="font-display-serif text-xl font-medium leading-snug">{e.role}</h3>
                 <div class="text-xs font-medium" style="color:#6B655E;">
                   {e.organization}{e.location ? ` · ${e.location}` : ''}
@@ -147,13 +167,21 @@ const primaryLink = data.contact.links[0];
                 class="p-5 space-y-2.5"
                 style={
                   idx === 0
-                    ? `background:${accent}; color:#F7F4EF;`
+                    ? 'background:var(--theme-accent); color:#F7F4EF;'
                     : 'background:#FFFFFF; border:1px solid #E5DFD5; color:#1C1917;'
                 }
               >
+                {p.image && (
+                  <img
+                    src={withBase(p.image)}
+                    alt={p.title}
+                    loading="lazy"
+                    class="w-full aspect-video object-cover mb-2"
+                  />
+                )}
                 <div
                   class="text-xs uppercase tracking-widest"
-                  style={idx === 0 ? 'color:rgba(247,244,239,0.75);' : `color:${accent};`}
+                  style={idx === 0 ? 'color:rgba(247,244,239,0.75);' : 'color:var(--theme-accent);'}
                 >
                   {p.stage || 'PROGRAM'}{p.period ? ` · ${p.period}` : ''}
                 </div>
@@ -202,6 +230,27 @@ const primaryLink = data.contact.links[0];
       </aside>
     </div>
 
+    <!-- Executive Endorsements -->
+    {data.testimonials.length > 0 && (
+      <section id="testimonials" class="space-y-4">
+        <h2 class="text-xs uppercase tracking-widest font-semibold" style="color:#6B655E;">
+          04 — Leadership Endorsements
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {data.testimonials.map((t) => (
+            <blockquote class="p-6 space-y-3" style="background:#FFFFFF; border:1px solid #E5DFD5;">
+              <p class="font-display-serif text-lg italic leading-relaxed" style="color:#1C1917;">
+                “{t.quote}”
+              </p>
+              <footer class="text-xs" style="color:#6B655E;">
+                <span class="font-semibold" style="color:var(--theme-accent);">{t.author}</span> · {t.role}
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+    )}
+
     <!-- Editorial Closing -->
     <footer
       id="contact"
@@ -215,13 +264,14 @@ const primaryLink = data.contact.links[0];
         )}
       </div>
       <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
-        <a
-          href={`mailto:${data.contact.email}`}
-          class="pb-0.5 hover:opacity-75"
-          style={`border-bottom:1px solid ${accent}; color:${accent};`}
+        <button
+          type="button"
+          data-copy-email={data.contact.email}
+          class="pb-0.5 cursor-pointer hover:opacity-75"
+          style="border-bottom:1px solid var(--theme-accent); color:var(--theme-accent);"
         >
-          {data.contact.email}
-        </a>
+          {data.contact.email} (Copy)
+        </button>
         {data.contact.links.map((l) => (
           <a
             href={l.url}

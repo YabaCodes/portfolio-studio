@@ -18,7 +18,11 @@ const gridCls = dark ? 'bp-grid-dark' : 'bp-grid-light';
 const primaryLink = data.contact.links[0];
 ---
 
-<div class={`min-h-screen ${gridCls} px-4 sm:px-8 py-6 sm:py-12`} style={`color:${textMain};`}>
+<div
+  data-theme-root
+  class={`min-h-screen ${gridCls} px-4 sm:px-8 py-6 sm:py-12`}
+  style={`--theme-accent:${accent}; color:${textMain};`}
+>
   <main class="max-w-5xl mx-auto space-y-8">
     <!-- Technical Masthead -->
     <header
@@ -26,7 +30,7 @@ const primaryLink = data.contact.links[0];
       style={`border-bottom:1px dashed ${border};`}
     >
       <div class="flex items-center gap-3">
-        <span class="font-bold tracking-wider" style={`color:${accent};`}>
+        <span class="font-bold tracking-wider" style="color:var(--theme-accent);">
           DWG // {data.profile.monogram}-PORTFOLIO
         </span>
         <span style={`color:${textMuted};`}>REV 1.0</span>
@@ -36,11 +40,11 @@ const primaryLink = data.contact.links[0];
         {data.experience.length > 0 && <a href="#experience" class="hover:underline">TRACK RECORD</a>}
         {data.competencies.length > 0 && <a href="#competencies" class="hover:underline">SPECS</a>}
         {data.profile.resumeUrl ? (
-          <a href={withBase(data.profile.resumeUrl)} target="_blank" rel="noopener noreferrer" style={`color:${accent};`} class="font-semibold hover:underline">
+          <a href={withBase(data.profile.resumeUrl)} target="_blank" rel="noopener noreferrer" style="color:var(--theme-accent);" class="font-semibold hover:underline">
             [ DOWNLOAD CV ]
           </a>
         ) : (
-          <a href="#contact" style={`color:${accent};`} class="font-semibold hover:underline">
+          <a href="#contact" style="color:var(--theme-accent);" class="font-semibold hover:underline">
             [ CONTACT ]
           </a>
         )}
@@ -55,11 +59,11 @@ const primaryLink = data.contact.links[0];
     >
       <div class="flex flex-wrap items-center justify-between gap-2 font-tech-mono text-xs">
         {data.profile.availability?.show ? (
-          <span class="px-2.5 py-1" style={`background:${badgeBg}; color:${accent}; border:1px solid ${border};`}>
+          <span class="px-2.5 py-1" style={`background:${badgeBg}; color:var(--theme-accent); border:1px solid ${border};`}>
             ● {data.profile.availability.label}
           </span>
         ) : (
-          <span style={`color:${accent};`}>SECTION 00 // PROFILE OVERVIEW</span>
+          <span style="color:var(--theme-accent);">SECTION 00 // PROFILE OVERVIEW</span>
         )}
         <span style={`color:${textMuted};`}>LOC: {data.profile.location.toUpperCase()}</span>
       </div>
@@ -77,7 +81,7 @@ const primaryLink = data.contact.links[0];
           <h1 class="font-tech-sans text-3xl sm:text-5xl font-bold tracking-tight leading-none">
             {data.profile.name}
           </h1>
-          <p class="font-tech-mono text-xs sm:text-sm" style={`color:${accent};`}>
+          <p class="font-tech-mono text-xs sm:text-sm" style="color:var(--theme-accent);">
             {data.profile.role}
           </p>
           <p class="font-tech-sans text-lg sm:text-xl font-medium pt-1">
@@ -98,18 +102,30 @@ const primaryLink = data.contact.links[0];
             target="_blank"
             rel="noopener noreferrer"
             class="px-4 py-2.5 font-semibold transition-opacity hover:opacity-90"
-            style={`background:${accent}; color:${dark ? '#0B192C' : '#FFFFFF'};`}
+            style={`background:var(--theme-accent); color:${dark ? '#0B192C' : '#FFFFFF'};`}
           >
             CONNECT ON {primaryLink.label.toUpperCase()} →
           </a>
         )}
-        <a
-          href={`mailto:${data.contact.email}`}
-          class="px-4 py-2.5 transition-opacity hover:opacity-80"
+        <button
+          type="button"
+          data-copy-email={data.contact.email}
+          class="px-4 py-2.5 cursor-pointer transition-opacity hover:opacity-80"
           style={`border:1px solid ${border}; color:${textMain};`}
         >
-          EMAIL DIRECT
-        </a>
+          COPY EMAIL
+        </button>
+        {data.contact.calendarUrl && (
+          <a
+            href={data.contact.calendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 transition-opacity hover:opacity-80"
+            style={`border:1px solid ${border}; color:var(--theme-accent);`}
+          >
+            BOOK A CALL ↗
+          </a>
+        )}
         {data.profile.resumeUrl && (
           <a
             href={withBase(data.profile.resumeUrl)}
@@ -129,7 +145,7 @@ const primaryLink = data.contact.links[0];
       <section id="metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {data.metrics.map((m, idx) => (
           <div class="p-5" style={`background:${cardBg}; border:1px solid ${border};`}>
-            <div class="font-tech-mono text-xs" style={`color:${accent};`}>
+            <div class="font-tech-mono text-xs" style="color:var(--theme-accent);">
               SPEC 0{idx + 1} // {m.label.toUpperCase()}
             </div>
             <div class="font-tech-mono text-3xl font-bold mt-2 tracking-tight">{m.value}</div>
@@ -144,7 +160,7 @@ const primaryLink = data.contact.links[0];
     <!-- Featured Engineering Programs / Projects -->
     {data.projects.length > 0 && (
       <section id="projects" class="space-y-4">
-        <h2 class="font-tech-mono text-xs uppercase tracking-widest" style={`color:${accent};`}>
+        <h2 class="font-tech-mono text-xs uppercase tracking-widest" style="color:var(--theme-accent);">
           01 // FEATURED SYSTEMS &amp; PROGRAMS
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -154,9 +170,18 @@ const primaryLink = data.contact.links[0];
               style={`background:${cardBg}; border:1px solid ${border};`}
             >
               <div class="space-y-2.5">
+                {p.image && (
+                  <img
+                    src={withBase(p.image)}
+                    alt={p.title}
+                    loading="lazy"
+                    class="w-full aspect-video object-cover mb-1"
+                    style={`border:1px solid ${border};`}
+                  />
+                )}
                 <div class="flex flex-wrap items-center justify-between gap-2 font-tech-mono text-xs">
                   {p.stage && (
-                    <span class="px-2 py-0.5 font-semibold" style={`background:${badgeBg}; color:${accent};`}>
+                    <span class="px-2 py-0.5 font-semibold" style={`background:${badgeBg}; color:var(--theme-accent);`}>
                       {p.stage}
                     </span>
                   )}
@@ -164,12 +189,12 @@ const primaryLink = data.contact.links[0];
                 </div>
                 <h3 class="font-tech-sans text-lg font-bold">{p.title}</h3>
                 {p.role && (
-                  <div class="font-tech-mono text-xs" style={`color:${accent};`}>{p.role}</div>
+                  <div class="font-tech-mono text-xs" style="color:var(--theme-accent);">{p.role}</div>
                 )}
                 <p class="text-sm leading-relaxed" style={`color:${textMuted};`}>{p.summary}</p>
                 {p.impact && (
                   <p class="text-xs sm:text-sm font-medium pt-1">
-                    <span style={`color:${accent};`}>Impact:</span> {p.impact}
+                    <span style="color:var(--theme-accent);">Impact:</span> {p.impact}
                   </p>
                 )}
               </div>
@@ -310,6 +335,25 @@ const primaryLink = data.contact.links[0];
       )}
     </div>
 
+    <!-- Endorsements / Peer Quotes -->
+    {data.testimonials.length > 0 && (
+      <section id="testimonials" class="space-y-3">
+        <h2 class="font-tech-mono text-xs uppercase tracking-widest" style="color:var(--theme-accent);">
+          05 // PEER ENDORSEMENTS
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {data.testimonials.map((t) => (
+            <blockquote class="p-5 space-y-2.5" style={`background:${cardBg}; border:1px solid ${border};`}>
+              <p class="text-sm leading-relaxed" style={`color:${textMain};`}>“{t.quote}”</p>
+              <footer class="font-tech-mono text-xs" style={`color:${textMuted};`}>
+                — <span style="color:var(--theme-accent);">{t.author}</span>, {t.role}
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+    )}
+
     <!-- Footer CTA -->
     <footer
       id="contact"
@@ -322,14 +366,26 @@ const primaryLink = data.contact.links[0];
           <p class="text-xs sm:text-sm max-w-xl" style={`color:${textMuted};`}>{data.contact.note}</p>
         )}
       </div>
-      <div class="flex flex-wrap items-center gap-3 font-tech-mono text-xs">
-        <a
-          href={`mailto:${data.contact.email}`}
-          class="px-3.5 py-2 font-semibold hover:opacity-85"
-          style={`border:1px solid ${accent}; color:${accent};`}
+      <div class="flex flex-wrap items-center gap-2.5 font-tech-mono text-xs">
+        <button
+          type="button"
+          data-copy-email={data.contact.email}
+          class="px-3.5 py-2 font-semibold cursor-pointer hover:opacity-85"
+          style="border:1px solid var(--theme-accent); color:var(--theme-accent);"
         >
-          {data.contact.email}
-        </a>
+          {data.contact.email} (Copy)
+        </button>
+        {data.contact.calendarUrl && (
+          <a
+            href={data.contact.calendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-2 font-semibold hover:opacity-90"
+            style={`background:var(--theme-accent); color:${dark ? '#0B192C' : '#FFFFFF'};`}
+          >
+            Book Call ↗
+          </a>
+        )}
         {data.contact.links.map((l) => (
           <a
             href={l.url}
