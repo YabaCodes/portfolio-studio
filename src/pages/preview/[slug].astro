@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import ThemeRenderer from '../../themes/ThemeRenderer.astro';
+import {
+  isShowcaseMode,
+  listClientPreviewSlugs,
+  loadClientProfile,
+} from '../../lib/clientLoader';
+
+export function getStaticPaths() {
+  // Clean unlisted preview links (/preview/<client-slug>/) built only in showcase/dev mode
+  if (!isShowcaseMode() && !import.meta.env.DEV) {
+    return [];
+  }
+  return listClientPreviewSlugs().map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const profile = loadClientProfile(slug!);
+---
+
+<BaseLayout
+  title={profile.seo.title}
+  description={profile.seo.description}
+  domain={profile.seo.domain}
+  ogImage={profile.seo.ogImage}
+  fontPreset={profile.theme.preset}
+>
+  <ThemeRenderer data={profile} />
+</BaseLayout>

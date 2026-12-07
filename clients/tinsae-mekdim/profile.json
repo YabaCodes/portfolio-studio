@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "campus-bento",
+    "mode": "light",
+    "accentColor": "#0D9488",
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "projects",
+      "education",
+      "experience",
+      "competencies",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Dr. Tinsae Mekdim Hailu — Medical Doctor (M.D.)",
+    "description": "Medical Doctor graduated with Great Distinction from St. Paul's Hospital Millennium Medical College. Clinical care, public health outreach, clinical nutrition, and medical research.",
+    "domain": "",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Dr. Tinsae Mekdim Hailu",
+    "monogram": "TM",
+    "role": "Medical Doctor (M.D.) · Licensed General Practitioner",
+    "tagline": "Compassionate clinical care, community health, and medical innovation.",
+    "location": "Addis Ababa, Ethiopia",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Open to Clinical, Public Health & Research Roles",
+      "tone": "emerald"
+    },
+    "summary": [
+      "Medical Doctor graduated with Great Distinction from St. Paul's Hospital Millennium Medical College (SPHMMC) and licensed Junior General Medical Practitioner. Experienced across 10 core hospital rotations, surgical and emergency care, and community health initiatives—passionate about clinical nutrition, healthcare innovation, and medical research."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "3.66",
+      "label": "MD GPA · Great Distinction",
+      "sublabel": "SPHMMC · Exit Exam Passed"
+    },
+    {
+      "value": "10",
+      "label": "Clinical Rotations",
+      "sublabel": "Internal Med, Surgery, ER+"
+    },
+    {
+      "value": "C2",
+      "label": "English & Amharic",
+      "sublabel": "Native Amharic · C2 English"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Medical Intern",
+      "organization": "St. Paul's Hospital Millennium Medical College (SPHMMC)",
+      "location": "Addis Ababa, Ethiopia",
+      "period": "Oct 2024 – Mar 2025",
+      "summary": "Rotated through 10 major departments: Internal Medicine, Surgery, Pediatrics, OB/GYN, Emergency & Critical Care, Psychiatry, ENT, Ophthalmology, Dermatology, and Dentistry.",
+      "highlights": [
+        "Assisted in surgical procedures and managed preoperative and postoperative inpatient care.",
+        "Managed acute medical and trauma emergencies under supervision in Emergency & Critical Care Medicine.",
+        "Performed core clinical procedures including IV cannulation, catheterization, wound care, Implanon insertion, incision & drainage, and chest tube insertion.",
+        "Collaborated in multidisciplinary ward rounds, case discussions, and clear medical documentation."
+      ],
+      "tags": ["Internal Medicine", "Surgery", "Emergency Care", "Pediatrics", "OB/GYN"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Virtue for Health — Free Medical Outreach",
+      "role": "Volunteer Physician / Medical Student",
+      "period": "Aug 2022 & Aug 2024",
+      "stage": "VOLUNTARY CARE",
+      "summary": "Provided free summer medical consultations and community health services organized by the Ethiopian Ministry of Health (MOH) and SPHMMC.",
+      "impact": "Awarded Certificate of Appreciation for both 2022 and 2024 outreach campaigns.",
+      "tags": ["Public Health", "MOH & SPHMMC", "Free Clinic"],
+      "links": []
+    },
+    {
+      "title": "EMSA SCOME — Project Erta Ale",
+      "role": "Outpatient Clinical Volunteer",
+      "period": "Jul – Nov 2022",
+      "stage": "OUTPATIENT OPD",
+      "summary": "Completed practical outpatient department (OPD) clinical learning and patient care support at Kolfe and Selam Health Centres.",
+      "impact": "Awarded Certificate of Appreciation for 4 months of practical OPD service.",
+      "tags": ["Outpatient Care", "EMSA SCOME", "Patient Triage"],
+      "links": []
+    },
+    {
+      "title": "Sululta Community Health & Awareness",
+      "role": "Community-Based Team Member",
+      "period": "2024 – 2025",
+      "stage": "COMMUNITY HEALTH",
+      "summary": "Conducted Community-Based Team Training (CBTT) case studies, door-to-door chronic disease and cervical cancer education, and blood donation drives.",
+      "impact": "Identified priority community health needs and expanded preventive awareness in Sululta, Oromia.",
+      "tags": ["Preventive Care", "Cervical Cancer", "Blood Donation"],
+      "links": []
+    }
+  ],
+  "competencies": [
+    {
+      "group": "Clinical & Healthcare Focus",
+      "items": [
+        "Acute & Trauma Care",
+        "Pre & Post-Op Care",
+        "Minor Clinical Procedures",
+        "Medical Documentation",
+        "Clinical Nutrition",
+        "Public Health Campaigns"
+      ]
+    },
+    {
+      "group": "Leadership, Languages & Skills",
+      "items": [
+        "Active Listening & Empathy",
+        "Multidisciplinary Teamwork",
+        "EMA Member",
+        "Amharic (Native)",
+        "English (C2 Proficient)",
+        "Video Editing"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Doctor of Medicine (M.D.) — Great Distinction",
+      "institution": "St. Paul's Hospital Millennium Medical College",
+      "period": "Oct 2017 – Apr 2025",
+      "gpa": "3.66 / 4.00",
+      "focus": "Licensed Junior General Medical Practitioner (2025–2028)",
+      "coursework": [
+        "Internal Medicine",
+        "Surgery",
+        "Pediatrics",
+        "OB/GYN",
+        "Emergency Medicine",
+        "Research Methodology"
+      ]
+    },
+    {
+      "degree": "Medical Practice License — Junior General Medical Practitioner",
+      "institution": "Amhara National Regional State Bureau of Health",
+      "period": "Jun 2025 – Jun 2028",
+      "gpa": null,
+      "focus": null,
+      "coursework": []
+    },
+    {
+      "degree": "Coursera Project Network Certificate",
+      "institution": "Coursera",
+      "period": "Certified",
+      "gpa": null,
+      "focus": null,
+      "coursework": []
+    }
+  ],
+  "publications": [],
+  "testimonials": [],
+  "contact": {
+    "heading": "Let's Connect",
+    "note": "Open to clinical practice, public health programs, clinical nutrition initiatives, and medical research collaborations. References available upon request.",
+    "email": "tintinmek2121@gmail.com",
+    "calendarUrl": null,
+    "links": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/tins43mek"
+      }
+    ]
+  }
+}

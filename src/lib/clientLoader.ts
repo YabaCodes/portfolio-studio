@@ -12,6 +12,20 @@ export function isShowcaseMode(): boolean {
   return getActiveClientSlug() === '_showcase';
 }
 
+export function listClientPreviewSlugs(): string[] {
+  if (!fs.existsSync(CLIENTS_ROOT)) return [];
+  return fs
+    .readdirSync(CLIENTS_ROOT, { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        !entry.name.startsWith('_') &&
+        fs.existsSync(path.join(CLIENTS_ROOT, entry.name, 'profile.json')),
+    )
+    .map((entry) => entry.name)
+    .sort();
+}
+
 export function loadClientProfile(slug: string): PortfolioProfile {
   const filePath = path.join(CLIENTS_ROOT, slug, 'profile.json');
   if (!fs.existsSync(filePath)) {

@@ -9,6 +9,7 @@ Standard operating procedure for deploying your public showcase and managing 10�
 This repo includes `.github/workflows/deploy-pages.yml`:
 - **On every Pull Request:** GitHub Actions automatically validates and builds all 3 demo clients (`_demo-engineer`, `_demo-manager`, `_demo-student`) plus the `_showcase` catalog so you get a green CI check before merging.
 - **On merge to `main`:** Automatically deploys the live showcase to **`https://yabacodes.github.io/portfolio-studio/`** (with subpath routing handled via `BASE_PATH=/portfolio-studio`).
+- **Unlisted Client Previews:** Any non-demo client folder under `clients/<slug>/` is automatically published as a clean, bar-free preview at **`https://yabacodes.github.io/portfolio-studio/preview/<slug>/`** so clients can review their real site on mobile before final launch.
 
 **One-time GitHub setting:** Open **Settings → Pages → Build and deployment → Source** and set it to **GitHub Actions**.
 
