@@ -86,6 +86,7 @@
       "stage": "CAPSTONE",
       "summary": "STM32-based micro-rover with LiDAR SLAM, PID motor control, and live wireless telemetry dashboard.",
       "impact": "1st Place out of 38 teams at IEEE Micromouse Regional Competition.",
+      "image": "/demo-assets/rover-system.svg",
       "tags": ["STM32", "C++", "PID Control", "KiCad"],
       "links": [
         { "label": "GitHub", "url": "https://github.com" },

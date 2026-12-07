@@ -123,10 +123,23 @@
     }
   ],
   "publications": [],
+  "testimonials": [
+    {
+      "quote": "Maya is the calmest operator in the room during high-stakes launches. She aligned four global sites and delivered fourteen consecutive quarters on target.",
+      "author": "Dr. Claire Vance",
+      "role": "Chief Operating Officer, Vanguard Health"
+    },
+    {
+      "quote": "She translates executive strategy into crystal-clear engineering milestones without creating bureaucracy.",
+      "author": "Kenji Takahashi",
+      "role": "VP of R&D Engineering"
+    }
+  ],
   "contact": {
     "heading": "Executive Inquiries & Speaking",
     "note": "Open to leadership conversations, advisory discussions, and operations transformation.",
     "email": "maya@mayalin.co",
+    "calendarUrl": "https://cal.com",
     "links": [
       {
         "platform": "linkedin",

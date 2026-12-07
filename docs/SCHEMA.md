@@ -17,12 +17,15 @@ When `CLIENT=<client-slug>` is built, Astro mounts `clients/<client-slug>/assets
 ### Accent Color Override
 Set `theme.accentColor` to `null` to use the theme's built-in palette, or supply any 6-digit hex code (e.g. `"#B45309"`, `"#0D9488"`, `"#4F46E5"`) to personalize a client's site in seconds.
 
-## Null-Safe Behavior
+## Null-Safe Behavior & Optional Enhancements
 All themes automatically omit empty sections:
 - `experience: []` → hides Experience block (ideal for freshmen/sophomores with mostly projects)
 - `publications: []` → hides Patents & Publications block
+- `testimonials: []` → hides Endorsements / Peer Quotes block (great for Managers & Engineers when populated)
+- `projects[].image: null` → renders crisp text-only cards; supply `"/project-diagram.webp"` to display a 16:9 visual cover
+- `contact.calendarUrl: null` → hides "Book a Call" button; supply a Cal.com or Calendly URL to enable scheduling
 - `profile.avatarUrl: null` → falls back cleanly to `profile.monogram`
-- `profile.resumeUrl: null` → hides PDF Download link (Editorial Executive falls back to `Print Bio PDF`)
+- `profile.resumeUrl: null` → hides PDF Download link (`Editorial Executive`, `Split Dossier`, and `Academic Notebook` fall back to 1-click Print PDF)
 
 ## Content Guardrails (Checked by `npm run validate`)
 

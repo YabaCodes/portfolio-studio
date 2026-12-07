@@ -25,6 +25,7 @@ const VALID_SECTIONS = new Set([
   'experience',
   'projects',
   'competencies',
+  'testimonials',
   'education',
   'publications',
   'contact',

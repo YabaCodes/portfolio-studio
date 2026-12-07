@@ -91,6 +91,7 @@
       "stage": "MASS PRODUCTION",
       "summary": "Flexible multi-station robotic assembly architecture scaling seamlessly from low-volume clinical runs to full commercial rate.",
       "impact": "Reduced product changeover time by 42% and floor footprint by 28%.",
+      "image": "/demo-assets/smart-line.svg",
       "tags": ["6-Axis Robotics", "Vision Inspection", "IQ/OQ/PQ"],
       "links": []
     },
@@ -134,10 +135,18 @@
       "url": null
     }
   ],
+  "testimonials": [
+    {
+      "quote": "Daniel brings rare clarity to complex automation programs—he bridges R&D requirements and European machine builders without losing schedule discipline.",
+      "author": "Marcus Lindholm",
+      "role": "VP of Manufacturing Operations"
+    }
+  ],
   "contact": {
     "heading": "Technical Dialogue & Advisory",
     "note": "Open to conversations on automation architecture, medical device NPI, and scaling manufacturing programs.",
     "email": "daniel@danielsato.eng",
+    "calendarUrl": "https://cal.com",
     "links": [
       {
         "platform": "linkedin",

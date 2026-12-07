@@ -133,10 +133,18 @@
     }
   ],
   "publications": [],
+  "testimonials": [
+    {
+      "quote": "Hannah turned our riskiest regulatory cutover into a non-event. Every squad knew exactly what mattered every single week.",
+      "author": "David Okafor",
+      "role": "Director of Platform Engineering"
+    }
+  ],
   "contact": {
     "heading": "Open to Conversations",
     "note": "Happy to connect with hiring managers and engineering leaders on Staff TPM roles or program advisory.",
     "email": "hannah@hannahpatel.com",
+    "calendarUrl": "https://cal.com",
     "links": [
       { "platform": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" }
     ]

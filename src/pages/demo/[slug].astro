@@ -20,6 +20,16 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params;
 const { meta, profile } = loadDemoProfile(slug!);
+
+const ACCENT_SWATCHES = [
+  { label: 'Default', hex: '' },
+  { label: 'Sky', hex: '#38BDF8' },
+  { label: 'Cobalt', hex: '#2563EB' },
+  { label: 'Emerald', hex: '#10B981' },
+  { label: 'Indigo', hex: '#6366F1' },
+  { label: 'Amber', hex: '#D97706' },
+  { label: 'Rose', hex: '#E11D48' },
+];
 ---
 
 <BaseLayout
@@ -27,19 +37,40 @@ const { meta, profile } = loadDemoProfile(slug!);
   description={meta.blurb}
   fontPreset={profile.theme.preset}
 >
-  <!-- Floating Demo Theme Switcher (hidden on print) -->
+  <!-- Floating Demo Theme & Live Accent Switcher (hidden on print) -->
   <div
-    class="no-print sticky top-0 z-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-display-sans"
-    style="background:rgba(15,23,42,0.95); color:#F8FAFC; border-bottom:1px solid rgba(148,163,184,0.22); backdrop-filter:blur(8px);"
+    class="no-print sticky top-0 z-50 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-display-sans"
+    style="background:rgba(15,23,42,0.96); color:#F8FAFC; border-bottom:1px solid rgba(148,163,184,0.22); backdrop-filter:blur(8px);"
   >
-    <a href={withBase('/')} class="font-semibold hover:underline" style="color:#38BDF8;">
-      ← All Templates
-    </a>
-    <div class="flex flex-wrap items-center gap-1.5">
+    <div class="flex items-center gap-3">
+      <a href={withBase('/')} class="font-semibold hover:underline shrink-0" style="color:#38BDF8;">
+        ← Catalog
+      </a>
+      <!-- Live Accent Swatches -->
+      <div class="flex items-center gap-1.5 pl-2.5" style="border-left:1px solid rgba(148,163,184,0.25);">
+        <span class="hidden sm:inline text-[11px] uppercase tracking-wider" style="color:#94A3B8;">Accent:</span>
+        {ACCENT_SWATCHES.map((sw, idx) => (
+          <button
+            type="button"
+            data-accent-swatch={sw.hex}
+            title={`Accent: ${sw.label}`}
+            aria-label={`Set accent color to ${sw.label}`}
+            class="w-4 h-4 rounded-full cursor-pointer transition-transform hover:scale-110"
+            style={
+              idx === 0
+                ? 'background:conic-gradient(#38BDF8, #10B981, #D97706, #6366F1, #38BDF8); border:2px solid #FFFFFF;'
+                : `background:${sw.hex}; border:1.5px solid rgba(255,255,255,0.45);`
+            }
+          />
+        ))}
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 overflow-x-auto max-w-full">
       {SHOWCASE_DEMOS.map((item) => (
         <a
           href={withBase(`/demo/${item.slug}`)}
-          class="px-2.5 py-1 rounded-md transition-colors"
+          class="shrink-0 px-2.5 py-1 rounded-md transition-colors"
           style={
             item.slug === slug
               ? 'background:#38BDF8; color:#0F172A; font-weight:700;'
@@ -53,4 +84,23 @@ const { meta, profile } = loadDemoProfile(slug!);
   </div>
 
   <ThemeRenderer data={profile} />
+
+  <script is:inline>
+    (() => {
+      const root = document.querySelector('[data-theme-root]');
+      if (!root) return;
+      const defaultAccent = root.style.getPropertyValue('--theme-accent');
+      document.querySelectorAll('[data-accent-swatch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const hex = btn.getAttribute('data-accent-swatch');
+          root.style.setProperty('--theme-accent', hex || defaultAccent);
+          document.querySelectorAll('[data-accent-swatch]').forEach((b) => {
+            b.style.outline = 'none';
+          });
+          btn.style.outline = '2px solid #FFFFFF';
+          btn.style.outlineOffset = '1px';
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

@@ -7,67 +7,231 @@ const CATEGORIES: DemoShowcaseItem['category'][] = [
   'Managers',
   'Students & Researchers',
 ];
+
+const PRICING_TIERS = [
+  {
+    name: 'Student Starter',
+    price: '$49',
+    beta: '$29 beta',
+    audience: 'Undergrads, Interns & Grad Students',
+    features: [
+      'Choice of Campus Bento or Academic Notebook',
+      'Built directly from your Resume / CV',
+      'Free .pages.dev URL + PDF Resume button',
+      '1 revision round · 48-hour delivery',
+    ],
+    highlight: false,
+  },
+  {
+    name: 'Engineer Pro',
+    price: '$129',
+    beta: '$79 beta',
+    audience: 'Hardware, Process, Software & AI Engineers',
+    features: [
+      'CAD Blueprint (Dark/Light) or Obsidian Systems',
+      'Custom accent color + Custom Domain DNS setup',
+      'Project diagrams + Copy Email + Calendar link',
+      'Managed Hosting OR full GitHub Repo Handoff',
+    ],
+    highlight: true,
+  },
+  {
+    name: 'Executive Done-For-You',
+    price: '$249',
+    beta: '$149 beta',
+    audience: 'Managers, Directors & Program Leads',
+    features: [
+      'Editorial Executive or Split Executive Dossier',
+      'Headline, scope metrics & endorsement polish',
+      'Custom Domain + Print-to-PDF Executive Bio',
+      '2 revisions + 2 free content updates (6 months)',
+    ],
+    highlight: false,
+  },
+];
 ---
 
 <div class="min-h-screen px-5 sm:px-10 py-12 font-display-sans" style="background:#0B1120; color:#F8FAFC;">
-  <main class="max-w-5xl mx-auto space-y-12">
-    <header class="space-y-4">
-      <span
-        class="inline-block px-3 py-1 rounded-full text-xs font-tech-mono font-semibold"
-        style="background:rgba(56,189,248,0.14); color:#38BDF8; border:1px solid rgba(56,189,248,0.35);"
-      >
-        PORTFOLIO STUDIO · 6 THEMES · 7 LIVE DEMOS
-      </span>
+  <main class="max-w-5xl mx-auto space-y-14">
+    <!-- Hero -->
+    <header class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span
+          class="inline-block px-3 py-1 rounded-full text-xs font-tech-mono font-semibold"
+          style="background:rgba(56,189,248,0.14); color:#38BDF8; border:1px solid rgba(56,189,248,0.35);"
+        >
+          PORTFOLIO STUDIO · 6 THEMES · 7 LIVE DEMOS
+        </span>
+        <nav class="flex items-center gap-5 text-xs font-medium" style="color:#94A3B8;">
+          <a href="#demos" class="hover:text-white">Live Demos</a>
+          <a href="#how-it-works" class="hover:text-white">How It Works</a>
+          <a href="#pricing" class="hover:text-white">Pricing</a>
+        </nav>
+      </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
         Clean, fast personal portfolios built for Engineers, Managers, and Students.
       </h1>
       <p class="text-sm sm:text-base max-w-2xl leading-relaxed" style="color:#94A3B8;">
-        Every template is powered by one structured data file, ships with mobile + print-PDF support, and deploys in 48 hours. Click any style below to explore a full live preview.
+        Most templates are built for graphic designers—not technical leaders or STEM builders. Pick a theme below, test live accent colors inside any preview, and get yours launched from your resume in 48 hours.
       </p>
+      <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold">
+        <a
+          href="#demos"
+          class="px-5 py-3 rounded-xl text-slate-950 hover:opacity-90"
+          style="background:#38BDF8;"
+        >
+          Explore 7 Live Previews ↓
+        </a>
+        <a
+          href="#pricing"
+          class="px-5 py-3 rounded-xl text-slate-200 hover:text-white"
+          style="background:#111827; border:1px solid #1F2937;"
+        >
+          See Founding Beta Pricing
+        </a>
+      </div>
     </header>
 
-    {CATEGORIES.map((category) => {
-      const items = SHOWCASE_DEMOS.filter((d) => d.category === category);
-      return (
-        <section class="space-y-4">
-          <div class="flex items-center justify-between pb-2" style="border-bottom:1px solid #1E293B;">
-            <h2 class="text-xs font-tech-mono uppercase tracking-widest font-semibold" style="color:#38BDF8;">
-              For {category}
-            </h2>
-            <span class="text-xs" style="color:#64748B;">{items.length} Live Previews</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {items.map((demo) => (
-              <a
-                href={withBase(`/demo/${demo.slug}`)}
-                class="group rounded-2xl p-6 flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5"
-                style="background:#111827; border:1px solid #1F2937;"
-              >
-                <div class="space-y-2.5">
-                  <div class="text-xs font-tech-mono" style="color:#94A3B8;">
-                    {demo.audience}
+    <!-- Live Demos Grouped by Audience -->
+    <div id="demos" class="space-y-10">
+      {CATEGORIES.map((category) => {
+        const items = SHOWCASE_DEMOS.filter((d) => d.category === category);
+        return (
+          <section class="space-y-4">
+            <div class="flex items-center justify-between pb-2" style="border-bottom:1px solid #1E293B;">
+              <h2 class="text-xs font-tech-mono uppercase tracking-widest font-semibold" style="color:#38BDF8;">
+                For {category}
+              </h2>
+              <span class="text-xs" style="color:#64748B;">{items.length} Live Previews</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {items.map((demo) => (
+                <a
+                  href={withBase(`/demo/${demo.slug}`)}
+                  class="group rounded-2xl p-6 flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5"
+                  style="background:#111827; border:1px solid #1F2937;"
+                >
+                  <div class="space-y-2.5">
+                    <div class="text-xs font-tech-mono" style="color:#94A3B8;">
+                      {demo.audience}
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:underline">{demo.themeName}</h3>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color:#9CA3AF;">{demo.blurb}</p>
                   </div>
-                  <h3 class="text-lg font-bold text-white group-hover:underline">{demo.themeName}</h3>
-                  <p class="text-xs sm:text-sm leading-relaxed" style="color:#9CA3AF;">{demo.blurb}</p>
-                </div>
-                <div class="text-xs font-semibold" style="color:#38BDF8;">
-                  Open Live Preview →
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      );
-    })}
+                  <div class="text-xs font-semibold" style="color:#38BDF8;">
+                    Open Live Preview + Color Switcher →
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
 
+    <!-- How It Works (3 Steps) -->
+    <section id="how-it-works" class="space-y-5">
+      <div class="pb-2" style="border-bottom:1px solid #1E293B;">
+        <h2 class="text-xs font-tech-mono uppercase tracking-widest font-semibold" style="color:#38BDF8;">
+          How It Works — 48-Hour Turnaround
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl p-5 space-y-2" style="background:#111827; border:1px solid #1F2937;">
+          <div class="font-tech-mono text-xs font-bold" style="color:#38BDF8;">01 // PICK YOUR STYLE</div>
+          <div class="text-base font-bold text-white">Choose a theme &amp; accent color</div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:#9CA3AF;">
+            Click any live demo above and try the top-bar color switcher to find the exact look you want.
+          </p>
+        </div>
+        <div class="rounded-2xl p-5 space-y-2" style="background:#111827; border:1px solid #1F2937;">
+          <div class="font-tech-mono text-xs font-bold" style="color:#38BDF8;">02 // SEND YOUR RESUME</div>
+          <div class="text-base font-bold text-white">5-minute intake, zero writing stress</div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:#9CA3AF;">
+            Share your current PDF resume, LinkedIn URL, and 3 highlights—no need to write website copy from scratch.
+          </p>
+        </div>
+        <div class="rounded-2xl p-5 space-y-2" style="background:#111827; border:1px solid #1F2937;">
+          <div class="font-tech-mono text-xs font-bold" style="color:#38BDF8;">03 // APPROVE &amp; LAUNCH</div>
+          <div class="text-base font-bold text-white">Live preview in 48 hours</div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:#9CA3AF;">
+            Review your live preview on mobile and desktop, request tweaks, and connect your domain (or free URL).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founding Beta Pricing Strip -->
+    <section id="pricing" class="space-y-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2" style="border-bottom:1px solid #1E293B;">
+        <h2 class="text-xs font-tech-mono uppercase tracking-widest font-semibold" style="color:#38BDF8;">
+          Transparent Packages
+        </h2>
+        <span class="text-xs font-medium" style="color:#34D399;">
+          First 5 beta spots get launch pricing · Refer a friend for 15% off
+        </span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {PRICING_TIERS.map((tier) => (
+          <div
+            class="rounded-2xl p-6 flex flex-col justify-between gap-5"
+            style={
+              tier.highlight
+                ? 'background:#131E34; border:1.5px solid #38BDF8;'
+                : 'background:#111827; border:1px solid #1F2937;'
+            }
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-white">{tier.name}</h3>
+                <span
+                  class="px-2 py-0.5 rounded-full text-[11px] font-tech-mono font-semibold"
+                  style="background:rgba(16,185,129,0.14); color:#34D399;"
+                >
+                  {tier.beta}
+                </span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl font-extrabold text-white">{tier.price}</span>
+                <span class="text-xs" style="color:#64748B;">standard one-time</span>
+              </div>
+              <p class="text-xs" style="color:#94A3B8;">{tier.audience}</p>
+              <ul class="space-y-2 pt-2 text-xs leading-relaxed" style="color:#CBD5E1;">
+                {tier.features.map((f) => (
+                  <li class="flex items-start gap-2">
+                    <span style="color:#38BDF8;">✓</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href="https://yeabsra.mekdim.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full text-center px-4 py-2.5 rounded-xl text-xs font-semibold hover:opacity-90"
+              style={
+                tier.highlight
+                  ? 'background:#38BDF8; color:#0F172A;'
+                  : 'background:rgba(255,255,255,0.08); color:#F8FAFC;'
+              }
+            >
+              Request {tier.name} →
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Footer -->
     <footer
       class="rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       style="background:#111827; border:1px solid #1F2937;"
     >
       <div>
-        <div class="text-base font-bold text-white">Want one customized from your resume?</div>
+        <div class="text-base font-bold text-white">Ready to launch your portfolio?</div>
         <div class="text-xs sm:text-sm mt-0.5" style="color:#9CA3AF;">
-          Pick a theme above and send your resume or LinkedIn link—delivered in 48 hours.
+          Built and maintained by Yeabsra Mekdim — reach out with your preferred theme and resume.
         </div>
       </div>
       <a
@@ -77,7 +241,7 @@ const CATEGORIES: DemoShowcaseItem['category'][] = [
         class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-950 shrink-0"
         style="background:#38BDF8;"
       >
-        Built by Yeabsra Mekdim ↗
+        Contact Yeabsra Mekdim ↗
       </a>
     </footer>
   </main>
