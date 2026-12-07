@@ -153,6 +153,16 @@ const primaryEdu = data.education[0];
               ))}
             </div>
           )}
+          {data.education.slice(1).length > 0 && (
+            <div class="pt-2.5 space-y-1.5" style="border-top:1px solid #F3F4F6;">
+              {data.education.slice(1).map((ed) => (
+                <div class="text-xs">
+                  <span class="font-semibold text-gray-900">{ed.degree}</span>
+                  <span class="text-gray-500"> · {ed.institution} ({ed.period})</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -188,7 +198,7 @@ const primaryEdu = data.education[0];
                 {p.stage && (
                   <span
                     class="px-2.5 py-0.5 rounded-md font-semibold"
-                    style="background:#EFF6FF; color:#1D4ED8;"
+                    style="background:rgba(15,23,42,0.05); color:var(--theme-accent);"
                   >
                     {p.stage}
                   </span>
