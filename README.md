@@ -1,3 +1,71 @@
 # Portfolio Studio
 
-Initializing repository.
+Multi-theme static portfolio engine built with **Astro 5 + Tailwind CSS v4 + TypeScript + Zod**.  
+One universal `profile.json` schema powers distinct, audience-tailored portfolio designs for **Engineers**, **Managers**, and **Students**—deployed statically at $0 hosting cost.
+
+## Flagship Themes Included
+
+| Theme Preset | Target Audience | Modes & Aesthetic |
+| :--- | :--- | :--- |
+| `cad-blueprint` | Hardware, Process, Robotics & Systems Engineers | **Dark Navy** (`dark`) or **Graph Paper** (`light`) technical spec layout |
+| `editorial-executive` | Managers, Directors, PMs & Operations Leads | Warm alabaster paper, editorial serif headlines, executive scope strip, print-ready bio PDF |
+| `campus-bento` | Students, Interns & Early-Career Builders | Modular rounded Bento tiles, live availability pill, coursework & capstone project cards |
+
+## Quick Start
+
+```bash
+npm install
+
+# Preview the public multi-theme showcase catalog
+npm run dev:showcase
+
+# Or preview individual demo personas directly
+npm run dev:engineer
+npm run dev:manager
+npm run dev:student
+```
+
+## Managing Clients
+
+```bash
+# 1. Create a new client folder from a flagship preset
+npm run new-client -- jane-doe --preset=campus-bento
+
+# 2. Edit clients/jane-doe/profile.json (and add optional cv.pdf / avatar.webp in clients/jane-doe/assets/)
+
+# 3. Validate schema & visual guardrails
+npm run validate -- jane-doe
+
+# 4. Preview locally
+CLIENT=jane-doe npm run dev
+
+# 5. Build static site for deployment
+CLIENT=jane-doe npm run build
+
+# Optional: Export a clean standalone repo for clients who buy code ownership
+npm run export-client -- jane-doe
+```
+
+## Documentation
+
+- [`docs/SCHEMA.md`](docs/SCHEMA.md) — Universal `profile.json` specification, persona defaults, and content guardrails
+- [`docs/CLIENT_ONBOARDING.md`](docs/CLIENT_ONBOARDING.md) — 5-minute Client Intake Form + Resume-to-`profile.json` AI prompt
+- [`docs/PRICING_AND_OUTREACH.md`](docs/PRICING_AND_OUTREACH.md) — 3-tier pricing menu, policies, and DM/LinkedIn outreach scripts
+- [`docs/DEPLOYMENT_SOP.md`](docs/DEPLOYMENT_SOP.md) — Cloudflare Pages Managed multi-site & Standalone Handoff deployment SOP
+
+## Repository Layout
+
+```text
+portfolio-studio/
+├── clients/               # One self-contained folder per client (+ 3 built-in demos)
+├── docs/                  # Business, schema, onboarding, and deployment docs
+├── public/                # Default fallback favicon
+├── scripts/               # CLI helpers (new-client, validate-client, export-client)
+└── src/
+    ├── components/        # BaseLayout (SEO/OG/Fonts) & ShowcaseLanding
+    ├── lib/               # Client loader & showcase demo registry
+    ├── pages/             # index.astro (active client/showcase) & demo/[slug].astro
+    ├── schema/            # Zod schema & TypeScript types
+    ├── styles/            # Tailwind v4 + blueprint grid + print-to-PDF CSS
+    └── themes/            # Isolated theme renderers (CadBlueprint, EditorialExecutive, CampusBento)
+```

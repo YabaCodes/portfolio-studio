@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "editorial-executive",
+    "mode": "light",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "about",
+      "experience",
+      "projects",
+      "competencies",
+      "education",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Maya Lin — Director of Technical Program Management",
+    "description": "Aligning engineering strategy, global operations, and reliable multi-site delivery.",
+    "domain": "mayalin.co",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Maya Lin",
+    "monogram": "ML",
+    "role": "Director of Technical Program Management",
+    "tagline": "Aligning engineering strategy, global operations, and reliable delivery.",
+    "location": "Singapore · Global Operations",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": false,
+      "label": "",
+      "tone": "emerald"
+    },
+    "summary": [
+      "Operations and technical program leader with 11+ years guiding cross-functional R&D, supply chain, and commercial launches across Asia-Pacific and Europe.",
+      "Focused on building resilient delivery rhythms, executive stakeholder alignment, and accountable engineering organizations."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "45+",
+      "label": "Cross-Functional Team",
+      "sublabel": "Engineering, QA & Operations"
+    },
+    {
+      "value": "$24M",
+      "label": "Portfolio Budget",
+      "sublabel": "Multi-year CapEx & OpEx"
+    },
+    {
+      "value": "4 Sites",
+      "label": "Global Launches",
+      "sublabel": "TW, SG, DE, US"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Director, Technical Program Management",
+      "organization": "Vanguard Health Technologies",
+      "location": "Singapore",
+      "period": "2022 – Present",
+      "summary": "Own executive portfolio governance, phase-gate readiness, and P&L alignment across 4 flagship platforms.",
+      "highlights": [
+        "Reduced average time-to-market by 22% by unifying R&D phase gates with global supplier readiness reviews.",
+        "Led quarterly executive business reviews and multi-year capital planning across 4 international hubs."
+      ],
+      "tags": ["Portfolio Governance", "Executive Alignment", "CapEx"]
+    },
+    {
+      "role": "Senior Operations Program Manager",
+      "organization": "Stratos Industrial Group",
+      "location": "Singapore",
+      "period": "2018 – 2022",
+      "summary": "Directed regional manufacturing expansion and supply-chain localization programs.",
+      "highlights": [
+        "Delivered greenfield facility qualification on schedule, scaling to a 300-person commercial manufacturing site.",
+        "Negotiated strategic multi-year equipment and tooling agreements reducing capital spend by 14%."
+      ],
+      "tags": ["Site Expansion", "Supply Chain", "NPI Transfer"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Global Multi-Site NPI Transformation",
+      "role": "Executive Sponsor",
+      "period": "2023 – 2024",
+      "stage": "ENTERPRISE ROLLOUT",
+      "summary": "Standardized program governance, risk escalation, and quarterly capacity planning across 4 international engineering hubs.",
+      "impact": "Achieved 96% on-time milestone delivery across 14 consecutive quarters.",
+      "tags": ["Governance", "Scaling Teams", "Operations"],
+      "links": []
+    }
+  ],
+  "competencies": [
+    {
+      "group": "Leadership & Strategy",
+      "items": ["Portfolio Governance", "Org Scaling", "P&L & CapEx Ownership", "Board Reporting"]
+    },
+    {
+      "group": "Operational Excellence",
+      "items": ["Global NPI Transfer", "Risk Management", "Supplier Partnerships", "Change Management"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Executive MBA",
+      "institution": "INSEAD",
+      "period": "2020 – 2021",
+      "gpa": null,
+      "focus": "Global Strategy & Operations",
+      "coursework": []
+    },
+    {
+      "degree": "B.S. in Industrial & Systems Engineering",
+      "institution": "National University of Singapore",
+      "period": "2010 – 2014",
+      "gpa": null,
+      "focus": null,
+      "coursework": []
+    }
+  ],
+  "publications": [],
+  "contact": {
+    "heading": "Executive Inquiries & Speaking",
+    "note": "Open to leadership conversations, advisory discussions, and operations transformation.",
+    "email": "maya@mayalin.co",
+    "links": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://linkedin.com"
+      }
+    ]
+  }
+}

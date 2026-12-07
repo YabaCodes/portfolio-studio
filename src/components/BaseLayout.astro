@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  domain?: string;
+  ogImage?: string | null;
+  fontPreset?: 'cad-blueprint' | 'editorial-executive' | 'campus-bento' | 'showcase';
+}
+
+const {
+  title,
+  description,
+  domain = '',
+  ogImage = null,
+  fontPreset = 'campus-bento',
+} = Astro.props;
+
+const canonicalUrl = domain
+  ? domain.startsWith('http')
+    ? domain
+    : `https://${domain}`
+  : null;
+
+const FONT_URLS: Record<string, string> = {
+  'cad-blueprint':
+    'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap',
+  'editorial-executive':
+    'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+  'campus-bento':
+    'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap',
+  showcase:
+    'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap',
+};
+
+const fontHref = FONT_URLS[fontPreset] || FONT_URLS['campus-bento'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- OpenGraph / LinkedIn / WhatsApp Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {ogImage && <meta property="og:image" content={withBase(ogImage)} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontHref} />
+  </head>
+  <body class="m-0 p-0 font-body-sans">
+    <slot />
+  </body>
+</html>

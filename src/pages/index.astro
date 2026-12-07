@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ShowcaseLanding from '../components/ShowcaseLanding.astro';
+import ThemeRenderer from '../themes/ThemeRenderer.astro';
+import {
+  getActiveClientSlug,
+  isShowcaseMode,
+  loadClientProfile,
+} from '../lib/clientLoader';
+
+const showcase = isShowcaseMode();
+const profile = showcase ? null : loadClientProfile(getActiveClientSlug());
+---
+
+{showcase ? (
+  <BaseLayout
+    title="Portfolio Studio — Live Theme Catalog"
+    description="Interactive portfolio template demos built for Engineers, Managers, and Students."
+    fontPreset="showcase"
+  >
+    <ShowcaseLanding />
+  </BaseLayout>
+) : (
+  profile && (
+    <BaseLayout
+      title={profile.seo.title}
+      description={profile.seo.description}
+      domain={profile.seo.domain}
+      ogImage={profile.seo.ogImage}
+      fontPreset={profile.theme.preset}
+    >
+      <ThemeRenderer data={profile} />
+    </BaseLayout>
+  )
+)}

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import ThemeRenderer from '../../themes/ThemeRenderer.astro';
+import { withBase } from '../../lib/paths';
+import {
+  SHOWCASE_DEMOS,
+  isShowcaseMode,
+  loadDemoProfile,
+} from '../../lib/clientLoader';
+
+export function getStaticPaths() {
+  // Never leak demo routes into real paying clients' production builds
+  if (!isShowcaseMode() && !import.meta.env.DEV) {
+    return [];
+  }
+  return SHOWCASE_DEMOS.map((demo) => ({
+    params: { slug: demo.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const { meta, profile } = loadDemoProfile(slug!);
+---
+
+<BaseLayout
+  title={`${meta.themeName} — Portfolio Studio Demo`}
+  description={meta.blurb}
+  fontPreset={profile.theme.preset}
+>
+  <!-- Floating Demo Theme Switcher (hidden on print) -->
+  <div
+    class="no-print sticky top-0 z-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-display-sans"
+    style="background:rgba(15,23,42,0.95); color:#F8FAFC; border-bottom:1px solid rgba(148,163,184,0.22); backdrop-filter:blur(8px);"
+  >
+    <a href={withBase('/')} class="font-semibold hover:underline" style="color:#38BDF8;">
+      ← All Templates
+    </a>
+    <div class="flex flex-wrap items-center gap-1.5">
+      {SHOWCASE_DEMOS.map((item) => (
+        <a
+          href={withBase(`/demo/${item.slug}`)}
+          class="px-2.5 py-1 rounded-md transition-colors"
+          style={
+            item.slug === slug
+              ? 'background:#38BDF8; color:#0F172A; font-weight:700;'
+              : 'background:rgba(255,255,255,0.08); color:#E2E8F0;'
+          }
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <ThemeRenderer data={profile} />
+</BaseLayout>
