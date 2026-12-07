@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../components/BaseLayout.astro';
+import ThemeRenderer from '../../../themes/ThemeRenderer.astro';
+import {
+  isShowcaseMode,
+  listClientPreviewSlugs,
+  loadClientProfile,
+} from '../../../lib/clientLoader';
+import { ThemePresetSchema, type ThemePreset } from '../../../schema/profile.schema';
+
+export function getStaticPaths() {
+  // Automatically emit per-theme preview links (/preview/<client>/<theme>/) in showcase/dev mode only
+  if (!isShowcaseMode() && !import.meta.env.DEV) {
+    return [];
+  }
+  const slugs = listClientPreviewSlugs();
+  const themes: ThemePreset[] = [...ThemePresetSchema.options];
+  return slugs.flatMap((slug) =>
+    themes.map((theme) => ({
+      params: { slug, theme },
+    })),
+  );
+}
+
+const { slug, theme } = Astro.params;
+const baseProfile = loadClientProfile(slug!);
+const chosenPreset = theme as ThemePreset;
+const defaultMode =
+  chosenPreset === 'cad-blueprint' || chosenPreset === 'obsidian-systems'
+    ? 'dark'
+    : 'light';
+
+const profile = {
+  ...baseProfile,
+  theme: {
+    ...baseProfile.theme,
+    preset: chosenPreset,
+    mode: defaultMode,
+  },
+};
+---
+
+<BaseLayout
+  title={profile.seo.title}
+  description={profile.seo.description}
+  domain={profile.seo.domain}
+  ogImage={profile.seo.ogImage}
+  fontPreset={profile.theme.preset}
+>
+  <ThemeRenderer data={profile} />
+</BaseLayout>
