@@ -1,0 +1,144 @@
+import { z } from 'zod';
+
+export const ThemePresetSchema = z.enum([
+  'cad-blueprint',
+  'editorial-executive',
+  'campus-bento',
+]);
+
+export const SectionKeySchema = z.enum([
+  'hero',
+  'metrics',
+  'about',
+  'experience',
+  'projects',
+  'competencies',
+  'education',
+  'publications',
+  'contact',
+]);
+
+export const LinkSchema = z.object({
+  label: z.string().min(1),
+  url: z.string().min(1),
+});
+
+export const SocialLinkSchema = z.object({
+  platform: z.string().min(1),
+  label: z.string().min(1),
+  url: z.string().min(1),
+});
+
+export const ProfileSchema = z.object({
+  schemaVersion: z.literal('1.0'),
+  theme: z.object({
+    preset: ThemePresetSchema,
+    mode: z.enum(['light', 'dark']).default('light'),
+    accentColor: z
+      .string()
+      .regex(/^#[0-9A-Fa-f]{6}$/, 'accentColor must be a 6-digit hex code like #0284C7')
+      .nullable()
+      .optional(),
+    sectionOrder: z.array(SectionKeySchema).min(1),
+  }),
+  seo: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    domain: z.string().optional().default(''),
+    ogImage: z.string().nullable().optional(),
+  }),
+  profile: z.object({
+    name: z.string().min(1),
+    monogram: z.string().min(1).max(3),
+    role: z.string().min(1),
+    tagline: z.string().min(1),
+    location: z.string().min(1),
+    avatarUrl: z.string().nullable().optional(),
+    resumeUrl: z.string().nullable().optional(),
+    availability: z
+      .object({
+        show: z.boolean().default(false),
+        label: z.string().default(''),
+        tone: z.enum(['emerald', 'blue', 'amber', 'cyan']).default('emerald'),
+      })
+      .optional(),
+    summary: z.array(z.string().min(1)).default([]),
+  }),
+  metrics: z
+    .array(
+      z.object({
+        value: z.string().min(1),
+        label: z.string().min(1),
+        sublabel: z.string().optional().default(''),
+      }),
+    )
+    .default([]),
+  experience: z
+    .array(
+      z.object({
+        role: z.string().min(1),
+        organization: z.string().min(1),
+        location: z.string().optional().default(''),
+        period: z.string().min(1),
+        summary: z.string().optional().default(''),
+        highlights: z.array(z.string().min(1)).default([]),
+        tags: z.array(z.string().min(1)).default([]),
+      }),
+    )
+    .default([]),
+  projects: z
+    .array(
+      z.object({
+        title: z.string().min(1),
+        role: z.string().optional().default(''),
+        period: z.string().optional().default(''),
+        stage: z.string().optional().default(''),
+        summary: z.string().min(1),
+        impact: z.string().optional().default(''),
+        tags: z.array(z.string().min(1)).default([]),
+        links: z.array(LinkSchema).default([]),
+      }),
+    )
+    .default([]),
+  competencies: z
+    .array(
+      z.object({
+        group: z.string().min(1),
+        items: z.array(z.string().min(1)).min(1),
+      }),
+    )
+    .default([]),
+  education: z
+    .array(
+      z.object({
+        degree: z.string().min(1),
+        institution: z.string().min(1),
+        period: z.string().min(1),
+        gpa: z.string().nullable().optional(),
+        focus: z.string().nullable().optional(),
+        coursework: z.array(z.string().min(1)).default([]),
+      }),
+    )
+    .default([]),
+  publications: z
+    .array(
+      z.object({
+        type: z.string().min(1),
+        title: z.string().min(1),
+        venue: z.string().min(1),
+        year: z.string().min(1),
+        url: z.string().nullable().optional(),
+      }),
+    )
+    .default([]),
+  contact: z.object({
+    heading: z.string().min(1),
+    note: z.string().optional().default(''),
+    email: z.string().email(),
+    links: z.array(SocialLinkSchema).default([]),
+  }),
+});
+
+export type PortfolioProfile = z.infer<typeof ProfileSchema>;
+export type ThemePreset = z.infer<typeof ThemePresetSchema>;
+export type SectionKey = z.infer<typeof SectionKeySchema>;

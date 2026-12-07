@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "cad-blueprint",
+    "mode": "dark",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "projects",
+      "experience",
+      "competencies",
+      "publications",
+      "education",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Daniel Sato — Senior Mechanical & Process Development Engineer",
+    "description": "Precision automation from early prototype to mass production. Equipment lifecycle, robotics, and high-volume manufacturing.",
+    "domain": "danielsato.eng",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Daniel Sato",
+    "monogram": "DS",
+    "role": "Senior Mechanical & Process Development Engineer",
+    "tagline": "Precision automation from early prototype to mass production.",
+    "location": "Taipei, Taiwan",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "OPEN TO TECHNICAL ADVISORY",
+      "tone": "cyan"
+    },
+    "summary": [
+      "Mechanical and process engineering lead specializing in high-speed automated assembly lines, supplier technical alignment, and regulated medical device industrialization.",
+      "Track record guiding multidisciplinary teams from URS definition and DFM reviews through FAT/SAT qualification and stable production ramp."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "160 ppm",
+      "label": "Peak Line Output",
+      "sublabel": "Robotic assembly systems"
+    },
+    {
+      "value": "$11M",
+      "label": "CapEx Delivered",
+      "sublabel": "14 global equipment lines"
+    },
+    {
+      "value": "99.2%",
+      "label": "Qualified Yield",
+      "sublabel": "Post-ramp OEE performance"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Senior Process Development Engineer (Team Lead)",
+      "organization": "Precision MedTech Systems",
+      "location": "Taipei, Taiwan",
+      "period": "2022 – Present",
+      "summary": "Lead multidisciplinary equipment development, process integration, and industrialization across global sites.",
+      "highlights": [
+        "Lead 8 process and automation engineers across concept design, vendor FAT/SAT, and production site transfer.",
+        "Standardized URS and risk-assessment templates across 5 European and Asian custom machine builders.",
+        "Guided transition from clinical low-volume builds to 160 parts/min high-volume fully automated lines."
+      ],
+      "tags": ["Automation", "NPI", "CapEx", "IQ/OQ/PQ"]
+    },
+    {
+      "role": "Manufacturing Equipment Engineer",
+      "organization": "Apex Robotics Industrial",
+      "location": "Hsinchu, Taiwan",
+      "period": "2018 – 2022",
+      "summary": "Designed and commissioned automated test and assembly equipment for high-volume electromechanical products.",
+      "highlights": [
+        "Commissioned 6 automated vision-inspection and packaging cells reducing manual scrap by 31%.",
+        "Collaborated with R&D on DFM/DFA redesigns that cut unit assembly cycle time by 18%."
+      ],
+      "tags": ["Vision Systems", "DFM/DFA", "PLC/SCADA"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "SMART Modular Robot-Track Line",
+      "role": "Lead Process Engineer",
+      "period": "2023 – 2025",
+      "stage": "MASS PRODUCTION",
+      "summary": "Flexible multi-station robotic assembly architecture scaling seamlessly from low-volume clinical runs to full commercial rate.",
+      "impact": "Reduced product changeover time by 42% and floor footprint by 28%.",
+      "tags": ["6-Axis Robotics", "Vision Inspection", "IQ/OQ/PQ"],
+      "links": []
+    },
+    {
+      "title": "High-Speed Ultrasonic Welding Cell",
+      "role": "Equipment Owner",
+      "period": "2021 – 2023",
+      "stage": "QUALIFIED",
+      "summary": "Automated inline weld cell with closed-loop force/energy monitoring and automated reject sorting.",
+      "impact": "Eliminated manual weld variance; improved CpK from 1.18 to 1.85.",
+      "tags": ["Process Validation", "PLC/SCADA", "SPC"],
+      "links": []
+    }
+  ],
+  "competencies": [
+    {
+      "group": "Equipment Lifecycle",
+      "items": ["URS / FMEA", "Supplier Alignment", "FAT / SAT", "IQ / OQ / PQ", "NPI Transfer"]
+    },
+    {
+      "group": "Engineering & Tools",
+      "items": ["SolidWorks CAD", "GD&T", "Minitab / SPC", "DFM / DFA", "CapEx Budgeting"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.S. in Mechanical Engineering",
+      "institution": "National Taiwan University",
+      "period": "2016 – 2018",
+      "gpa": null,
+      "focus": "Precision Mechatronics & Control",
+      "coursework": []
+    }
+  ],
+  "publications": [
+    {
+      "type": "PATENT",
+      "title": "Modular High-Speed Indexing Nest Assembly for Regulated Medical Devices",
+      "venue": "USPTO",
+      "year": "2024",
+      "url": null
+    }
+  ],
+  "contact": {
+    "heading": "Technical Dialogue & Advisory",
+    "note": "Open to conversations on automation architecture, medical device NPI, and scaling manufacturing programs.",
+    "email": "daniel@danielsato.eng",
+    "links": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://linkedin.com"
+      },
+      {
+        "platform": "github",
+        "label": "GitHub",
+        "url": "https://github.com"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+# Universal `profile.json` Schema (v1.0)
+
+Every client lives in `clients/<client-slug>/profile.json` (with optional files like `cv.pdf`, `avatar.webp`, or `og-preview.png` inside `clients/<client-slug>/assets/`).  
+When `CLIENT=<client-slug>` is built, Astro mounts `clients/<client-slug>/assets/` as the site's root public folder—so `/cv.pdf` and `/avatar.webp` work automatically without ever exposing another client's files.
+
+## Theme Presets & Persona Defaults
+
+| Persona | `theme.preset` | `theme.mode` | Recommended `sectionOrder` |
+| :--- | :--- | :--- | :--- |
+| **Engineers** | `cad-blueprint` | `dark` or `light` | `hero → metrics → projects → experience → competencies → publications → education → contact` |
+| **Managers** | `editorial-executive` | `light` | `hero → metrics → about → experience → projects → competencies → education → contact` |
+| **Students** | `campus-bento` | `light` | `hero → metrics → projects → education → experience → competencies → contact` |
+
+### Accent Color Override
+Set `theme.accentColor` to `null` to use the theme's built-in palette, or supply any 6-digit hex code (e.g. `"#B45309"`, `"#0D9488"`, `"#4F46E5"`) to personalize a client's site in seconds.
+
+## Null-Safe Behavior
+All themes automatically omit empty sections:
+- `experience: []` → hides Experience block (ideal for freshmen/sophomores with mostly projects)
+- `publications: []` → hides Patents & Publications block
+- `profile.avatarUrl: null` → falls back cleanly to `profile.monogram`
+- `profile.resumeUrl: null` → hides PDF Download link (Editorial Executive falls back to `Print Bio PDF`)
+
+## Content Guardrails (Checked by `npm run validate`)
+
+Keep client text inside these limits so typography stays balanced across mobile and desktop:
+
+| Field | Recommended Limit |
+| :--- | :--- |
+| `profile.tagline` | 4–10 words (1–2 display lines) |
+| `profile.summary` | 1–2 paragraphs (40–70 words total) |
+| `metrics` | 3 items; `value` ≤ 8 characters (e.g. `160 ppm`, `$11M`, `3.92`) |
+| `experience[].highlights` | 2–3 concise bullets per role |
+| `projects` | 2–3 strongest programs, capstones, or initiatives |
+| `competencies` | 2–3 groups with 4–6 concise tags each |
+
+See `src/schema/profile.schema.ts` for the strict Zod TypeScript definition and `clients/_demo-*/profile.json` for complete valid examples.

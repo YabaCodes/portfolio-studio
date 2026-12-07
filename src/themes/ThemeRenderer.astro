@@ -1,0 +1,17 @@
+---
+import type { PortfolioProfile } from '../schema/profile.schema';
+import CadBlueprint from './CadBlueprint.astro';
+import EditorialExecutive from './EditorialExecutive.astro';
+import CampusBento from './CampusBento.astro';
+
+interface Props {
+  data: PortfolioProfile;
+}
+
+const { data } = Astro.props;
+const preset = data.theme.preset;
+---
+
+{preset === 'cad-blueprint' && <CadBlueprint data={data} />}
+{preset === 'editorial-executive' && <EditorialExecutive data={data} />}
+{preset === 'campus-bento' && <CampusBento data={data} />}

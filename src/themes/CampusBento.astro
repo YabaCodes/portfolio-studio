@@ -1,0 +1,283 @@
+---
+import type { PortfolioProfile } from '../schema/profile.schema';
+
+interface Props {
+  data: PortfolioProfile;
+}
+
+const { data } = Astro.props;
+const accent = data.theme.accentColor || '#2563EB';
+const primaryEdu = data.education[0];
+---
+
+<div class="min-h-screen px-4 sm:px-8 py-6 sm:py-12 font-display-sans" style="background:#F4F5F7; color:#111827;">
+  <main class="max-w-5xl mx-auto grid grid-cols-12 gap-4">
+    <!-- Hero Bento Tile -->
+    <section
+      id="hero"
+      class="col-span-12 lg:col-span-8 rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5"
+      style="background:#FFFFFF; border:1px solid #E5E7EB;"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        {data.profile.availability?.show ? (
+          <span
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold"
+            style="background:#ECFDF5; color:#047857;"
+          >
+            <span class="w-2 h-2 rounded-full inline-block" style="background:#10B981;"></span>
+            {data.profile.availability.label}
+          </span>
+        ) : (
+          <span class="text-xs font-semibold uppercase tracking-wider" style="color:#6B7280;">
+            Portfolio
+          </span>
+        )}
+        <span class="text-xs" style="color:#6B7280;">{data.profile.location}</span>
+      </div>
+
+      <div class="flex items-start gap-4">
+        {data.profile.avatarUrl ? (
+          <img
+            src={data.profile.avatarUrl}
+            alt={data.profile.name}
+            class="w-16 h-16 rounded-2xl object-cover shrink-0"
+          />
+        ) : (
+          <div
+            class="w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-extrabold shrink-0 text-white"
+            style={`background:${accent};`}
+          >
+            {data.profile.monogram}
+          </div>
+        )}
+        <div class="space-y-1.5">
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            {data.profile.name}
+          </h1>
+          <p class="text-sm font-semibold" style={`color:${accent};`}>
+            {data.profile.role}
+          </p>
+          <p class="text-sm sm:text-base leading-relaxed pt-1" style="color:#4B5563;">
+            {data.profile.tagline}
+          </p>
+        </div>
+      </div>
+
+      {data.profile.summary.length > 0 && (
+        <p class="text-xs sm:text-sm leading-relaxed" style="color:#4B5563;">
+          {data.profile.summary[0]}
+        </p>
+      )}
+
+      <div class="no-print flex flex-wrap items-center gap-2.5">
+        {data.profile.resumeUrl ? (
+          <a
+            href={data.profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white hover:opacity-90"
+            style="background:#111827;"
+          >
+            Download Resume PDF
+          </a>
+        ) : (
+          <a
+            href={`mailto:${data.contact.email}`}
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white hover:opacity-90"
+            style="background:#111827;"
+          >
+            Email Me
+          </a>
+        )}
+        {data.contact.links.map((l) => (
+          <a
+            href={l.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold hover:opacity-85"
+            style="background:#F3F4F6; color:#1F2937;"
+          >
+            {l.label} ↗
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Metrics + Education Side Bento Column -->
+    <div class="col-span-12 lg:col-span-4 grid grid-cols-2 gap-4">
+      {data.metrics.slice(0, 2).map((m, idx) => (
+        <div
+          class="rounded-2xl p-5 flex flex-col justify-between text-white"
+          style={idx === 0 ? `background:${accent};` : 'background:#111827;'}
+        >
+          <span class="text-xs opacity-80">{m.label}</span>
+          <span class="text-3xl font-extrabold tracking-tight mt-2">{m.value}</span>
+          {m.sublabel && <span class="text-xs opacity-85 mt-1">{m.sublabel}</span>}
+        </div>
+      ))}
+
+      {primaryEdu && (
+        <div
+          class="col-span-2 rounded-2xl p-5 space-y-2.5"
+          style="background:#FFFFFF; border:1px solid #E5E7EB;"
+        >
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold uppercase tracking-wider" style="color:#6B7280;">Education</span>
+            <span style="color:#6B7280;">{primaryEdu.period}</span>
+          </div>
+          <div>
+            <div class="text-sm font-bold">{primaryEdu.degree}</div>
+            <div class="text-xs mt-0.5" style="color:#4B5563;">
+              {primaryEdu.institution}{primaryEdu.gpa ? ` · GPA ${primaryEdu.gpa}` : ''}
+            </div>
+          </div>
+          {primaryEdu.coursework.length > 0 && (
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              {primaryEdu.coursework.map((course) => (
+                <span class="px-2 py-0.5 rounded-lg text-xs" style="background:#F3F4F6; color:#374151;">
+                  {course}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+
+    <!-- Projects Section -->
+    {data.projects.length > 0 && (
+      <>
+        <div id="projects" class="col-span-12 pt-2 flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color:#6B7280;">
+            Featured Projects &amp; Builds
+          </h2>
+          <span class="text-xs font-semibold" style={`color:${accent};`}>
+            {data.projects.length} Highlighted
+          </span>
+        </div>
+
+        {data.projects.map((p) => (
+          <article
+            class="col-span-12 md:col-span-4 rounded-2xl p-5 flex flex-col justify-between gap-4"
+            style="background:#FFFFFF; border:1px solid #E5E7EB;"
+          >
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                {p.stage && (
+                  <span
+                    class="px-2.5 py-0.5 rounded-md font-semibold"
+                    style="background:#EFF6FF; color:#1D4ED8;"
+                  >
+                    {p.stage}
+                  </span>
+                )}
+                {p.period && <span style="color:#6B7280;">{p.period}</span>}
+              </div>
+              <h3 class="text-base font-bold leading-snug">{p.title}</h3>
+              <p class="text-xs sm:text-sm leading-relaxed" style="color:#4B5563;">{p.summary}</p>
+              {p.impact && (
+                <p class="text-xs font-semibold" style="color:#047857;">★ {p.impact}</p>
+              )}
+            </div>
+
+            <div class="space-y-2.5 pt-3" style="border-top:1px solid #F3F4F6;">
+              {p.tags.length > 0 && (
+                <div class="flex flex-wrap gap-1.5">
+                  {p.tags.map((tag) => (
+                    <span class="px-2 py-0.5 rounded-md text-xs" style="background:#F3F4F6; color:#374151;">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {p.links.length > 0 && (
+                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold" style={`color:${accent};`}>
+                  {p.links.map((l) => (
+                    <a href={l.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                      {l.label} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </>
+    )}
+
+    <!-- Experience Tile -->
+    {data.experience.length > 0 && (
+      <section
+        id="experience"
+        class="col-span-12 md:col-span-6 rounded-2xl p-5 sm:p-6 space-y-4"
+        style="background:#FFFFFF; border:1px solid #E5E7EB;"
+      >
+        <h2 class="text-xs font-bold uppercase tracking-wider" style="color:#6B7280;">
+          Experience &amp; Labs
+        </h2>
+        <div class="space-y-4">
+          {data.experience.map((e) => (
+            <article class="space-y-1">
+              <div class="text-sm font-bold">{e.role}</div>
+              <div class="text-xs font-semibold" style={`color:${accent};`}>
+                {e.organization} · {e.period}
+              </div>
+              {e.highlights.length > 0 ? (
+                <ul class="text-xs sm:text-sm space-y-1 list-disc pl-4 pt-1 leading-relaxed" style="color:#4B5563;">
+                  {e.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              ) : (
+                e.summary && <p class="text-xs sm:text-sm leading-relaxed" style="color:#4B5563;">{e.summary}</p>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Skills + Contact Stack -->
+    <div class={`${data.experience.length > 0 ? 'col-span-12 md:col-span-6' : 'col-span-12'} flex flex-col gap-4`}>
+      {data.competencies.length > 0 && (
+        <section
+          id="competencies"
+          class="rounded-2xl p-5 sm:p-6 space-y-3.5 flex-1"
+          style="background:#FFFFFF; border:1px solid #E5E7EB;"
+        >
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color:#6B7280;">
+            Technical &amp; Lab Stack
+          </h2>
+          {data.competencies.map((c) => (
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold">{c.group}</div>
+              <div class="flex flex-wrap gap-1.5">
+                {c.items.map((item) => (
+                  <span class="px-2.5 py-1 rounded-lg text-xs" style="background:#F3F4F6; color:#1F2937;">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <footer
+        id="contact"
+        class="rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 text-white"
+        style="background:#111827;"
+      >
+        <div class="space-y-1">
+          <h2 class="text-base font-bold">{data.contact.heading}</h2>
+          {data.contact.note && <p class="text-xs" style="color:#9CA3AF;">{data.contact.note}</p>}
+        </div>
+        <a
+          href={`mailto:${data.contact.email}`}
+          class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white hover:opacity-90"
+          style={`background:${accent};`}
+        >
+          {data.contact.email} →
+        </a>
+      </footer>
+    </div>
+  </main>
+</div>

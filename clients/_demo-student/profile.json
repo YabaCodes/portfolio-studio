@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "campus-bento",
+    "mode": "light",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "projects",
+      "education",
+      "experience",
+      "competencies",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Jordan Park — B.S. Electrical & Computer Engineering '27",
+    "description": "Building embedded systems, robotics firmware, and clean hardware-software tools.",
+    "domain": "jordanpark.dev",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Jordan Park",
+    "monogram": "JP",
+    "role": "B.S. Electrical & Computer Engineering '27",
+    "tagline": "Building embedded systems, robotics firmware, and clean developer tools.",
+    "location": "San Diego, CA",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Seeking Summer 2027 Internship",
+      "tone": "emerald"
+    },
+    "summary": [
+      "Junior ECE student passionate about real-time embedded firmware, autonomous robotics, and hardware-software co-design."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "3.92",
+      "label": "Cumulative GPA",
+      "sublabel": "Dean's Honor List"
+    },
+    {
+      "value": "2027",
+      "label": "Expected Grad",
+      "sublabel": "UC San Diego"
+    },
+    {
+      "value": "4",
+      "label": "Hardware Builds",
+      "sublabel": "PCB + Embedded C++"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Undergraduate Research Assistant — Autonomous Systems Lab",
+      "organization": "UC San Diego",
+      "location": "San Diego, CA",
+      "period": "Jan 2026 – Present",
+      "summary": "Sensor fusion and localization software for indoor autonomous drones.",
+      "highlights": [
+        "Developing ROS2 sensor fusion pipelines combining IMU and stereo depth cameras for GPS-denied flight."
+      ],
+      "tags": ["ROS2", "C++", "Sensor Fusion"]
+    },
+    {
+      "role": "Embedded Systems Intern",
+      "organization": "PulseWave Sensors",
+      "location": "San Diego, CA",
+      "period": "Summer 2025",
+      "summary": "Hardware-in-the-loop bring-up automation and firmware validation.",
+      "highlights": [
+        "Wrote automated Python hardware-in-the-loop tests cutting board verification time by 35%."
+      ],
+      "tags": ["Python", "STM32", "HIL Testing"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Autonomous Maze-Solving Rover",
+      "role": "Firmware & Controls Lead",
+      "period": "Spring 2026",
+      "stage": "CAPSTONE",
+      "summary": "STM32-based micro-rover with LiDAR SLAM, PID motor control, and live wireless telemetry dashboard.",
+      "impact": "1st Place out of 38 teams at IEEE Micromouse Regional Competition.",
+      "tags": ["STM32", "C++", "PID Control", "KiCad"],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com" },
+        { "label": "Demo", "url": "https://example.com" }
+      ]
+    },
+    {
+      "title": "Low-Power IoT Air Quality Node",
+      "role": "Hardware Designer",
+      "period": "Fall 2025",
+      "stage": "LAB PROJECT",
+      "summary": "Custom 4-layer ESP32 PCB with solar energy harvesting and MQTT cloud telemetry running 90 days per charge.",
+      "impact": "Deployed 6 sensor nodes across campus engineering labs.",
+      "tags": ["ESP32", "PCB Layout", "Python", "MQTT"],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com" }
+      ]
+    },
+    {
+      "title": "Real-Time Gesture Arm Controller",
+      "role": "ML & Embedded Developer",
+      "period": "Summer 2025",
+      "stage": "HACKATHON",
+      "summary": "TinyML EMG wristband classifying 6 hand gestures at <15ms latency to drive a 3D-printed robotic gripper.",
+      "impact": "Best Hardware Hack — Campus Robotics Hackathon.",
+      "tags": ["TinyML", "TensorFlow Lite", "ROS2"],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com" }
+      ]
+    }
+  ],
+  "competencies": [
+    {
+      "group": "Languages & Firmware",
+      "items": ["C / C++", "Python", "Verilog", "ROS2", "FreeRTOS"]
+    },
+    {
+      "group": "Hardware & Tools",
+      "items": ["KiCad PCB", "STM32 / ESP32", "Oscilloscope", "Git / Linux"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.S. Electrical & Computer Engineering",
+      "institution": "UC San Diego",
+      "period": "2023 – 2027",
+      "gpa": "3.92 / 4.0",
+      "focus": "Embedded Systems & Robotics",
+      "coursework": [
+        "Embedded Systems",
+        "Digital Signal Processing",
+        "Feedback Control",
+        "Computer Architecture"
+      ]
+    }
+  ],
+  "publications": [],
+  "contact": {
+    "heading": "Let's Build Something",
+    "note": "Seeking Summer 2027 internships in embedded firmware, robotics, or hardware engineering.",
+    "email": "jordan.park@ucsd.edu",
+    "links": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com" },
+      { "platform": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" }
+    ]
+  }
+}
