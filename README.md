@@ -49,6 +49,12 @@ CLIENT=jane-doe npm run build
 npm run export-client -- jane-doe
 ```
 
+## Storefront Settings
+
+Edit `src/lib/studioConfig.ts` anytime to customize your public storefront:
+- `intakeFormUrl`: Paste a Google Form or Tally URL to route all `"Request [Tier]"` buttons directly to your form (otherwise they open the built-in `/order` brief builder).
+- `contactEmail` / `directMessageUrl`: Optionally add a public studio email or WhatsApp/LinkedIn DM link for 1-click submissions.
+
 ## Documentation
 
 - [`docs/SCHEMA.md`](docs/SCHEMA.md) — Universal `profile.json` specification, persona defaults, and content guardrails

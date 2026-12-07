@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import { SHOWCASE_DEMOS, isShowcaseMode } from '../../lib/clientLoader';
+import { STUDIO_CONFIG } from '../../lib/studioConfig';
+import { withBase } from '../../lib/paths';
+
+export function getStaticPaths() {
+  // Never emit /order into paying clients' production builds
+  if (!isShowcaseMode() && !import.meta.env.DEV) {
+    return [];
+  }
+  return [{ params: { slug: undefined } }];
+}
+
+const TIER_OPTIONS = [
+  { id: 'student-starter', label: 'Student Starter ($29 beta / $49 std)' },
+  { id: 'engineer-pro', label: 'Engineer Pro ($79 beta / $129 std)' },
+  { id: 'executive-dfy', label: 'Executive Done-For-You ($149 beta / $249 std)' },
+];
+---
+
+<BaseLayout
+  title={`Request Your Portfolio — ${STUDIO_CONFIG.brandName}`}
+  description="Pick your theme, accent color, and package to start your 48-hour portfolio build."
+  fontPreset="showcase"
+>
+  <div class="min-h-screen px-5 sm:px-10 py-10 font-display-sans" style="background:#0B1120; color:#F8FAFC;">
+    <main class="max-w-4xl mx-auto space-y-8">
+      <header class="space-y-3">
+        <a href={withBase('/')} class="inline-block text-xs font-semibold hover:underline" style="color:#38BDF8;">
+          ← Back to Live Catalog
+        </a>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Start Your 48-Hour Portfolio Request
+        </h1>
+        <p class="text-sm leading-relaxed max-w-2xl" style="color:#94A3B8;">
+          Fill out this 2-minute brief—your selected theme and accent color are pre-filled below. Copy the summary and send it alongside your Resume PDF (or submit via the form button if configured).
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Interactive Request Form -->
+        <form
+          id="order-form"
+          class="lg:col-span-7 rounded-2xl p-6 space-y-4 text-xs sm:text-sm"
+          style="background:#111827; border:1px solid #1F2937;"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="space-y-1.5 block">
+              <span class="text-xs font-semibold text-slate-300">Your Full Name *</span>
+              <input
+                id="f-name"
+                type="text"
+                placeholder="e.g. Jordan Park"
+                class="w-full px-3 py-2 rounded-lg text-sm text-white outline-none"
+                style="background:#0B1120; border:1px solid #334155;"
+              />
+            </label>
+            <label class="space-y-1.5 block">
+              <span class="text-xs font-semibold text-slate-300">Current Role / Major *</span>
+              <input
+                id="f-role"
+                type="text"
+                placeholder="e.g. Process Engineer / CS '27"
+                class="w-full px-3 py-2 rounded-lg text-sm text-white outline-none"
+                style="background:#0B1120; border:1px solid #334155;"
+              />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="space-y-1.5 block">
+              <span class="text-xs font-semibold text-slate-300">Package Tier</span>
+              <select
+                id="f-tier"
+                class="w-full px-3 py-2 rounded-lg text-sm text-white outline-none"
+                style="background:#0B1120; border:1px solid #334155;"
+              >
+                {TIER_OPTIONS.map((t) => (
+                  <option value={t.id}>{t.label}</option>
+                ))}
+              </select>
+            </label>
+            <label class="space-y-1.5 block">
+              <span class="text-xs font-semibold text-slate-300">Preferred Theme</span>
+              <select
+                id="f-theme"
+                class="w-full px-3 py-2 rounded-lg text-sm text-white outline-none"
+                style="background:#0B1120; border:1px solid #334155;"
+              >
+                {SHOWCASE_DEMOS.map((d) => (
+                  <option value={d.themeName}>{d.themeName}</option>
+                ))}
+                <option value="Not sure — recommend one for me">Not sure — recommend one for me</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="space-y-1.5 block">
+              <span class="text-xs font-semibold text-slate-300">Accent Color (Hex or Default)</span>
+              <input
+                id="f-accent"
+                type="text"
+                value="Default"
+                class="w-full px-3 py-2 rounded-lg text-sm font-tech-mono text-white outline-none"
+                style="background:#0B1120; border:1px solid #334155;"
+              />
+            </label>
+            <label class="space-y-1.5 block">
+              <span class="text-xs font-semibold text-slate-300">Domain Preference</span>
+              <select
+                id="f-domain"
+                class="w-full px-3 py-2 rounded-lg text-sm text-white outline-none"
+                style="background:#0B1120; border:1px solid #334155;"
+              >
+                <option value="Free .pages.dev subdomain">Free .pages.dev subdomain</option>
+                <option value="Custom domain (I own / will register)">Custom domain (I own / will register)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="space-y-1.5 block">
+            <span class="text-xs font-semibold text-slate-300">LinkedIn / GitHub URL</span>
+            <input
+              id="f-links"
+              type="text"
+              placeholder="https://linkedin.com/in/..."
+              class="w-full px-3 py-2 rounded-lg text-sm text-white outline-none"
+              style="background:#0B1120; border:1px solid #334155;"
+            />
+          </label>
+
+          <label class="space-y-1.5 block">
+            <span class="text-xs font-semibold text-slate-300">Top 3 Highlights / Notes (Optional)</span>
+            <textarea
+              id="f-notes"
+              rows="3"
+              placeholder="e.g. Seeking Summer 2027 internships · 3.9 GPA · Robotics Capstone · Attach Resume PDF when messaging"
+              class="w-full px-3 py-2 rounded-lg text-sm text-white outline-none"
+              style="background:#0B1120; border:1px solid #334155;"
+            ></textarea>
+          </label>
+        </form>
+
+        <!-- Live Generated Order Brief & Submit Actions -->
+        <aside
+          class="lg:col-span-5 rounded-2xl p-6 space-y-4"
+          style="background:#111827; border:1.5px solid #38BDF8;"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-xs font-tech-mono uppercase tracking-widest font-semibold" style="color:#38BDF8;">
+              Ready-to-Send Brief
+            </h2>
+            <span class="text-xs" style="color:#94A3B8;">Step 1 of 2</span>
+          </div>
+
+          <pre
+            id="order-preview"
+            class="text-xs font-tech-mono leading-relaxed p-3.5 rounded-xl whitespace-pre-wrap overflow-x-auto"
+            style="background:#0B1120; border:1px solid #1E293B; color:#E2E8F0;"
+          ></pre>
+
+          <div class="space-y-2.5 pt-1">
+            <button
+              id="btn-copy-order"
+              type="button"
+              class="w-full px-4 py-3 rounded-xl text-xs font-bold text-slate-950 cursor-pointer hover:opacity-90"
+              style="background:#38BDF8;"
+            >
+              Copy Brief for WhatsApp / LINE / DM
+            </button>
+
+            {STUDIO_CONFIG.intakeFormUrl && (
+              <a
+                href={STUDIO_CONFIG.intakeFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full text-center px-4 py-2.5 rounded-xl text-xs font-semibold text-white hover:opacity-90"
+                style="background:#10B981;"
+              >
+                Open Full Intake Form + Resume Upload ↗
+              </a>
+            )}
+
+            {STUDIO_CONFIG.contactEmail && (
+              <a
+                id="btn-mailto-order"
+                href={`mailto:${STUDIO_CONFIG.contactEmail}`}
+                class="block w-full text-center px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white"
+                style="background:rgba(255,255,255,0.08); border:1px solid #334155;"
+              >
+                Send Brief via Email ↗
+              </a>
+            )}
+
+            {STUDIO_CONFIG.directMessageUrl ? (
+              <a
+                href={STUDIO_CONFIG.directMessageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full text-center px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white"
+                style="background:rgba(255,255,255,0.08); border:1px solid #334155;"
+              >
+                Message {STUDIO_CONFIG.ownerName} Directly ↗
+              </a>
+            ) : (
+              <a
+                href={STUDIO_CONFIG.ownerWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full text-center px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white"
+                style="background:rgba(255,255,255,0.08); border:1px solid #334155;"
+              >
+                Contact via {STUDIO_CONFIG.ownerWebsite.replace('https://', '')} ↗
+              </a>
+            )}
+          </div>
+
+          <p class="text-[11px] leading-relaxed" style="color:#94A3B8;">
+            Tip: Attach your latest Resume / CV PDF when sending this brief so we can deliver your live preview within 48 hours.
+          </p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script is:inline define:vars={{ contactEmail: STUDIO_CONFIG.contactEmail }}>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const tierEl = document.getElementById('f-tier');
+      const themeEl = document.getElementById('f-theme');
+      const accentEl = document.getElementById('f-accent');
+      const nameEl = document.getElementById('f-name');
+      const roleEl = document.getElementById('f-role');
+      const domainEl = document.getElementById('f-domain');
+      const linksEl = document.getElementById('f-links');
+      const notesEl = document.getElementById('f-notes');
+      const previewEl = document.getElementById('order-preview');
+      const copyBtn = document.getElementById('btn-copy-order');
+      const mailtoBtn = document.getElementById('btn-mailto-order');
+
+      if (params.get('tier') && tierEl) {
+        tierEl.value = params.get('tier');
+      }
+      if (params.get('theme') && themeEl) {
+        const wanted = params.get('theme');
+        for (const opt of themeEl.options) {
+          if (opt.value.toLowerCase().includes(wanted.toLowerCase())) {
+            themeEl.value = opt.value;
+            break;
+          }
+        }
+      }
+      if (params.get('accent') && accentEl) {
+        accentEl.value = params.get('accent');
+      }
+
+      function buildBrief() {
+        const tierLabel = tierEl?.options[tierEl.selectedIndex]?.text || '';
+        const lines = [
+          'PORTFOLIO STUDIO REQUEST',
+          '------------------------',
+          `Name: ${nameEl?.value.trim() || '[Your Name]'}`,
+          `Role / Major: ${roleEl?.value.trim() || '[Your Role / Major]'}`,
+          `Package: ${tierLabel}`,
+          `Theme: ${themeEl?.value || ''}`,
+          `Accent Color: ${accentEl?.value.trim() || 'Default'}`,
+          `Domain: ${domainEl?.value || ''}`,
+          `LinkedIn / GitHub: ${linksEl?.value.trim() || '[Optional]'}`,
+          `Notes / Highlights: ${notesEl?.value.trim() || '[Attach Resume PDF]'}`,
+        ];
+        const text = lines.join('\n');
+        if (previewEl) previewEl.textContent = text;
+        if (mailtoBtn && contactEmail) {
+          const subject = encodeURIComponent(`Portfolio Request — ${nameEl?.value.trim() || 'New Client'}`);
+          const body = encodeURIComponent(text);
+          mailtoBtn.setAttribute('href', `mailto:${contactEmail}?subject=${subject}&body=${body}`);
+        }
+        return text;
+      }
+
+      ['input', 'change'].forEach((evt) => {
+        document.getElementById('order-form')?.addEventListener(evt, buildBrief);
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        const text = buildBrief();
+        const orig = copyBtn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = 'Brief Copied ✓ Paste in DM or Email!';
+          setTimeout(() => {
+            copyBtn.textContent = orig;
+          }, 2200);
+        } catch {
+          copyBtn.textContent = 'Select and copy the box above';
+        }
+      });
+
+      buildBrief();
+    })();
+  </script>
+</BaseLayout>

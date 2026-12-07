@@ -2,6 +2,7 @@
 import BaseLayout from '../../components/BaseLayout.astro';
 import ThemeRenderer from '../../themes/ThemeRenderer.astro';
 import { withBase } from '../../lib/paths';
+import { STUDIO_CONFIG } from '../../lib/studioConfig';
 import {
   SHOWCASE_DEMOS,
   isShowcaseMode,
@@ -20,6 +21,16 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params;
 const { meta, profile } = loadDemoProfile(slug!);
+
+const TIER_BY_CATEGORY: Record<string, string> = {
+  Engineers: 'engineer-pro',
+  Managers: 'executive-dfy',
+  'Students & Researchers': 'student-starter',
+};
+const defaultTier = TIER_BY_CATEGORY[meta.category] || 'engineer-pro';
+const baseOrderUrl =
+  STUDIO_CONFIG.intakeFormUrl ||
+  withBase(`/order/?tier=${encodeURIComponent(defaultTier)}&theme=${encodeURIComponent(meta.themeName)}`);
 
 const ACCENT_SWATCHES = [
   { label: 'Default', hex: '' },
@@ -80,20 +91,37 @@ const ACCENT_SWATCHES = [
           {item.label}
         </a>
       ))}
+      <a
+        id="btn-use-this-style"
+        href={baseOrderUrl}
+        target={STUDIO_CONFIG.intakeFormUrl ? '_blank' : undefined}
+        rel={STUDIO_CONFIG.intakeFormUrl ? 'noopener noreferrer' : undefined}
+        class="shrink-0 px-3 py-1 rounded-md font-bold text-slate-950 hover:opacity-90 ml-1"
+        style="background:#10B981;"
+      >
+        Use This Style →
+      </a>
     </div>
   </div>
 
   <ThemeRenderer data={profile} />
 
-  <script is:inline>
+  <script is:inline define:vars={{ baseOrderUrl, hasExternalForm: Boolean(STUDIO_CONFIG.intakeFormUrl) }}>
     (() => {
       const root = document.querySelector('[data-theme-root]');
+      const orderBtn = document.getElementById('btn-use-this-style');
       if (!root) return;
       const defaultAccent = root.style.getPropertyValue('--theme-accent');
       document.querySelectorAll('[data-accent-swatch]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const hex = btn.getAttribute('data-accent-swatch');
           root.style.setProperty('--theme-accent', hex || defaultAccent);
+          if (orderBtn && !hasExternalForm) {
+            orderBtn.setAttribute(
+              'href',
+              hex ? `${baseOrderUrl}&accent=${encodeURIComponent(hex)}` : baseOrderUrl,
+            );
+          }
           document.querySelectorAll('[data-accent-swatch]').forEach((b) => {
             b.style.outline = 'none';
           });
