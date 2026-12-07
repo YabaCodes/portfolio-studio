@@ -1,5 +1,6 @@
 ---
 import { SHOWCASE_DEMOS, type DemoShowcaseItem } from '../lib/clientLoader';
+import { STUDIO_CONFIG } from '../lib/studioConfig';
 import { withBase } from '../lib/paths';
 
 const CATEGORIES: DemoShowcaseItem['category'][] = [
@@ -10,6 +11,7 @@ const CATEGORIES: DemoShowcaseItem['category'][] = [
 
 const PRICING_TIERS = [
   {
+    id: 'student-starter',
     name: 'Student Starter',
     price: '$49',
     beta: '$29 beta',
@@ -23,6 +25,7 @@ const PRICING_TIERS = [
     highlight: false,
   },
   {
+    id: 'engineer-pro',
     name: 'Engineer Pro',
     price: '$129',
     beta: '$79 beta',
@@ -36,6 +39,7 @@ const PRICING_TIERS = [
     highlight: true,
   },
   {
+    id: 'executive-dfy',
     name: 'Executive Done-For-You',
     price: '$249',
     beta: '$149 beta',
@@ -49,6 +53,9 @@ const PRICING_TIERS = [
     highlight: false,
   },
 ];
+
+const getOrderHref = (tierId: string) =>
+  STUDIO_CONFIG.intakeFormUrl || withBase(`/order/?tier=${tierId}`);
 ---
 
 <div class="min-h-screen px-5 sm:px-10 py-12 font-display-sans" style="background:#0B1120; color:#F8FAFC;">
@@ -206,9 +213,9 @@ const PRICING_TIERS = [
               </ul>
             </div>
             <a
-              href="https://yeabsra.mekdim.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={getOrderHref(tier.id)}
+              target={STUDIO_CONFIG.intakeFormUrl ? '_blank' : undefined}
+              rel={STUDIO_CONFIG.intakeFormUrl ? 'noopener noreferrer' : undefined}
               class="w-full text-center px-4 py-2.5 rounded-xl text-xs font-semibold hover:opacity-90"
               style={
                 tier.highlight
@@ -234,15 +241,26 @@ const PRICING_TIERS = [
           Built and maintained by Yeabsra Mekdim — reach out with your preferred theme and resume.
         </div>
       </div>
-      <a
-        href="https://yeabsra.mekdim.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-950 shrink-0"
-        style="background:#38BDF8;"
-      >
-        Contact Yeabsra Mekdim ↗
-      </a>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a
+          href={STUDIO_CONFIG.intakeFormUrl || withBase('/order/')}
+          target={STUDIO_CONFIG.intakeFormUrl ? '_blank' : undefined}
+          rel={STUDIO_CONFIG.intakeFormUrl ? 'noopener noreferrer' : undefined}
+          class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-950 hover:opacity-90"
+          style="background:#38BDF8;"
+        >
+          Start 2-Min Request →
+        </a>
+        <a
+          href={STUDIO_CONFIG.ownerWebsite}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white"
+          style="border:1px solid #334155;"
+        >
+          {STUDIO_CONFIG.ownerName} ↗
+        </a>
+      </div>
     </footer>
   </main>
 </div>

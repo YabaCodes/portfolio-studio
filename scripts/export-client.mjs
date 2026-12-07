@@ -40,8 +40,9 @@ copyRecursive(path.join(root, 'src'), path.join(outDir, 'src'));
 copyRecursive(path.join(root, 'scripts', 'validate-client.mjs'), path.join(outDir, 'scripts', 'validate-client.mjs'));
 copyRecursive(clientDir, path.join(outDir, 'clients', slug));
 
-// Remove demo showcase route from standalone handoff bundle
+// Remove demo showcase & storefront order routes from standalone handoff bundle
 fs.rmSync(path.join(outDir, 'src', 'pages', 'demo'), { recursive: true, force: true });
+fs.rmSync(path.join(outDir, 'src', 'pages', 'order'), { recursive: true, force: true });
 
 // Bake CLIENT default into astro.config.mjs so client just runs `npm run dev` / `npm run build`
 const astroConfig = `import { defineConfig } from 'astro/config';
