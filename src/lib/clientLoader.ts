@@ -34,6 +34,7 @@ export function loadClientProfile(slug: string): PortfolioProfile {
 export interface DemoShowcaseItem {
   slug: string;
   clientSlug: string;
+  category: 'Engineers' | 'Managers' | 'Students & Researchers';
   label: string;
   audience: string;
   themeName: string;
@@ -45,7 +46,8 @@ export const SHOWCASE_DEMOS: DemoShowcaseItem[] = [
   {
     slug: 'engineer-dark',
     clientSlug: '_demo-engineer',
-    label: 'Engineer (Dark Blueprint)',
+    category: 'Engineers',
+    label: 'CAD Blueprint (Dark)',
     audience: 'Hardware, Process & Systems Engineers',
     themeName: 'CAD Blueprint — Dark Navy',
     modeOverride: 'dark',
@@ -54,29 +56,62 @@ export const SHOWCASE_DEMOS: DemoShowcaseItem[] = [
   {
     slug: 'engineer-light',
     clientSlug: '_demo-engineer',
-    label: 'Engineer (Light Blueprint)',
+    category: 'Engineers',
+    label: 'CAD Blueprint (Light)',
     audience: 'Hardware, Process & Systems Engineers',
     themeName: 'CAD Blueprint — Graph Paper',
     modeOverride: 'light',
     blurb: 'Crisp engineering graph-paper variation for clean daylight readability and effortless printing.',
   },
   {
+    slug: 'engineer-obsidian',
+    clientSlug: '_demo-software',
+    category: 'Engineers',
+    label: 'Obsidian Systems',
+    audience: 'Software, AI/ML & Infrastructure Engineers',
+    themeName: 'Obsidian Systems — Dark Minimal',
+    modeOverride: 'dark',
+    blurb: 'Quiet-luxury dark obsidian aesthetic with subtle spotlight glow, monospace tech tags, and open-source highlights.',
+  },
+  {
     slug: 'manager',
     clientSlug: '_demo-manager',
-    label: 'Manager (Editorial)',
-    audience: 'Managers, Directors & Operations Leads',
+    category: 'Managers',
+    label: 'Editorial Executive',
+    audience: 'Directors, Managers & Operations Leads',
     themeName: 'Editorial Executive — Warm Serif',
     modeOverride: 'light',
     blurb: 'Magazine-grade serif typography with an executive scope strip and print-ready bio stylesheet.',
   },
   {
+    slug: 'manager-dossier',
+    clientSlug: '_demo-pm',
+    category: 'Managers',
+    label: 'Split Dossier',
+    audience: 'Technical Program Managers & Hiring Leads',
+    themeName: 'Split Executive Dossier — Fixed Rail',
+    modeOverride: 'light',
+    blurb: 'Pinned left identity & contact rail paired with a scannable experience timeline and 1-click PDF dossier print.',
+  },
+  {
     slug: 'student',
     clientSlug: '_demo-student',
-    label: 'Student (Bento Grid)',
-    audience: 'Students, Interns & New Grads',
+    category: 'Students & Researchers',
+    label: 'Campus Bento',
+    audience: 'Undergrads, Interns & New Grads',
     themeName: 'Campus Bento — Modern Grid',
     modeOverride: 'light',
     blurb: 'Modular card layout spotlighting capstone projects, coursework, GPA, and live internship availability.',
+  },
+  {
+    slug: 'student-academic',
+    clientSlug: '_demo-researcher',
+    category: 'Students & Researchers',
+    label: 'Academic Notebook',
+    audience: 'Grad Students, Ph.D. & Lab Researchers',
+    themeName: 'Clean Academic Notebook',
+    modeOverride: 'light',
+    blurb: 'Scholarly serif & monospace layout featuring numbered publications, open benchmarks, coursework, and print CV.',
   },
 ];
 

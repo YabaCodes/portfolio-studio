@@ -10,7 +10,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const VALID_PRESETS = new Set(['cad-blueprint', 'editorial-executive', 'campus-bento']);
+const VALID_PRESETS = new Set([
+  'cad-blueprint',
+  'obsidian-systems',
+  'editorial-executive',
+  'split-dossier',
+  'campus-bento',
+  'academic-notebook',
+]);
 const VALID_SECTIONS = new Set([
   'hero',
   'metrics',
@@ -27,7 +34,14 @@ const argSlug = process.argv[2];
 const targetSlug = argSlug || process.env.CLIENT || '_demo-engineer';
 const slugsToCheck =
   targetSlug === '_showcase'
-    ? ['_demo-engineer', '_demo-manager', '_demo-student']
+    ? [
+        '_demo-engineer',
+        '_demo-software',
+        '_demo-manager',
+        '_demo-pm',
+        '_demo-student',
+        '_demo-researcher',
+      ]
     : [targetSlug];
 
 let hasErrors = false;

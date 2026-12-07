@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "split-dossier",
+    "mode": "light",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "experience",
+      "projects",
+      "competencies",
+      "education",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Hannah Patel — Senior Technical Program Manager",
+    "description": "Cross-functional product delivery, regulatory readiness, and global launch execution.",
+    "domain": "hannahpatel.com",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Hannah Patel",
+    "monogram": "HP",
+    "role": "Senior Technical Program Manager",
+    "tagline": "Turning ambiguous multi-team roadmaps into predictable launches.",
+    "location": "London, UK · Hybrid",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Open to Staff / Principal TPM Roles",
+      "tone": "emerald"
+    },
+    "summary": [
+      "Technical Program Manager with 9 years leading hardware-software integrations, regulated platform migrations, and enterprise SaaS launches across EMEA and North America.",
+      "Known for crisp risk dashboards, calm stakeholder alignment, and shipping complex dependencies without burning out engineering teams."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "18+",
+      "label": "Launches Shipped",
+      "sublabel": "Hardware & cloud platforms"
+    },
+    {
+      "value": "95%",
+      "label": "On-Time Delivery",
+      "sublabel": "Across 60+ partner squads"
+    },
+    {
+      "value": "$14M",
+      "label": "Program Scope",
+      "sublabel": "Cross-org annual budget"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Senior Technical Program Manager",
+      "organization": "Meridian Health Cloud",
+      "location": "London, UK",
+      "period": "2022 – Present",
+      "summary": "Own end-to-end delivery across 6 engineering squads, clinical QA, and EU regulatory compliance.",
+      "highlights": [
+        "Delivered ISO 27001 & MDR compliance readiness program 5 weeks ahead of external audit deadline.",
+        "Launched unified dependency tracker that cut cross-team release blockers by 38%."
+      ],
+      "tags": ["Regulatory Launch", "Agile Governance", "Risk Ops"]
+    },
+    {
+      "role": "Technical Program Manager",
+      "organization": "Northstar FinTech",
+      "location": "London, UK",
+      "period": "2019 – 2022",
+      "summary": "Led real-time payments migration from legacy monolith to event-driven cloud architecture.",
+      "highlights": [
+        "Coordinated 12 backend, security, and partner banking teams across 4 European markets with zero customer downtime.",
+        "Standardized quarterly OKR capacity planning adopted by 140+ product & engineering staff."
+      ],
+      "tags": ["Cloud Migration", "Payments", "OKR Planning"]
+    },
+    {
+      "role": "Project Manager — Operations",
+      "organization": "Helios Logistics Systems",
+      "location": "Manchester, UK",
+      "period": "2017 – 2019",
+      "summary": "Managed warehouse robotics rollouts and client onboarding schedules.",
+      "highlights": [
+        "Rolled out automated sorting software across 9 regional fulfillment hubs on budget."
+      ],
+      "tags": ["Rollout Ops", "Vendor Management"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Zero-Downtime Core Payments Cutover",
+      "role": "Lead Program Manager",
+      "period": "2021 – 2022",
+      "stage": "COMPLETED",
+      "summary": "Orchestrated dual-run shadow ledger, rollback drills, and regulator sign-off for 2.4M active accounts.",
+      "impact": "100% seamless migration with $3.1M annual infrastructure savings.",
+      "tags": ["Cutover Planning", "Stakeholder Ops", "FinTech"],
+      "links": []
+    }
+  ],
+  "competencies": [
+    {
+      "group": "Program Leadership",
+      "items": ["Cross-Org Roadmaps", "Risk & Dependency Ops", "Executive Reporting", "Phase-Gate NPI"]
+    },
+    {
+      "group": "Domain & Tooling",
+      "items": ["ISO 27001 / MDR", "Cloud Migrations", "Jira / Linear", "SQL / Looker"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.Sc. Management of Technology",
+      "institution": "Imperial College London",
+      "period": "2015 – 2016",
+      "gpa": null,
+      "focus": "Operations & Technical Strategy",
+      "coursework": []
+    },
+    {
+      "degree": "PMP® Certified Project Management Professional",
+      "institution": "Project Management Institute",
+      "period": "2020 – Present",
+      "gpa": null,
+      "focus": null,
+      "coursework": []
+    }
+  ],
+  "publications": [],
+  "contact": {
+    "heading": "Open to Conversations",
+    "note": "Happy to connect with hiring managers and engineering leaders on Staff TPM roles or program advisory.",
+    "email": "hannah@hannahpatel.com",
+    "links": [
+      { "platform": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" }
+    ]
+  }
+}

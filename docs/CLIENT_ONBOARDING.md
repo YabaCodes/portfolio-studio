@@ -9,10 +9,13 @@ Fast 5-minute intake flow + AI prompt to convert any friend's resume into a read
 ### Section A — Style & Setup
 1. **Your Name & Role Title** *(Short text — e.g. "Daniel Sato — Senior Process Engineer" or "Jordan Park — B.S. ECE '27")*
 2. **Which template style do you prefer?** *(Multiple choice)*
-   - `CAD Blueprint (Dark Navy)` — Best for Engineers
-   - `CAD Blueprint (Light Graph Paper)` — Best for Engineers
-   - `Editorial Executive (Warm Serif)` — Best for Managers & Leads
-   - `Campus Bento (Modern Grid)` — Best for Students & Early Career
+   - `CAD Blueprint (Dark Navy)` — Best for Hardware / Process / Mechanical Engineers
+   - `CAD Blueprint (Light Graph Paper)` — Best for Hardware / Process Engineers
+   - `Obsidian Systems (Dark Minimal)` — Best for Software / AI / Infrastructure Engineers
+   - `Editorial Executive (Warm Serif)` — Best for Managers, Directors & Operations Leads
+   - `Split Executive Dossier (Fixed Sidebar)` — Best for Program / Product Managers & Job Seekers
+   - `Campus Bento (Modern Grid)` — Best for Undergrads, Interns & Early Career
+   - `Clean Academic Notebook` — Best for Grad Students, Ph.D. & Researchers
    - `Not sure — recommend one for me`
 3. **Preferred Accent Color (Optional)** *(Short text — e.g. "Keep default", "Deep Forest Green", "Cobalt Blue")*
 4. **Domain Preference** *(Multiple choice)*

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "academic-notebook",
+    "mode": "light",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "education",
+      "publications",
+      "projects",
+      "experience",
+      "competencies",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Sofia Alvarez — M.S. Robotics & Machine Learning Researcher",
+    "description": "Graduate researcher working on dexterous robotic manipulation, tactile sensing, and sim-to-real transfer.",
+    "domain": "sofiaalvarez.io",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Sofia Alvarez",
+    "monogram": "SA",
+    "role": "M.S. Robotics & Machine Learning Candidate",
+    "tagline": "Tactile perception and sim-to-real policies for dexterous manipulation.",
+    "location": "Zurich, Switzerland",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Seeking Research Internships / Ph.D. Fall 2027",
+      "tone": "blue"
+    },
+    "summary": [
+      "Graduate researcher in the Embodied Intelligence Lab exploring visuo-tactile foundation models that generalize across unseen physical objects with minimal real-world demonstrations."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "3",
+      "label": "Peer-Reviewed Papers",
+      "sublabel": "ICRA, CoRL & IEEE RA-L"
+    },
+    {
+      "value": "3.96",
+      "label": "Graduate GPA",
+      "sublabel": "ETH Zurich Robotics"
+    },
+    {
+      "value": "2",
+      "label": "Open Datasets",
+      "sublabel": "1.2k+ researcher downloads"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Graduate Research Assistant — Embodied Intelligence Lab",
+      "organization": "ETH Zurich",
+      "location": "Zurich, Switzerland",
+      "period": "Sep 2025 – Present",
+      "summary": "Developing multi-modal diffusion policies combining optical tactile sensors with RGB-D vision.",
+      "highlights": [
+        "Improved zero-shot deformable object grasping success rate from 61% to 88% on real Franka Emika hardware.",
+        "Mentored 3 undergraduate thesis students on MuJoCo simulation pipelines and policy evaluation."
+      ],
+      "tags": ["PyTorch", "MuJoCo", "ROS2", "Diffusion Policy"]
+    },
+    {
+      "role": "Research Intern — Robotics Manipulation",
+      "organization": "Helvetia Autonomous Labs",
+      "location": "Zurich, Switzerland",
+      "period": "Summer 2025",
+      "summary": "Sim-to-real domain randomization for industrial cable routing.",
+      "highlights": [
+        "Built GPU-parallel Isaac Lab training environment reducing policy convergence time by 4.5x."
+      ],
+      "tags": ["Isaac Lab", "RL", "C++"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "TacDiff — Visuo-Tactile Diffusion Policy",
+      "role": "First Author",
+      "period": "2026",
+      "stage": "THESIS RESEARCH",
+      "summary": "Lightweight cross-attention encoder fusing GelSight tactile frames with wrist-camera RGB for contact-rich assembly.",
+      "impact": "Accepted to ICRA 2026; full PyTorch training code and checkpoints released.",
+      "tags": ["PyTorch", "GelSight", "Franka Panda"],
+      "links": [
+        { "label": "arXiv Paper", "url": "https://arxiv.org" },
+        { "label": "Code", "url": "https://github.com" }
+      ]
+    },
+    {
+      "title": "SimGrasp-100K Open Benchmark",
+      "role": "Co-Creator",
+      "period": "2025",
+      "stage": "OPEN DATASET",
+      "summary": "Procedural MuJoCo benchmark of 100k contact-rich assembly trajectories with standardized evaluation scripts.",
+      "impact": "Adopted by 6 university robotics labs for reproducible sim-to-real comparisons.",
+      "tags": ["MuJoCo", "Python", "Benchmarking"],
+      "links": [
+        { "label": "Dataset", "url": "https://github.com" }
+      ]
+    }
+  ],
+  "competencies": [
+    {
+      "group": "Research & ML Frameworks",
+      "items": ["PyTorch", "JAX", "MuJoCo / Isaac Lab", "Diffusion Policies", "Reinforcement Learning"]
+    },
+    {
+      "group": "Robotics & Systems",
+      "items": ["ROS2", "Python / C++", "OpenCV", "LaTeX", "Linux / Git"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.S. in Robotics, Systems & Control",
+      "institution": "ETH Zurich",
+      "period": "2025 – 2027",
+      "gpa": "3.96 / 4.0",
+      "focus": "Visuo-Tactile Robotic Manipulation",
+      "coursework": [
+        "Robot Dynamics",
+        "Probabilistic AI",
+        "Deep Learning",
+        "Optimal Control"
+      ]
+    },
+    {
+      "degree": "B.S. in Mechanical Engineering (Magna Cum Laude)",
+      "institution": "Universidad Carlos III de Madrid",
+      "period": "2021 – 2025",
+      "gpa": "3.91 / 4.0",
+      "focus": "Mechatronics & Control",
+      "coursework": []
+    }
+  ],
+  "publications": [
+    {
+      "type": "CONFERENCE",
+      "title": "TacDiff: Fusing Optical Tactile Feedback into Diffusion Policies for Contact-Rich Assembly",
+      "venue": "IEEE ICRA",
+      "year": "2026",
+      "url": "https://arxiv.org"
+    },
+    {
+      "type": "WORKSHOP",
+      "title": "Zero-Shot Domain Randomization for Deformable Cable Routing in Industrial Cells",
+      "venue": "CoRL Manipulation Workshop",
+      "year": "2025",
+      "url": "https://arxiv.org"
+    }
+  ],
+  "contact": {
+    "heading": "Research Collaboration & Inquiries",
+    "note": "Happy to discuss visuo-tactile manipulation, open benchmarks, or Research Scientist / Ph.D. opportunities.",
+    "email": "sofia.alvarez@robotics-lab.edu",
+    "links": [
+      { "platform": "scholar", "label": "Google Scholar", "url": "https://scholar.google.com" },
+      { "platform": "github", "label": "GitHub", "url": "https://github.com" },
+      { "platform": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" }
+    ]
+  }
+}

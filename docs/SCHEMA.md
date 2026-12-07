@@ -7,9 +7,12 @@ When `CLIENT=<client-slug>` is built, Astro mounts `clients/<client-slug>/assets
 
 | Persona | `theme.preset` | `theme.mode` | Recommended `sectionOrder` |
 | :--- | :--- | :--- | :--- |
-| **Engineers** | `cad-blueprint` | `dark` or `light` | `hero → metrics → projects → experience → competencies → publications → education → contact` |
-| **Managers** | `editorial-executive` | `light` | `hero → metrics → about → experience → projects → competencies → education → contact` |
-| **Students** | `campus-bento` | `light` | `hero → metrics → projects → education → experience → competencies → contact` |
+| **Hardware / Process Engineers** | `cad-blueprint` | `dark` or `light` | `hero → metrics → projects → experience → competencies → publications → education → contact` |
+| **Software / AI Engineers** | `obsidian-systems` | `dark` | `hero → metrics → projects → experience → competencies → publications → education → contact` |
+| **Directors / Senior Managers** | `editorial-executive` | `light` | `hero → metrics → about → experience → projects → competencies → education → contact` |
+| **Program / Product Managers** | `split-dossier` | `light` | `hero → metrics → experience → projects → competencies → education → contact` |
+| **Undergrads / Interns** | `campus-bento` | `light` | `hero → metrics → projects → education → experience → competencies → contact` |
+| **Grad Students / Researchers** | `academic-notebook` | `light` | `hero → education → publications → projects → experience → competencies → contact` |
 
 ### Accent Color Override
 Set `theme.accentColor` to `null` to use the theme's built-in palette, or supply any 6-digit hex code (e.g. `"#B45309"`, `"#0D9488"`, `"#4F46E5"`) to personalize a client's site in seconds.

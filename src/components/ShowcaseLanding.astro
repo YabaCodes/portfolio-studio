@@ -1,45 +1,64 @@
 ---
-import { SHOWCASE_DEMOS } from '../lib/clientLoader';
+import { SHOWCASE_DEMOS, type DemoShowcaseItem } from '../lib/clientLoader';
 import { withBase } from '../lib/paths';
+
+const CATEGORIES: DemoShowcaseItem['category'][] = [
+  'Engineers',
+  'Managers',
+  'Students & Researchers',
+];
 ---
 
 <div class="min-h-screen px-5 sm:px-10 py-12 font-display-sans" style="background:#0B1120; color:#F8FAFC;">
-  <main class="max-w-5xl mx-auto space-y-10">
+  <main class="max-w-5xl mx-auto space-y-12">
     <header class="space-y-4">
       <span
         class="inline-block px-3 py-1 rounded-full text-xs font-tech-mono font-semibold"
         style="background:rgba(56,189,248,0.14); color:#38BDF8; border:1px solid rgba(56,189,248,0.35);"
       >
-        PORTFOLIO STUDIO · LIVE DEMO CATALOG
+        PORTFOLIO STUDIO · 6 THEMES · 7 LIVE DEMOS
       </span>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
         Clean, fast personal portfolios built for Engineers, Managers, and Students.
       </h1>
       <p class="text-sm sm:text-base max-w-2xl leading-relaxed" style="color:#94A3B8;">
-        Every template is powered by one structured data file, ships with mobile + print-PDF support, and deploys in 48 hours. Click any style below to explore a full live sample.
+        Every template is powered by one structured data file, ships with mobile + print-PDF support, and deploys in 48 hours. Click any style below to explore a full live preview.
       </p>
     </header>
 
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      {SHOWCASE_DEMOS.map((demo) => (
-        <a
-          href={withBase(`/demo/${demo.slug}`)}
-          class="group rounded-2xl p-6 flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5"
-          style="background:#111827; border:1px solid #1F2937;"
-        >
-          <div class="space-y-2.5">
-            <div class="text-xs font-tech-mono uppercase tracking-wider" style="color:#38BDF8;">
-              {demo.audience}
-            </div>
-            <h2 class="text-xl font-bold text-white group-hover:underline">{demo.themeName}</h2>
-            <p class="text-sm leading-relaxed" style="color:#9CA3AF;">{demo.blurb}</p>
+    {CATEGORIES.map((category) => {
+      const items = SHOWCASE_DEMOS.filter((d) => d.category === category);
+      return (
+        <section class="space-y-4">
+          <div class="flex items-center justify-between pb-2" style="border-bottom:1px solid #1E293B;">
+            <h2 class="text-xs font-tech-mono uppercase tracking-widest font-semibold" style="color:#38BDF8;">
+              For {category}
+            </h2>
+            <span class="text-xs" style="color:#64748B;">{items.length} Live Previews</span>
           </div>
-          <div class="text-xs font-semibold" style="color:#38BDF8;">
-            Open Live Preview →
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {items.map((demo) => (
+              <a
+                href={withBase(`/demo/${demo.slug}`)}
+                class="group rounded-2xl p-6 flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5"
+                style="background:#111827; border:1px solid #1F2937;"
+              >
+                <div class="space-y-2.5">
+                  <div class="text-xs font-tech-mono" style="color:#94A3B8;">
+                    {demo.audience}
+                  </div>
+                  <h3 class="text-lg font-bold text-white group-hover:underline">{demo.themeName}</h3>
+                  <p class="text-xs sm:text-sm leading-relaxed" style="color:#9CA3AF;">{demo.blurb}</p>
+                </div>
+                <div class="text-xs font-semibold" style="color:#38BDF8;">
+                  Open Live Preview →
+                </div>
+              </a>
+            ))}
           </div>
-        </a>
-      ))}
-    </section>
+        </section>
+      );
+    })}
 
     <footer
       class="rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
