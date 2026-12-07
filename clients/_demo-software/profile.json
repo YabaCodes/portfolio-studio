@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "obsidian-systems",
+    "mode": "dark",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "projects",
+      "experience",
+      "competencies",
+      "publications",
+      "education",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Kevin Wu — Staff Distributed Systems & AI Engineer",
+    "description": "Architecting low-latency inference platforms, cloud infrastructure, and resilient developer tools.",
+    "domain": "kevinwu.dev",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Kevin Wu",
+    "monogram": "KW",
+    "role": "Staff Distributed Systems & AI Engineer",
+    "tagline": "Building low-latency inference systems that never blink under load.",
+    "location": "San Francisco, CA",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Available for Technical Advisory",
+      "tone": "emerald"
+    },
+    "summary": [
+      "Staff systems engineer focused on GPU inference serving, high-throughput streaming pipelines, and cloud-native observability.",
+      "Previously scaled core data infrastructure from Series A prototypes to 1M+ requests per second with sub-20ms p99 latency."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "1.4M rps",
+      "label": "Peak Serving Load",
+      "sublabel": "Multi-region inference edge"
+    },
+    {
+      "value": "99.99%",
+      "label": "Production Uptime",
+      "sublabel": "Zero-downtime rolling deploys"
+    },
+    {
+      "value": "-58%",
+      "label": "GPU Compute Cost",
+      "sublabel": "Dynamic batching & quantization"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Staff Infrastructure Engineer (AI Platform)",
+      "organization": "VectorScale AI",
+      "location": "San Francisco, CA",
+      "period": "2023 – Present",
+      "summary": "Lead architecture for multi-tenant model routing, KV-cache scheduling, and autoscaling clusters.",
+      "highlights": [
+        "Designed custom Rust request router cutting p99 time-to-first-token by 44% across 400+ H100 GPUs.",
+        "Built automated canary evaluation and traffic-shadowing pipeline used by 35 ML engineers daily."
+      ],
+      "tags": ["Rust", "Kubernetes", "CUDA", "Go"]
+    },
+    {
+      "role": "Senior Backend Engineer",
+      "organization": "CloudPulse Telemetry",
+      "location": "Seattle, WA",
+      "period": "2019 – 2023",
+      "summary": "Owned real-time ingestion and columnar query engine for distributed tracing.",
+      "highlights": [
+        "Re-architected ingestion workers in Go and Kafka, increasing per-node throughput 3.2x.",
+        "Authored open-source OpenTelemetry exporter with 2.8k+ GitHub stars."
+      ],
+      "tags": ["Go", "Kafka", "ClickHouse", "OpenTelemetry"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "HyperRoute — Zero-Copy LLM Proxy",
+      "role": "Creator & Maintainer",
+      "period": "2024 – Present",
+      "stage": "OPEN SOURCE",
+      "summary": "High-performance Rust gateway supporting semantic caching, prefix-aware routing, and token-level rate limiting.",
+      "impact": "4.2k GitHub stars; handles 120k req/s per instance with <1.2ms overhead.",
+      "tags": ["Rust", "Tokio", "gRPC", "Redis"],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com" },
+        { "label": "Benchmarks", "url": "https://example.com" }
+      ]
+    },
+    {
+      "title": "TraceLens Distributed Profiler",
+      "role": "Lead Architect",
+      "period": "2022 – 2023",
+      "stage": "PRODUCTION",
+      "summary": "Continuous eBPF CPU and memory profiler correlating kernel flamegraphs directly with distributed spans.",
+      "impact": "Uncovered $1.8M/yr in wasted cloud compute within 60 days of rollout.",
+      "tags": ["eBPF", "Go", "ClickHouse", "React"],
+      "links": [
+        { "label": "Architecture Post", "url": "https://example.com" }
+      ]
+    }
+  ],
+  "competencies": [
+    {
+      "group": "Languages & Runtimes",
+      "items": ["Rust", "Go", "Python", "TypeScript", "C++"]
+    },
+    {
+      "group": "Infrastructure & ML Systems",
+      "items": ["Kubernetes", "vLLM / TensorRT", "Kafka", "ClickHouse", "eBPF / Terraform"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.S. in Computer Science",
+      "institution": "University of Washington",
+      "period": "2015 – 2019",
+      "gpa": null,
+      "focus": "Distributed Systems & Compilers",
+      "coursework": []
+    }
+  ],
+  "publications": [
+    {
+      "type": "TALK",
+      "title": "Prefix-Aware Routing for Multi-Tenant GPU Fleets",
+      "venue": "KubeCon + CloudNativeCon",
+      "year": "2025",
+      "url": "https://example.com"
+    }
+  ],
+  "contact": {
+    "heading": "Let's Talk Systems",
+    "note": "Always happy to discuss distributed infrastructure, AI serving economics, and engineering leadership.",
+    "email": "kevin@kevinwu.dev",
+    "links": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com" },
+      { "platform": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" }
+    ]
+  }
+}

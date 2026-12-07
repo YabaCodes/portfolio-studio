@@ -32,19 +32,34 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Engineer Demo
+      - name: Build Engineer Demo (CAD Blueprint)
         env:
           CLIENT: _demo-engineer
         run: npm run build
 
-      - name: Build Manager Demo
+      - name: Build Software Engineer Demo (Obsidian Systems)
+        env:
+          CLIENT: _demo-software
+        run: npm run build
+
+      - name: Build Manager Demo (Editorial Executive)
         env:
           CLIENT: _demo-manager
         run: npm run build
 
-      - name: Build Student Demo
+      - name: Build PM Demo (Split Dossier)
+        env:
+          CLIENT: _demo-pm
+        run: npm run build
+
+      - name: Build Student Demo (Campus Bento)
         env:
           CLIENT: _demo-student
+        run: npm run build
+
+      - name: Build Researcher Demo (Academic Notebook)
+        env:
+          CLIENT: _demo-researcher
         run: npm run build
 
       - name: Build Showcase Catalog (GitHub Pages subpath)

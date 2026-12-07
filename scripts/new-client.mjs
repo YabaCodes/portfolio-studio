@@ -12,8 +12,11 @@ import path from 'node:path';
 
 const PRESET_TO_DEMO = {
   'cad-blueprint': '_demo-engineer',
+  'obsidian-systems': '_demo-software',
   'editorial-executive': '_demo-manager',
+  'split-dossier': '_demo-pm',
   'campus-bento': '_demo-student',
+  'academic-notebook': '_demo-researcher',
 };
 
 const args = process.argv.slice(2);
@@ -22,7 +25,9 @@ const presetArg = args.find((a) => a.startsWith('--preset='));
 const preset = presetArg ? presetArg.split('=')[1] : 'cad-blueprint';
 
 if (!slug) {
-  console.error('Usage: npm run new-client -- <client-slug> [--preset=cad-blueprint|editorial-executive|campus-bento]');
+  console.error(
+    'Usage: npm run new-client -- <client-slug> [--preset=cad-blueprint|obsidian-systems|editorial-executive|split-dossier|campus-bento|academic-notebook]',
+  );
   process.exit(1);
 }
 

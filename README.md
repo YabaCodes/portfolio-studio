@@ -3,13 +3,16 @@
 Multi-theme static portfolio engine built with **Astro 5 + Tailwind CSS v4 + TypeScript + Zod**.  
 One universal `profile.json` schema powers distinct, audience-tailored portfolio designs for **Engineers**, **Managers**, and **Students**—deployed statically at $0 hosting cost.
 
-## Flagship Themes Included
+## 6 Themes Included (2 Per Audience)
 
 | Theme Preset | Target Audience | Modes & Aesthetic |
 | :--- | :--- | :--- |
 | `cad-blueprint` | Hardware, Process, Robotics & Systems Engineers | **Dark Navy** (`dark`) or **Graph Paper** (`light`) technical spec layout |
-| `editorial-executive` | Managers, Directors, PMs & Operations Leads | Warm alabaster paper, editorial serif headlines, executive scope strip, print-ready bio PDF |
-| `campus-bento` | Students, Interns & Early-Career Builders | Modular rounded Bento tiles, live availability pill, coursework & capstone project cards |
+| `obsidian-systems` | Software, AI/ML & Infrastructure Engineers | Quiet-luxury obsidian dark mode, spotlight glow, monospace tech tags |
+| `editorial-executive` | Directors, Managers & Operations Leads | Warm alabaster paper, editorial serif headlines, executive scope strip, print-ready bio PDF |
+| `split-dossier` | Technical Program Managers & Hiring Leads | Pinned dark-slate left rail + scrollable experience timeline + 1-click PDF dossier print |
+| `campus-bento` | Undergrads, Interns & Early-Career Builders | Modular rounded Bento tiles, live availability pill, coursework & capstone project cards |
+| `academic-notebook` | Grad Students, Ph.D. & Lab Researchers | Crisp scholarly paper, numbered publications, open benchmarks, coursework & print CV |
 
 ## Quick Start
 

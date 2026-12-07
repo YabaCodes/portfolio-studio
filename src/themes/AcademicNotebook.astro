@@ -1,0 +1,272 @@
+---
+import type { PortfolioProfile } from '../schema/profile.schema';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  data: PortfolioProfile;
+}
+
+const { data } = Astro.props;
+const accent = data.theme.accentColor || '#4F46E5';
+---
+
+<div class="min-h-screen px-5 sm:px-8 py-8 sm:py-14 font-body-sans" style="background:#FFFFFF; color:#18181B;">
+  <main class="max-w-4xl mx-auto space-y-10">
+    <!-- Academic Header -->
+    <header class="pb-6 space-y-5" style="border-bottom:1px solid #E4E4E7;">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-code-mono">
+          {data.profile.availability?.show && (
+            <span
+              class="px-2.5 py-1 rounded-md font-medium"
+              style={`background:rgba(79,70,229,0.08); color:${accent}; border:1px solid rgba(79,70,229,0.22);`}
+            >
+              {data.profile.availability.label}
+            </span>
+          )}
+          <span class="text-zinc-500">{data.profile.location}</span>
+        </div>
+        <nav class="no-print flex flex-wrap items-center gap-4 text-xs text-zinc-500">
+          {data.publications.length > 0 && <a href="#publications" class="hover:text-zinc-900">Publications</a>}
+          {data.projects.length > 0 && <a href="#projects" class="hover:text-zinc-900">Research</a>}
+          {data.education.length > 0 && <a href="#education" class="hover:text-zinc-900">Education</a>}
+          {data.profile.resumeUrl ? (
+            <a
+              href={withBase(data.profile.resumeUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-code-mono font-semibold hover:underline"
+              style={`color:${accent};`}
+            >
+              [ CV.pdf ]
+            </a>
+          ) : (
+            <button
+              type="button"
+              onclick="window.print()"
+              class="font-code-mono font-semibold cursor-pointer hover:underline"
+              style={`color:${accent};`}
+            >
+              [ Print CV ]
+            </button>
+          )}
+        </nav>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+        {data.profile.avatarUrl && (
+          <img
+            src={withBase(data.profile.avatarUrl)}
+            alt={data.profile.name}
+            class="w-20 h-20 rounded-xl object-cover shrink-0"
+            style="border:1px solid #E4E4E7;"
+          />
+        )}
+        <div class="space-y-2.5">
+          <h1 class="font-academic-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950">
+            {data.profile.name}
+          </h1>
+          <div class="text-sm font-semibold" style={`color:${accent};`}>{data.profile.role}</div>
+          <p class="font-academic-serif text-lg sm:text-xl italic text-zinc-700 leading-snug">
+            {data.profile.tagline}
+          </p>
+          {data.profile.summary.length > 0 && (
+            <p class="text-sm leading-relaxed text-zinc-600 max-w-3xl pt-1">
+              {data.profile.summary.join(' ')}
+            </p>
+          )}
+          <div class="no-print flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-code-mono">
+            <a href={`mailto:${data.contact.email}`} class="font-semibold hover:underline" style={`color:${accent};`}>
+              {data.contact.email}
+            </a>
+            {data.contact.links.map((l) => (
+              <a href={l.url} target="_blank" rel="noopener noreferrer" class="text-zinc-600 hover:text-zinc-950 hover:underline">
+                {l.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Compact Academic Highlights Bar -->
+    {data.metrics.length > 0 && (
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        {data.metrics.map((m) => (
+          <div class="rounded-lg p-4" style="background:#F8FAFC; border:1px solid #E4E4E7;">
+            <div class="font-academic-serif text-2xl font-bold" style={`color:${accent};`}>{m.value}</div>
+            <div class="text-xs font-semibold text-zinc-900 mt-0.5">{m.label}</div>
+            {m.sublabel && <div class="text-xs text-zinc-500 mt-0.5">{m.sublabel}</div>}
+          </div>
+        ))}
+      </section>
+    )}
+
+    <!-- Selected Publications & Papers -->
+    {data.publications.length > 0 && (
+      <section id="publications" class="space-y-4">
+        <h2 class="font-academic-serif text-xl font-bold text-zinc-950 pb-2" style="border-bottom:1px solid #E4E4E7;">
+          Selected Publications &amp; Preprints
+        </h2>
+        <ol class="space-y-3.5">
+          {data.publications.map((pub, idx) => (
+            <li class="flex items-start gap-3 text-sm">
+              <span class="font-code-mono text-xs font-semibold pt-0.5 shrink-0" style={`color:${accent};`}>
+                [{idx + 1}]
+              </span>
+              <div class="space-y-1">
+                <div class="font-medium text-zinc-900 leading-snug">
+                  {pub.url ? (
+                    <a href={pub.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                      {pub.title} ↗
+                    </a>
+                  ) : (
+                    pub.title
+                  )}
+                </div>
+                <div class="font-code-mono text-xs text-zinc-500">
+                  <span class="px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-700 mr-1.5">{pub.type}</span>
+                  {pub.venue} · {pub.year}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <!-- Research & Capstone Projects -->
+    {data.projects.length > 0 && (
+      <section id="projects" class="space-y-4">
+        <h2 class="font-academic-serif text-xl font-bold text-zinc-950 pb-2" style="border-bottom:1px solid #E4E4E7;">
+          Research &amp; Capstone Projects
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {data.projects.map((p) => (
+            <article class="rounded-lg p-5 flex flex-col justify-between gap-3" style="background:#F8FAFC; border:1px solid #E4E4E7;">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 font-code-mono text-xs">
+                  {p.stage && <span class="font-semibold" style={`color:${accent};`}>{p.stage}</span>}
+                  {p.period && <span class="text-zinc-500">{p.period}</span>}
+                </div>
+                <h3 class="font-academic-serif text-lg font-bold text-zinc-950 leading-snug">{p.title}</h3>
+                <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">{p.summary}</p>
+                {p.impact && <p class="text-xs font-semibold text-zinc-900">{p.impact}</p>}
+              </div>
+              <div class="space-y-2 pt-2.5" style="border-top:1px solid #E4E4E7;">
+                {p.tags.length > 0 && (
+                  <div class="flex flex-wrap gap-1.5">
+                    {p.tags.map((t) => (
+                      <span class="px-2 py-0.5 rounded font-code-mono text-xs bg-white text-zinc-700" style="border:1px solid #E4E4E7;">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {p.links.length > 0 && (
+                  <div class="flex flex-wrap gap-3 font-code-mono text-xs font-semibold" style={`color:${accent};`}>
+                    {p.links.map((l) => (
+                      <a href={l.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                        {l.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Education & Coursework -->
+    {data.education.length > 0 && (
+      <section id="education" class="space-y-4">
+        <h2 class="font-academic-serif text-xl font-bold text-zinc-950 pb-2" style="border-bottom:1px solid #E4E4E7;">
+          Education
+        </h2>
+        <div class="space-y-4">
+          {data.education.map((ed) => (
+            <article class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-base font-bold text-zinc-950">{ed.degree}</h3>
+                <span class="font-code-mono text-xs text-zinc-500">{ed.period}</span>
+              </div>
+              <div class="text-sm text-zinc-600">
+                {ed.institution}{ed.gpa ? ` · GPA ${ed.gpa}` : ''}{ed.focus ? ` · Focus: ${ed.focus}` : ''}
+              </div>
+              {ed.coursework.length > 0 && (
+                <div class="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
+                  <span class="font-code-mono text-zinc-500 mr-1">Coursework:</span>
+                  {ed.coursework.map((c) => (
+                    <span class="px-2 py-0.5 rounded font-code-mono bg-zinc-100 text-zinc-700">{c}</span>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Lab & Industry Experience -->
+    {data.experience.length > 0 && (
+      <section id="experience" class="space-y-4">
+        <h2 class="font-academic-serif text-xl font-bold text-zinc-950 pb-2" style="border-bottom:1px solid #E4E4E7;">
+          Research &amp; Industry Experience
+        </h2>
+        <div class="space-y-5">
+          {data.experience.map((e) => (
+            <article class="space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-base font-bold text-zinc-950">{e.role}</h3>
+                <span class="font-code-mono text-xs text-zinc-500">{e.period}</span>
+              </div>
+              <div class="text-xs font-semibold" style={`color:${accent};`}>
+                {e.organization}{e.location ? ` · ${e.location}` : ''}
+              </div>
+              {e.highlights.length > 0 && (
+                <ul class="text-xs sm:text-sm text-zinc-600 space-y-1 list-disc pl-4 pt-1 leading-relaxed">
+                  {e.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Technical & Lab Stack -->
+    {data.competencies.length > 0 && (
+      <section id="competencies" class="space-y-4">
+        <h2 class="font-academic-serif text-xl font-bold text-zinc-950 pb-2" style="border-bottom:1px solid #E4E4E7;">
+          Technical &amp; Lab Stack
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {data.competencies.map((c) => (
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">{c.group}</div>
+              <div class="flex flex-wrap gap-1.5">
+                {c.items.map((item) => (
+                  <span class="px-2.5 py-1 rounded font-code-mono text-xs bg-zinc-100 text-zinc-800">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Footer -->
+    <footer id="contact" class="pt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500" style="border-top:1px solid #E4E4E7;">
+      <div>
+        <span class="font-semibold text-zinc-900">{data.contact.heading}:</span> {data.contact.note}
+      </div>
+      <a href={`mailto:${data.contact.email}`} class="font-code-mono font-semibold hover:underline" style={`color:${accent};`}>
+        {data.contact.email}
+      </a>
+    </footer>
+  </main>
+</div>
