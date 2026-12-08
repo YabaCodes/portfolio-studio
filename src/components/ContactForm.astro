@@ -1,0 +1,57 @@
+---
+interface Props {
+  endpoint?: string | null;
+  dark?: boolean;
+}
+
+const { endpoint = null, dark = false } = Astro.props;
+const inputStyle = dark
+  ? 'background:rgba(255,255,255,0.05); border:1px solid rgba(148,163,184,0.25); color:#F8FAFC;'
+  : 'background:#FFFFFF; border:1px solid #D4D4D8; color:#18181B;';
+---
+
+{endpoint && (
+  <form
+    action={endpoint}
+    method="POST"
+    class="no-print w-full grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 mt-4"
+    style={dark ? 'border-top:1px solid rgba(148,163,184,0.2);' : 'border-top:1px solid rgba(0,0,0,0.08);'}
+  >
+    <input
+      type="text"
+      name="name"
+      required
+      placeholder="Your name"
+      aria-label="Your name"
+      class="px-3 py-2 rounded-lg text-xs outline-none"
+      style={inputStyle}
+    />
+    <input
+      type="email"
+      name="email"
+      required
+      placeholder="Your email"
+      aria-label="Your email"
+      class="px-3 py-2 rounded-lg text-xs outline-none"
+      style={inputStyle}
+    />
+    <textarea
+      name="message"
+      required
+      rows="3"
+      placeholder="Write a quick message..."
+      aria-label="Message"
+      class="sm:col-span-2 px-3 py-2 rounded-lg text-xs outline-none"
+      style={inputStyle}
+    ></textarea>
+    <div class="sm:col-span-2 flex justify-end">
+      <button
+        type="submit"
+        class="px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90"
+        style={`background:var(--theme-accent); color:${dark ? '#09090B' : '#FFFFFF'};`}
+      >
+        Send Message →
+      </button>
+    </div>
+  </form>
+)}

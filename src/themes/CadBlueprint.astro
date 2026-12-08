@@ -1,6 +1,8 @@
 ---
 import type { PortfolioProfile } from '../schema/profile.schema';
 import { withBase } from '../lib/paths';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 interface Props {
   data: PortfolioProfile;
@@ -78,9 +80,16 @@ const primaryLink = data.contact.links[0];
           />
         )}
         <div class="space-y-2.5">
-          <h1 class="font-tech-sans text-3xl sm:text-5xl font-bold tracking-tight leading-none">
-            {data.profile.name}
-          </h1>
+          <div class="flex flex-wrap items-baseline gap-3">
+            <h1 class="font-tech-sans text-3xl sm:text-5xl font-bold tracking-tight leading-none">
+              {data.profile.name}
+            </h1>
+            {data.profile.nativeName && (
+              <span class="font-tech-mono text-sm sm:text-base opacity-80" style="color:var(--theme-accent);">
+                {data.profile.nativeName}
+              </span>
+            )}
+          </div>
           <p class="font-tech-mono text-xs sm:text-sm" style="color:var(--theme-accent);">
             {data.profile.role}
           </p>
@@ -166,19 +175,19 @@ const primaryLink = data.contact.links[0];
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           {data.projects.map((p) => (
             <article
-              class="p-5 flex flex-col justify-between gap-4"
+              class="studio-card p-5 flex flex-col justify-between gap-4"
               style={`background:${cardBg}; border:1px solid ${border};`}
             >
               <div class="space-y-2.5">
-                {p.image && (
-                  <img
-                    src={withBase(p.image)}
-                    alt={p.title}
-                    loading="lazy"
-                    class="w-full aspect-video object-cover mb-1"
-                    style={`border:1px solid ${border};`}
-                  />
-                )}
+                <ProjectMedia
+                  title={p.title}
+                  image={p.image}
+                  imageFit={p.imageFit}
+                  confidential={p.confidential}
+                  highlightStat={p.highlightStat}
+                  stage={p.stage}
+                  variant={dark ? 'blueprint-dark' : 'blueprint-light'}
+                />
                 <div class="flex flex-wrap items-center justify-between gap-2 font-tech-mono text-xs">
                   {p.stage && (
                     <span class="px-2 py-0.5 font-semibold" style={`background:${badgeBg}; color:var(--theme-accent);`}>
@@ -299,16 +308,29 @@ const primaryLink = data.contact.links[0];
                 04 // PATENTS &amp; PUBLICATIONS
               </h2>
               {data.publications.map((pub) => (
-                <div class="space-y-1 text-xs">
-                  <div class="font-tech-mono" style={`color:${accent};`}>
+                <div
+                  class={pub.featured ? 'p-3 space-y-1.5 text-xs' : 'space-y-1 text-xs'}
+                  style={pub.featured ? `background:${badgeBg}; border-left:3px solid var(--theme-accent);` : ''}
+                >
+                  <div class="font-tech-mono" style="color:var(--theme-accent);">
                     {pub.type} · {pub.venue} ({pub.year})
                   </div>
                   {pub.url ? (
-                    <a href={pub.url} target="_blank" rel="noopener noreferrer" class="font-medium hover:underline block">
+                    <a href={pub.url} target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline block">
                       {pub.title} ↗
                     </a>
                   ) : (
-                    <div class="font-medium">{pub.title}</div>
+                    <div class="font-semibold">{pub.title}</div>
+                  )}
+                  {pub.summary && <p style={`color:${textMuted};`}>{pub.summary}</p>}
+                  {pub.links.length > 0 && (
+                    <div class="flex flex-wrap gap-3 pt-1 font-tech-mono">
+                      {pub.links.map((l) => (
+                        <a href={l.url} target="_blank" rel="noopener noreferrer" style="color:var(--theme-accent);" class="hover:underline">
+                          {l.label} ↗
+                        </a>
+                      ))}
+                    </div>
                   )}
                 </div>
               ))}
@@ -357,47 +379,50 @@ const primaryLink = data.contact.links[0];
     <!-- Footer CTA -->
     <footer
       id="contact"
-      class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      class="p-6"
       style={`background:${cardBg}; border:1px solid ${border};`}
     >
-      <div class="space-y-1">
-        <h2 class="font-tech-sans text-lg font-bold">{data.contact.heading}</h2>
-        {data.contact.note && (
-          <p class="text-xs sm:text-sm max-w-xl" style={`color:${textMuted};`}>{data.contact.note}</p>
-        )}
-      </div>
-      <div class="flex flex-wrap items-center gap-2.5 font-tech-mono text-xs">
-        <button
-          type="button"
-          data-copy-email={data.contact.email}
-          class="px-3.5 py-2 font-semibold cursor-pointer hover:opacity-85"
-          style="border:1px solid var(--theme-accent); color:var(--theme-accent);"
-        >
-          {data.contact.email} (Copy)
-        </button>
-        {data.contact.calendarUrl && (
-          <a
-            href={data.contact.calendarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-3 py-2 font-semibold hover:opacity-90"
-            style={`background:var(--theme-accent); color:${dark ? '#0B192C' : '#FFFFFF'};`}
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="font-tech-sans text-lg font-bold">{data.contact.heading}</h2>
+          {data.contact.note && (
+            <p class="text-xs sm:text-sm max-w-xl" style={`color:${textMuted};`}>{data.contact.note}</p>
+          )}
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 font-tech-mono text-xs">
+          <button
+            type="button"
+            data-copy-email={data.contact.email}
+            class="px-3.5 py-2 font-semibold cursor-pointer hover:opacity-85"
+            style="border:1px solid var(--theme-accent); color:var(--theme-accent);"
           >
-            Book Call ↗
-          </a>
-        )}
-        {data.contact.links.map((l) => (
-          <a
-            href={l.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-3 py-2 hover:underline"
-            style={`border:1px solid ${border}; color:${textMain};`}
-          >
-            {l.label} ↗
-          </a>
-        ))}
+            {data.contact.email} (Copy)
+          </button>
+          {data.contact.calendarUrl && (
+            <a
+              href={data.contact.calendarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-2 font-semibold hover:opacity-90"
+              style={`background:var(--theme-accent); color:${dark ? '#0B192C' : '#FFFFFF'};`}
+            >
+              Book Call ↗
+            </a>
+          )}
+          {data.contact.links.map((l) => (
+            <a
+              href={l.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-2 hover:underline"
+              style={`border:1px solid ${border}; color:${textMain};`}
+            >
+              {l.label} ↗
+            </a>
+          ))}
+        </div>
       </div>
+      <ContactForm endpoint={data.contact.formEndpoint} dark={dark} />
     </footer>
   </main>
 </div>

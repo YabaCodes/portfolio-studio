@@ -141,18 +141,27 @@
   ],
   "publications": [
     {
-      "type": "CONFERENCE",
+      "type": "CONFERENCE · FIRST AUTHOR",
       "title": "TacDiff: Fusing Optical Tactile Feedback into Diffusion Policies for Contact-Rich Assembly",
       "venue": "IEEE ICRA",
       "year": "2026",
-      "url": "https://arxiv.org"
+      "featured": true,
+      "summary": "Cross-attention visuo-tactile diffusion policy boosting zero-shot deformable grasping from 61% to 88% on real Franka hardware.",
+      "url": "https://arxiv.org",
+      "links": [
+        { "label": "arXiv Paper", "url": "https://arxiv.org" },
+        { "label": "PyTorch Code", "url": "https://github.com" },
+        { "label": "Dataset", "url": "https://github.com" }
+      ]
     },
     {
       "type": "WORKSHOP",
       "title": "Zero-Shot Domain Randomization for Deformable Cable Routing in Industrial Cells",
       "venue": "CoRL Manipulation Workshop",
       "year": "2025",
-      "url": "https://arxiv.org"
+      "featured": false,
+      "url": "https://arxiv.org",
+      "links": []
     }
   ],
   "contact": {

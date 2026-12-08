@@ -19,11 +19,14 @@ Set `theme.accentColor` to `null` to use the theme's built-in palette, or supply
 
 ## Null-Safe Behavior & Optional Enhancements
 All themes automatically omit empty sections:
-- `experience: []` → hides Experience block (ideal for freshmen/sophomores with mostly projects)
-- `publications: []` → hides Patents & Publications block
-- `testimonials: []` → hides Endorsements / Peer Quotes block (great for Managers & Engineers when populated)
-- `projects[].image: null` → renders crisp text-only cards; supply `"/project-diagram.webp"` to display a 16:9 visual cover
+- `profile.nativeName: null` → optional multilingual/native-script subtitle alongside your name (e.g., Amharic, Chinese, Japanese)
+- `projects[].image: null` → renders crisp text-only cards; supply `"/project-diagram.webp"` to display a visual cover
+- `projects[].imageFit: "cover" | "contain"` → use `"contain"` for portrait mobile screenshots so mixed mobile/web cards stay aligned in a fixed letterbox frame
+- `projects[].confidential: true` + `projects[].highlightStat` → renders an **NDA / Confidential KPI Header Banner** (`Confidential / NDA Program` + bold impact metric) for proprietary engineering or enterprise projects without screenshots
+- `publications[].featured: true` + `summary` + `links[]` → upgrades a keynote talk, patent, or first-author paper into a highlighted spotlight card with multiple action links (`Slides`, `Paper`, `Code`)
+- `testimonials: []` → hides Endorsements / Peer Quotes block
 - `contact.calendarUrl: null` → hides "Book a Call" button; supply a Cal.com or Calendly URL to enable scheduling
+- `contact.formEndpoint: null` → optional zero-backend Formspree / Web3Forms POST endpoint to render an inline contact form
 - `profile.avatarUrl: null` → falls back cleanly to `profile.monogram`
 - `profile.resumeUrl: null` → hides PDF Download link (`Editorial Executive`, `Split Dossier`, and `Academic Notebook` fall back to 1-click Print PDF)
 
