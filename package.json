@@ -9,6 +9,7 @@
     "dev:showcase": "CLIENT=_showcase astro dev",
     "dev:engineer": "CLIENT=_demo-engineer astro dev",
     "dev:software": "CLIENT=_demo-software astro dev",
+    "dev:terminal": "CLIENT=_demo-terminal astro dev",
     "dev:manager": "CLIENT=_demo-manager astro dev",
     "dev:pm": "CLIENT=_demo-pm astro dev",
     "dev:student": "CLIENT=_demo-student astro dev",

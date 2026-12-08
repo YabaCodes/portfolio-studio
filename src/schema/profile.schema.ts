@@ -3,6 +3,7 @@ import { z } from 'zod';
 export const ThemePresetSchema = z.enum([
   'cad-blueprint',
   'obsidian-systems',
+  'dev-terminal',
   'editorial-executive',
   'split-dossier',
   'campus-bento',

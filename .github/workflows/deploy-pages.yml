@@ -42,6 +42,11 @@ jobs:
           CLIENT: _demo-software
         run: npm run build
 
+      - name: Build Developer Terminal Demo (Dev Terminal)
+        env:
+          CLIENT: _demo-terminal
+        run: npm run build
+
       - name: Build Manager Demo (Editorial Executive)
         env:
           CLIENT: _demo-manager

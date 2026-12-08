@@ -1,0 +1,590 @@
+---
+import type { PortfolioProfile } from '../schema/profile.schema';
+import { withBase } from '../lib/paths';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+interface Props {
+  data: PortfolioProfile;
+}
+
+const { data } = Astro.props;
+const accent = data.theme.accentColor || '#E0AF68';
+const handle = data.profile.name
+  .toLowerCase()
+  .replace(/^dr\.\s*/i, '')
+  .split(/\s+/)[0]
+  .replace(/[^a-z0-9_-]/g, '') || 'dev';
+
+const focusItems =
+  data.competencies[0]?.items.slice(0, 4) ||
+  data.projects[0]?.tags.slice(0, 4) ||
+  ['systems', 'web', 'tools'];
+
+const TAG_PALETTES = [
+  'color:#9AA5CE; border-color:#2A355A; background:rgba(122,162,247,0.06);',
+  'color:#E0AF68; border-color:rgba(224,175,104,0.4); background:rgba(224,175,104,0.08);',
+  'color:#F7768E; border-color:rgba(247,118,142,0.4); background:rgba(247,118,142,0.08);',
+  'color:#9ECE6A; border-color:rgba(158,206,106,0.4); background:rgba(158,206,106,0.08);',
+];
+---
+
+<div
+  data-theme-root
+  class="min-h-screen font-code-mono flex flex-col"
+  style={`--theme-accent:${accent}; background:#060B1E; color:#E2E8F0;`}
+>
+  <!-- Top Tiling-WM Status Bar -->
+  <div
+    class="no-print px-4 py-1.5 flex items-center justify-between gap-3 text-[11px]"
+    style="background:#040816; border-bottom:1px solid #1E294B; color:#7F8DB8;"
+  >
+    <div class="flex items-center gap-2.5">
+      <span style="color:#7AA2F7;">◆</span>
+      <span class="font-bold" style="color:var(--theme-accent);">1</span>
+      <span>2</span>
+      <span>3</span>
+      <span>4</span>
+    </div>
+    <div id="tui-clock" class="hidden sm:block text-slate-300">online</div>
+    <div class="flex items-center gap-2 truncate">
+      <span class="truncate max-w-[160px]">{data.profile.location}</span>
+      <span style="color:#7AA2F7;">⚡</span>
+      <span class="hidden sm:inline">utf-8</span>
+      <span class="w-1.5 h-1.5 rounded-full inline-block" style="background:#9ECE6A;"></span>
+    </div>
+  </div>
+
+  <!-- Main Rounded Terminal Frame -->
+  <div class="flex-1 px-3 sm:px-6 py-4 sm:py-6">
+    <div
+      class="max-w-5xl mx-auto rounded-xl overflow-hidden"
+      style="background:#0B1126; border:1px solid #2A355A;"
+    >
+      <!-- Terminal Tab Navigation -->
+      <header
+        class="no-print px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+        style="background:#0E1630; border-bottom:1px solid #243054;"
+      >
+        <nav class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <a
+            href="#hero"
+            class="px-2.5 py-1 rounded font-semibold"
+            style="background:rgba(122,162,247,0.14); color:#F8FAFC; border-bottom:2px solid var(--theme-accent);"
+          >
+            ~ home
+          </a>
+          <a href="#about" class="px-2 py-1 rounded hover:text-white transition-colors" style="color:#8A99C0;">
+            i about
+          </a>
+          {data.projects.length > 0 && (
+            <a href="#projects" class="px-2 py-1 rounded hover:text-white transition-colors" style="color:#8A99C0;">
+              &gt; projects
+            </a>
+          )}
+          {data.publications.length > 0 && (
+            <a href="#publications" class="px-2 py-1 rounded hover:text-white transition-colors" style="color:#8A99C0;">
+              ★ talks/pubs
+            </a>
+          )}
+          <a href="#contact" class="px-2 py-1 rounded hover:text-white transition-colors" style="color:#8A99C0;">
+            @ contact
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          {data.profile.resumeUrl ? (
+            <a
+              href={withBase(data.profile.resumeUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded font-semibold hover:opacity-90"
+              style="border:1px solid var(--theme-accent); color:var(--theme-accent);"
+            >
+              [cv.pdf ↗]
+            </a>
+          ) : (
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-2.5 py-1 rounded cursor-pointer hover:text-white"
+              style="border:1px solid #2A355A; color:#9AA5CE;"
+            >
+              [:print]
+            </button>
+          )}
+        </div>
+      </header>
+
+      <!-- Terminal Body -->
+      <main class="px-5 sm:px-8 py-7 sm:py-10 space-y-11">
+        <!-- Hero Command Block -->
+        <section id="hero" class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div>
+              <span style="color:#9ECE6A;">{handle}</span><span style="color:#7F8DB8;">:~/portfolio$</span>{' '}
+              <span style="color:var(--theme-accent);">cat ./about.me</span>
+            </div>
+            {data.profile.availability?.show && (
+              <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs"
+                style="background:rgba(158,206,106,0.12); color:#9ECE6A; border:1px solid rgba(158,206,106,0.35);"
+              >
+                ● {data.profile.availability.label}
+              </span>
+            )}
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            {data.profile.avatarUrl && (
+              <img
+                src={withBase(data.profile.avatarUrl)}
+                alt={data.profile.name}
+                class="w-20 h-20 rounded-lg object-cover shrink-0"
+                style="border:1.5px solid var(--theme-accent);"
+              />
+            )}
+            <div class="space-y-1.5">
+              <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+                {data.profile.name}
+              </h1>
+              {data.profile.nativeName && (
+                <div class="text-sm sm:text-base font-medium" style="color:var(--theme-accent);">
+                  {data.profile.nativeName}
+                </div>
+              )}
+              <p class="text-sm sm:text-base pt-1" style="color:#A9B1D6;">
+                {data.profile.tagline}
+              </p>
+            </div>
+          </div>
+
+          <!-- Syntax-Highlighted Bio Object -->
+          <div
+            class="rounded-lg p-4 text-xs sm:text-sm leading-relaxed overflow-x-auto"
+            style="background:#070C1E; border:1px solid #243054;"
+          >
+            <div>
+              <span style="color:#BB9AF7;">const</span> <span style="color:#7AA2F7;">role</span>{' '}
+              <span style="color:#89DDFF;">=</span>{' '}
+              <span style="color:#9ECE6A;">"{data.profile.role}"</span>;
+            </div>
+            <div>
+              <span style="color:#BB9AF7;">const</span> <span style="color:#7AA2F7;">location</span>{' '}
+              <span style="color:#89DDFF;">=</span>{' '}
+              <span style="color:#9ECE6A;">"{data.profile.location}"</span>;
+            </div>
+            <div>
+              <span style="color:#BB9AF7;">const</span> <span style="color:#7AA2F7;">focus</span>{' '}
+              <span style="color:#89DDFF;">=</span> [
+              {focusItems.map((item, idx) => (
+                <>
+                  <span style="color:var(--theme-accent);">"{item}"</span>
+                  {idx < focusItems.length - 1 && <span style="color:#7F8DB8;">, </span>}
+                </>
+              ))}
+              ];
+            </div>
+          </div>
+
+          <!-- Actions & Keyboard Hint -->
+          <div class="no-print flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                data-copy-email={data.contact.email}
+                class="px-3.5 py-2 rounded font-semibold cursor-pointer hover:opacity-90"
+                style="background:var(--theme-accent); color:#060B1E;"
+              >
+                Copy Email
+              </button>
+              {data.contact.calendarUrl && (
+                <a
+                  href={data.contact.calendarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3.5 py-2 rounded hover:text-white"
+                  style="border:1px solid #2A355A; color:#C0CAF5;"
+                >
+                  Book Call ↗
+                </a>
+              )}
+              {data.contact.links.map((l) => (
+                <a
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-2 rounded hover:text-white"
+                  style="border:1px solid #243054; color:#8A99C0;"
+                >
+                  {l.label} ↗
+                </a>
+              ))}
+            </div>
+            <div class="hidden sm:flex items-center gap-1.5" style="color:#6574A3;">
+              <span>press</span>
+              <kbd class="px-1.5 py-0.5 rounded text-[11px]" style="background:#141E3E; border:1px solid #2A355A; color:#C0CAF5;">j</kbd>
+              <span>/</span>
+              <kbd class="px-1.5 py-0.5 rounded text-[11px]" style="background:#141E3E; border:1px solid #2A355A; color:#C0CAF5;">k</kbd>
+              <span>to navigate</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Metrics Bar -->
+        {data.metrics.length > 0 && (
+          <section id="metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            {data.metrics.map((m) => (
+              <div class="rounded-lg p-4 space-y-1" style="background:#101730; border:1px solid #243054;">
+                <div class="text-2xl font-bold" style="color:var(--theme-accent);">{m.value}</div>
+                <div class="text-xs font-semibold text-white">{m.label}</div>
+                {m.sublabel && <div class="text-[11px]" style="color:#7F8DB8;">{m.sublabel}</div>}
+              </div>
+            ))}
+          </section>
+        )}
+
+        <!-- ABOUT & EXPERIENCE (Native TUI <details> Accordions — Experience OPEN by default!) -->
+        <section id="about" class="space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom:1px solid #243054;">
+            <h2 class="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest" style="color:#7AA2F7;">
+              <span class="w-2 h-2 inline-block" style="background:var(--theme-accent);"></span>
+              About &amp; Experience
+            </h2>
+            <span class="no-print text-[11px]" style="color:#6574A3;">[toggle: click / Enter]</span>
+          </div>
+
+          <div class="space-y-3">
+            {data.profile.summary.length > 0 && (
+              <details open class="tui-details rounded-lg overflow-hidden" style="background:#101730; border:1px solid #243054;">
+                <summary class="px-4 py-3 flex items-center justify-between gap-2 cursor-pointer text-xs sm:text-sm font-semibold list-none">
+                  <span style="color:var(--theme-accent);">▼ Summary</span>
+                  <span class="text-[11px] font-normal" style="color:#6574A3;">bio &amp; background</span>
+                </summary>
+                <div class="px-4 pb-4 space-y-2 text-xs sm:text-sm leading-relaxed" style="color:#C0CAF5;">
+                  {data.profile.summary.map((para) => (
+                    <p>• {para}</p>
+                  ))}
+                </div>
+              </details>
+            )}
+
+            {data.experience.length > 0 && (
+              <details open class="tui-details rounded-lg overflow-hidden" style="background:#101730; border:1px solid #243054;">
+                <summary class="px-4 py-3 flex items-center justify-between gap-2 cursor-pointer text-xs sm:text-sm font-semibold list-none">
+                  <span style="color:var(--theme-accent);">▼ Experience ({data.experience.length})</span>
+                  <span class="text-[11px] font-normal" style="color:#6574A3;">work history</span>
+                </summary>
+                <div class="px-4 pb-4 space-y-4">
+                  {data.experience.map((e, idx) => (
+                    <article
+                      class={idx < data.experience.length - 1 ? 'pb-4 space-y-1.5' : 'space-y-1.5'}
+                      style={idx < data.experience.length - 1 ? 'border-bottom:1px dashed #243054;' : ''}
+                    >
+                      <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="text-sm font-bold text-white">
+                          {e.role} <span style="color:#6574A3;">—</span>{' '}
+                          <span style="color:#7DCFFF;">{e.organization}</span>
+                        </h3>
+                        <span class="text-[11px]" style="color:var(--theme-accent);">{e.period}</span>
+                      </div>
+                      {e.location && <div class="text-[11px]" style="color:#7F8DB8;">{e.location}</div>}
+                      {e.summary && <p class="text-xs leading-relaxed" style="color:#A9B1D6;">{e.summary}</p>}
+                      {e.highlights.length > 0 && (
+                        <ul class="text-xs space-y-1.5 pt-1 list-disc pl-4 leading-relaxed" style="color:#C0CAF5;">
+                          {e.highlights.map((h) => <li>{h}</li>)}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </details>
+            )}
+
+            {(data.competencies.length > 0 || data.education.length > 0) && (
+              <details open class="tui-details rounded-lg overflow-hidden" style="background:#101730; border:1px solid #243054;">
+                <summary class="px-4 py-3 flex items-center justify-between gap-2 cursor-pointer text-xs sm:text-sm font-semibold list-none">
+                  <span style="color:var(--theme-accent);">▼ Stack &amp; Education</span>
+                  <span class="text-[11px] font-normal" style="color:#6574A3;">tools &amp; credentials</span>
+                </summary>
+                <div class="px-4 pb-4 grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+                  {data.competencies.length > 0 && (
+                    <div class="space-y-3">
+                      {data.competencies.map((c) => (
+                        <div class="space-y-1.5">
+                          <div class="font-semibold" style="color:#7AA2F7;"># {c.group}</div>
+                          <div class="flex flex-wrap gap-1.5">
+                            {c.items.map((item, i) => (
+                              <span
+                                class="px-2 py-0.5 rounded border text-[11px]"
+                                style={TAG_PALETTES[i % TAG_PALETTES.length]}
+                              >
+                                {item}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {data.education.length > 0 && (
+                    <div class="space-y-3">
+                      <div class="font-semibold" style="color:#7AA2F7;"># Education</div>
+                      {data.education.map((ed) => (
+                        <div class="space-y-0.5">
+                          <div class="font-bold text-white">{ed.degree}</div>
+                          <div style="color:#8A99C0;">
+                            {ed.institution} · {ed.period}{ed.gpa ? ` · GPA ${ed.gpa}` : ''}
+                          </div>
+                          {ed.coursework.length > 0 && (
+                            <div class="text-[11px] pt-0.5" style="color:#6574A3;">
+                              {ed.coursework.join(' · ')}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </details>
+            )}
+          </div>
+        </section>
+
+        <!-- PROJECTS GRID -->
+        {data.projects.length > 0 && (
+          <section id="projects" class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom:1px solid #243054;">
+              <h2 class="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest" style="color:#7AA2F7;">
+                <span class="w-2 h-2 inline-block" style="background:var(--theme-accent);"></span>
+                Projects
+              </h2>
+              <span class="text-[11px]" style="color:#6574A3;">[ls ./projects]</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {data.projects.map((p) => (
+                <article
+                  class="studio-card rounded-lg p-4 flex flex-col justify-between gap-3.5"
+                  style="background:#101730; border:1px solid #243054;"
+                >
+                  <div class="space-y-2.5">
+                    <ProjectMedia
+                      title={p.title}
+                      image={p.image}
+                      imageFit={p.imageFit}
+                      confidential={p.confidential}
+                      highlightStat={p.highlightStat}
+                      stage={p.stage}
+                      variant="dark"
+                    />
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                      {p.stage && <span style="color:#9ECE6A;">[{p.stage}]</span>}
+                      {p.period && <span style="color:#6574A3;">{p.period}</span>}
+                    </div>
+                    <h3 class="text-sm sm:text-base font-bold" style="color:var(--theme-accent);">
+                      {p.title}
+                    </h3>
+                    <p class="text-xs leading-relaxed" style="color:#A9B1D6;">{p.summary}</p>
+                    {p.impact && (
+                      <p class="text-xs font-medium text-slate-200">
+                        <span style="color:#9ECE6A;">→</span> {p.impact}
+                      </p>
+                    )}
+                  </div>
+
+                  <div class="space-y-2.5 pt-2.5" style="border-top:1px dashed #243054;">
+                    {p.tags.length > 0 && (
+                      <div class="flex flex-wrap gap-1.5">
+                        {p.tags.map((tag, i) => (
+                          <span
+                            class="px-2 py-0.5 rounded border text-[11px]"
+                            style={TAG_PALETTES[i % TAG_PALETTES.length]}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {p.links.length > 0 && (
+                      <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                        {p.links.map((l) => (
+                          <a href={l.url} target="_blank" rel="noopener noreferrer" style="color:#7AA2F7;" class="hover:underline">
+                            {l.label} ↗
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- TALKS, PATENTS & PUBLICATIONS -->
+        {data.publications.length > 0 && (
+          <section id="publications" class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom:1px solid #243054;">
+              <h2 class="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest" style="color:#7AA2F7;">
+                <span class="w-2 h-2 inline-block" style="background:var(--theme-accent);"></span>
+                Talks &amp; Publications
+              </h2>
+              <span class="text-[11px]" style="color:#6574A3;">[speaking &amp; writing]</span>
+            </div>
+
+            <div class="space-y-3.5">
+              {data.publications.map((pub) => (
+                <article
+                  class="rounded-lg p-5 space-y-2.5"
+                  style={
+                    pub.featured
+                      ? 'background:#101730; border:1px solid #243054; border-left:3px solid var(--theme-accent);'
+                      : 'background:#0D142B; border:1px solid #243054;'
+                  }
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span class="inline-flex items-center gap-1.5 font-semibold" style="color:var(--theme-accent);">
+                      ● {pub.type}
+                    </span>
+                    <span style="color:#7F8DB8;">{pub.venue} · {pub.year}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-white">
+                    {pub.url ? (
+                      <a href={pub.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                        {pub.title} ↗
+                      </a>
+                    ) : (
+                      pub.title
+                    )}
+                  </h3>
+                  {pub.summary && <p class="text-xs leading-relaxed" style="color:#A9B1D6;">{pub.summary}</p>}
+                  {pub.links.length > 0 && (
+                    <div class="flex flex-wrap gap-2 pt-1 text-xs">
+                      {pub.links.map((l) => (
+                        <a
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="px-3 py-1.5 rounded hover:text-white"
+                          style="background:rgba(122,162,247,0.12); border:1px solid #2A355A; color:#7AA2F7;"
+                        >
+                          {l.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- ENDORSEMENTS -->
+        {data.testimonials.length > 0 && (
+          <section id="testimonials" class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom:1px solid #243054;">
+              <h2 class="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest" style="color:#7AA2F7;">
+                <span class="w-2 h-2 inline-block" style="background:var(--theme-accent);"></span>
+                Endorsements
+              </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {data.testimonials.map((t) => (
+                <blockquote class="rounded-lg p-5 space-y-2.5" style="background:#101730; border:1px solid #243054;">
+                  <p class="text-xs sm:text-sm leading-relaxed" style="color:#C0CAF5;">“{t.quote}”</p>
+                  <footer class="text-xs" style="color:#7F8DB8;">
+                    — <span style="color:var(--theme-accent);">{t.author}</span> · {t.role}
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- CONTACT -->
+        <footer id="contact" class="space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom:1px solid #243054;">
+            <h2 class="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest" style="color:#7AA2F7;">
+              <span class="w-2 h-2 inline-block" style="background:var(--theme-accent);"></span>
+              Contact
+            </h2>
+            <span class="text-[11px]" style="color:#6574A3;">[send message]</span>
+          </div>
+
+          <div class="rounded-lg p-5" style="background:#101730; border:1px solid #243054;">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-sm font-bold text-white">{data.contact.heading}</div>
+                {data.contact.note && <p class="text-xs" style="color:#8A99C0;">{data.contact.note}</p>}
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <button
+                  type="button"
+                  data-copy-email={data.contact.email}
+                  class="px-3.5 py-2 rounded font-semibold cursor-pointer hover:opacity-90"
+                  style="background:var(--theme-accent); color:#060B1E;"
+                >
+                  {data.contact.email} (Copy)
+                </button>
+                {data.contact.links.map((l) => (
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-2 rounded hover:text-white"
+                    style="border:1px solid #2A355A; color:#C0CAF5;"
+                  >
+                    {l.label} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+            <ContactForm endpoint={data.contact.formEndpoint} dark={true} />
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bottom Vim Status Line -->
+  <div
+    class="no-print sticky bottom-0 px-4 py-1.5 flex items-center justify-between text-[11px]"
+    style="background:#040816; border-top:1px solid #1E294B; color:#7F8DB8;"
+  >
+    <span class="px-2 py-0.5 rounded font-bold" style="background:#7AA2F7; color:#060B1E;">NORMAL</span>
+    <span>{handle}.portfolio</span>
+    <span class="flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full inline-block" style="background:var(--theme-accent);"></span>
+      utf-8
+    </span>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const clock = document.getElementById('tui-clock');
+      if (clock) {
+        const updateClock = () => {
+          const now = new Date();
+          const day = now.toLocaleDateString(undefined, { weekday: 'long' });
+          const time = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
+          clock.textContent = `${day} ${time}`;
+        };
+        updateClock();
+        setInterval(updateClock, 30000);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'j') {
+          window.scrollBy({ top: 180, behavior: 'smooth' });
+        } else if (e.key === 'k') {
+          window.scrollBy({ top: -180, behavior: 'smooth' });
+        }
+      });
+    })();
+  </script>
+</div>

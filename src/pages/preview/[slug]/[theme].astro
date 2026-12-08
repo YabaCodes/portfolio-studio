@@ -26,7 +26,9 @@ const { slug, theme } = Astro.params;
 const baseProfile = loadClientProfile(slug!);
 const chosenPreset = theme as ThemePreset;
 const defaultMode =
-  chosenPreset === 'cad-blueprint' || chosenPreset === 'obsidian-systems'
+  chosenPreset === 'cad-blueprint' ||
+  chosenPreset === 'obsidian-systems' ||
+  chosenPreset === 'dev-terminal'
     ? 'dark'
     : 'light';
 

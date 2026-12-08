@@ -12,6 +12,7 @@ Fast 5-minute intake flow + AI prompt to convert any friend's resume into a read
    - `CAD Blueprint (Dark Navy)` — Best for Hardware / Process / Mechanical Engineers
    - `CAD Blueprint (Light Graph Paper)` — Best for Hardware / Process Engineers
    - `Obsidian Systems (Dark Minimal)` — Best for Software / AI / Infrastructure Engineers
+   - `Dev Terminal (Neovim TUI)` — Best for Full-Stack, DevOps & CLI Developers
    - `Editorial Executive (Warm Serif)` — Best for Managers, Directors & Operations Leads
    - `Split Executive Dossier (Fixed Sidebar)` — Best for Program / Product Managers & Job Seekers
    - `Campus Bento (Modern Grid)` — Best for Undergrads, Interns & Early Career

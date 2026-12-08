@@ -9,6 +9,7 @@ When `CLIENT=<client-slug>` is built, Astro mounts `clients/<client-slug>/assets
 | :--- | :--- | :--- | :--- |
 | **Hardware / Process Engineers** | `cad-blueprint` | `dark` or `light` | `hero → metrics → projects → experience → competencies → publications → education → contact` |
 | **Software / AI Engineers** | `obsidian-systems` | `dark` | `hero → metrics → projects → experience → competencies → publications → education → contact` |
+| **Full-Stack / DevTools Devs** | `dev-terminal` | `dark` | `hero → metrics → about → experience → projects → publications → competencies → education → contact` |
 | **Directors / Senior Managers** | `editorial-executive` | `light` | `hero → metrics → about → experience → projects → competencies → education → contact` |
 | **Program / Product Managers** | `split-dossier` | `light` | `hero → metrics → experience → projects → competencies → education → contact` |
 | **Undergrads / Interns** | `campus-bento` | `light` | `hero → metrics → projects → education → experience → competencies → contact` |

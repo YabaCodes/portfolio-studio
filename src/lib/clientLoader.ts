@@ -88,6 +88,16 @@ export const SHOWCASE_DEMOS: DemoShowcaseItem[] = [
     blurb: 'Quiet-luxury dark obsidian aesthetic with subtle spotlight glow, monospace tech tags, and open-source highlights.',
   },
   {
+    slug: 'engineer-terminal',
+    clientSlug: '_demo-terminal',
+    category: 'Engineers',
+    label: 'Dev Terminal',
+    audience: 'Full-Stack, DevOps & CLI Developers',
+    themeName: 'Dev Terminal — Neovim TUI',
+    modeOverride: 'dark',
+    blurb: 'Tokyo Night terminal & tiling-WM aesthetic with syntax-highlighted bio, collapsible panels, and Vim j/k scrolling.',
+  },
+  {
     slug: 'manager',
     clientSlug: '_demo-manager',
     category: 'Managers',
