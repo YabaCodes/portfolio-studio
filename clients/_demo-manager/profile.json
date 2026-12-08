@@ -90,6 +90,8 @@
       "stage": "ENTERPRISE ROLLOUT",
       "summary": "Standardized program governance, risk escalation, and quarterly capacity planning across 4 international engineering hubs.",
       "impact": "Achieved 96% on-time milestone delivery across 14 consecutive quarters.",
+      "confidential": true,
+      "highlightStat": "96% On-Time · 14 Consecutive Quarters",
       "tags": ["Governance", "Scaling Teams", "Operations"],
       "links": []
     }

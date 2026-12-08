@@ -23,6 +23,7 @@
   },
   "profile": {
     "name": "Kevin Wu",
+    "nativeName": "吳凱文",
     "monogram": "KW",
     "role": "Staff Distributed Systems & AI Engineer",
     "tagline": "Building low-latency inference systems that never blink under load.",
@@ -103,6 +104,8 @@
       "stage": "PRODUCTION",
       "summary": "Continuous eBPF CPU and memory profiler correlating kernel flamegraphs directly with distributed spans.",
       "impact": "Uncovered $1.8M/yr in wasted cloud compute within 60 days of rollout.",
+      "confidential": true,
+      "highlightStat": "$1.8M/yr Saved · <1% eBPF Overhead",
       "tags": ["eBPF", "Go", "ClickHouse", "React"],
       "links": [
         { "label": "Architecture Post", "url": "https://example.com" }
@@ -131,11 +134,17 @@
   ],
   "publications": [
     {
-      "type": "TALK",
+      "type": "KEYNOTE TALK",
       "title": "Prefix-Aware Routing for Multi-Tenant GPU Fleets",
       "venue": "KubeCon + CloudNativeCon",
       "year": "2025",
-      "url": "https://example.com"
+      "featured": true,
+      "summary": "How we cut time-to-first-token by 44% across 400+ H100 GPUs using KV-cache locality routing in Rust.",
+      "url": "https://example.com",
+      "links": [
+        { "label": "Web Slides", "url": "https://example.com/slides" },
+        { "label": "Starter Repo", "url": "https://github.com" }
+      ]
     }
   ],
   "contact": {

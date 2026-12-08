@@ -23,6 +23,7 @@
   },
   "profile": {
     "name": "Daniel Sato",
+    "nativeName": "佐藤 ダニエル",
     "monogram": "DS",
     "role": "Senior Mechanical & Process Development Engineer",
     "tagline": "Precision automation from early prototype to mass production.",
@@ -102,6 +103,8 @@
       "stage": "QUALIFIED",
       "summary": "Automated inline weld cell with closed-loop force/energy monitoring and automated reject sorting.",
       "impact": "Eliminated manual weld variance; improved CpK from 1.18 to 1.85.",
+      "confidential": true,
+      "highlightStat": "CpK 1.18 → 1.85 · Zero Manual Variance",
       "tags": ["Process Validation", "PLC/SCADA", "SPC"],
       "links": []
     }
@@ -132,7 +135,10 @@
       "title": "Modular High-Speed Indexing Nest Assembly for Regulated Medical Devices",
       "venue": "USPTO",
       "year": "2024",
-      "url": null
+      "featured": true,
+      "summary": "Quick-change mechanical indexing nest enabling <5 minute format changeovers across sterile assembly platforms.",
+      "url": null,
+      "links": []
     }
   ],
   "testimonials": [

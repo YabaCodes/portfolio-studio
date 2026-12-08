@@ -1,6 +1,8 @@
 ---
 import type { PortfolioProfile } from '../schema/profile.schema';
 import { withBase } from '../lib/paths';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 interface Props {
   data: PortfolioProfile;
@@ -18,9 +20,14 @@ const primaryLink = data.contact.links[0];
       class="flex flex-wrap items-baseline justify-between gap-4 pb-5"
       style="border-bottom:1px solid #D6CFC4;"
     >
-      <span class="font-display-serif text-xl font-semibold tracking-wide">
-        {data.profile.name.toUpperCase()}
-      </span>
+      <div class="flex items-baseline gap-3">
+        <span class="font-display-serif text-xl font-semibold tracking-wide">
+          {data.profile.name.toUpperCase()}
+        </span>
+        {data.profile.nativeName && (
+          <span class="text-xs" style="color:#6B655E;">{data.profile.nativeName}</span>
+        )}
+      </div>
       <nav class="no-print flex flex-wrap items-center gap-5 text-xs uppercase tracking-widest" style="color:#6B655E;">
         {data.experience.length > 0 && <a href="#experience" class="hover:underline">Experience</a>}
         {data.projects.length > 0 && <a href="#programs" class="hover:underline">Programs</a>}
@@ -164,20 +171,26 @@ const primaryLink = data.contact.links[0];
             </h2>
             {data.projects.map((p, idx) => (
               <article
-                class="p-5 space-y-2.5"
+                class="studio-card p-5 space-y-2.5"
                 style={
                   idx === 0
                     ? 'background:var(--theme-accent); color:#F7F4EF;'
                     : 'background:#FFFFFF; border:1px solid #E5DFD5; color:#1C1917;'
                 }
               >
-                {p.image && (
-                  <img
-                    src={withBase(p.image)}
-                    alt={p.title}
-                    loading="lazy"
-                    class="w-full aspect-video object-cover mb-2"
-                  />
+                <ProjectMedia
+                  title={p.title}
+                  image={p.image}
+                  imageFit={p.imageFit}
+                  confidential={idx === 0 ? false : p.confidential}
+                  highlightStat={idx === 0 ? null : p.highlightStat}
+                  stage={p.stage}
+                  variant="editorial"
+                />
+                {idx === 0 && (p.confidential || p.highlightStat) && (
+                  <div class="text-[11px] font-tech-mono uppercase tracking-wider px-2.5 py-1.5" style="background:rgba(0,0,0,0.18); color:#F7F4EF;">
+                    {p.confidential ? 'NDA · ' : ''}{p.highlightStat || p.stage}
+                  </div>
                 )}
                 <div
                   class="text-xs uppercase tracking-widest"
@@ -254,36 +267,39 @@ const primaryLink = data.contact.links[0];
     <!-- Editorial Closing -->
     <footer
       id="contact"
-      class="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      class="pt-7"
       style="border-top:1px solid #D6CFC4;"
     >
-      <div>
-        <h2 class="font-display-serif text-2xl">{data.contact.heading}</h2>
-        {data.contact.note && (
-          <p class="text-xs sm:text-sm mt-1" style="color:#6B655E;">{data.contact.note}</p>
-        )}
-      </div>
-      <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
-        <button
-          type="button"
-          data-copy-email={data.contact.email}
-          class="pb-0.5 cursor-pointer hover:opacity-75"
-          style="border-bottom:1px solid var(--theme-accent); color:var(--theme-accent);"
-        >
-          {data.contact.email} (Copy)
-        </button>
-        {data.contact.links.map((l) => (
-          <a
-            href={l.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:underline"
-            style="color:#1C1917;"
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display-serif text-2xl">{data.contact.heading}</h2>
+          {data.contact.note && (
+            <p class="text-xs sm:text-sm mt-1" style="color:#6B655E;">{data.contact.note}</p>
+          )}
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+          <button
+            type="button"
+            data-copy-email={data.contact.email}
+            class="pb-0.5 cursor-pointer hover:opacity-75"
+            style="border-bottom:1px solid var(--theme-accent); color:var(--theme-accent);"
           >
-            {l.label} ↗
-          </a>
-        ))}
+            {data.contact.email} (Copy)
+          </button>
+          {data.contact.links.map((l) => (
+            <a
+              href={l.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:underline"
+              style="color:#1C1917;"
+            >
+              {l.label} ↗
+            </a>
+          ))}
+        </div>
       </div>
+      <ContactForm endpoint={data.contact.formEndpoint} dark={false} />
     </footer>
   </main>
 </div>

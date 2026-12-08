@@ -6,6 +6,25 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  section[id],
+  aside[id],
+  footer[id],
+  div[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Subtle interactive card elevation (respects reduced motion) */
+.studio-card {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--theme-accent) !important;
+  }
 }
 
 /* CAD Blueprint Grid Patterns */

@@ -1,6 +1,8 @@
 ---
 import type { PortfolioProfile } from '../schema/profile.schema';
 import { withBase } from '../lib/paths';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 interface Props {
   data: PortfolioProfile;
@@ -38,6 +40,11 @@ const accent = data.theme.accentColor || '#0D9488';
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             {data.profile.name}
           </h1>
+          {data.profile.nativeName && (
+            <p class="text-xs font-medium mt-0.5" style="color:var(--theme-accent);">
+              {data.profile.nativeName}
+            </p>
+          )}
           <p class="text-sm font-medium mt-1" style="color:#CBD5E1;">{data.profile.role}</p>
           <p class="text-xs mt-1" style="color:#94A3B8;">{data.profile.location}</p>
         </div>
@@ -214,16 +221,16 @@ const accent = data.theme.accentColor || '#0D9488';
           </h2>
           <div class="grid grid-cols-1 gap-4">
             {data.projects.map((p) => (
-              <article class="rounded-xl p-5 bg-white space-y-2.5" style="border:1px solid #E2E8F0;">
-                {p.image && (
-                  <img
-                    src={withBase(p.image)}
-                    alt={p.title}
-                    loading="lazy"
-                    class="w-full aspect-video object-cover rounded-lg mb-1"
-                    style="border:1px solid #E2E8F0;"
-                  />
-                )}
+              <article class="studio-card rounded-xl p-5 bg-white space-y-2.5" style="border:1px solid #E2E8F0;">
+                <ProjectMedia
+                  title={p.title}
+                  image={p.image}
+                  imageFit={p.imageFit}
+                  confidential={p.confidential}
+                  highlightStat={p.highlightStat}
+                  stage={p.stage}
+                  variant="light"
+                />
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                   {p.stage && (
                     <span class="font-bold uppercase tracking-wider" style="color:var(--theme-accent);">
@@ -305,11 +312,14 @@ const accent = data.theme.accentColor || '#0D9488';
       )}
 
       <!-- Footer -->
-      <footer id="contact" class="pt-5 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2" style="border-top:1px solid #E2E8F0;">
-        <span>{data.contact.note || data.contact.heading}</span>
-        <a href={`mailto:${data.contact.email}`} class="font-semibold hover:underline" style="color:var(--theme-accent);">
-          {data.contact.email}
-        </a>
+      <footer id="contact" class="pt-5 text-xs text-slate-500" style="border-top:1px solid #E2E8F0;">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span>{data.contact.note || data.contact.heading}</span>
+          <a href={`mailto:${data.contact.email}`} class="font-semibold hover:underline" style="color:var(--theme-accent);">
+            {data.contact.email}
+          </a>
+        </div>
+        <ContactForm endpoint={data.contact.formEndpoint} dark={false} />
       </footer>
     </div>
   </main>

@@ -53,6 +53,7 @@ export const ProfileSchema = z.object({
   }),
   profile: z.object({
     name: z.string().min(1),
+    nativeName: z.string().nullable().optional(),
     monogram: z.string().min(1).max(3),
     role: z.string().min(1),
     tagline: z.string().min(1),
@@ -100,6 +101,9 @@ export const ProfileSchema = z.object({
         summary: z.string().min(1),
         impact: z.string().optional().default(''),
         image: z.string().nullable().optional(),
+        imageFit: z.enum(['cover', 'contain']).default('cover'),
+        confidential: z.boolean().default(false),
+        highlightStat: z.string().nullable().optional(),
         tags: z.array(z.string().min(1)).default([]),
         links: z.array(LinkSchema).default([]),
       }),
@@ -132,7 +136,10 @@ export const ProfileSchema = z.object({
         title: z.string().min(1),
         venue: z.string().min(1),
         year: z.string().min(1),
+        summary: z.string().nullable().optional(),
+        featured: z.boolean().default(false),
         url: z.string().nullable().optional(),
+        links: z.array(LinkSchema).default([]),
       }),
     )
     .default([]),
@@ -150,6 +157,7 @@ export const ProfileSchema = z.object({
     note: z.string().optional().default(''),
     email: z.string().email(),
     calendarUrl: z.string().nullable().optional(),
+    formEndpoint: z.string().nullable().optional(),
     links: z.array(SocialLinkSchema).default([]),
   }),
 });

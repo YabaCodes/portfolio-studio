@@ -1,6 +1,8 @@
 ---
 import type { PortfolioProfile } from '../schema/profile.schema';
 import { withBase } from '../lib/paths';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 interface Props {
   data: PortfolioProfile;
@@ -52,9 +54,16 @@ const primaryEdu = data.education[0];
           </div>
         )}
         <div class="space-y-1.5">
-          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            {data.profile.name}
-          </h1>
+          <div class="flex flex-wrap items-baseline gap-2.5">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              {data.profile.name}
+            </h1>
+            {data.profile.nativeName && (
+              <span class="text-sm font-semibold" style="color:#6B7280;">
+                {data.profile.nativeName}
+              </span>
+            )}
+          </div>
           <p class="text-sm font-semibold" style="color:var(--theme-accent);">
             {data.profile.role}
           </p>
@@ -181,19 +190,19 @@ const primaryEdu = data.education[0];
 
         {data.projects.map((p) => (
           <article
-            class="col-span-12 md:col-span-4 rounded-2xl p-5 flex flex-col justify-between gap-4"
+            class="studio-card col-span-12 md:col-span-4 rounded-2xl p-5 flex flex-col justify-between gap-4"
             style="background:#FFFFFF; border:1px solid #E5E7EB;"
           >
             <div class="space-y-2.5">
-              {p.image && (
-                <img
-                  src={withBase(p.image)}
-                  alt={p.title}
-                  loading="lazy"
-                  class="w-full aspect-video object-cover rounded-xl mb-1"
-                  style="border:1px solid #E5E7EB;"
-                />
-              )}
+              <ProjectMedia
+                title={p.title}
+                image={p.image}
+                imageFit={p.imageFit}
+                confidential={p.confidential}
+                highlightStat={p.highlightStat}
+                stage={p.stage}
+                variant="light"
+              />
               <div class="flex items-center justify-between gap-2 text-xs">
                 {p.stage && (
                   <span
@@ -295,21 +304,24 @@ const primaryEdu = data.education[0];
 
       <footer
         id="contact"
-        class="rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 text-white"
+        class="rounded-2xl p-5 sm:p-6 text-white"
         style="background:#111827;"
       >
-        <div class="space-y-1">
-          <h2 class="text-base font-bold">{data.contact.heading}</h2>
-          {data.contact.note && <p class="text-xs" style="color:#9CA3AF;">{data.contact.note}</p>}
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold">{data.contact.heading}</h2>
+            {data.contact.note && <p class="text-xs" style="color:#9CA3AF;">{data.contact.note}</p>}
+          </div>
+          <button
+            type="button"
+            data-copy-email={data.contact.email}
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white cursor-pointer hover:opacity-90"
+            style="background:var(--theme-accent);"
+          >
+            {data.contact.email} (Copy)
+          </button>
         </div>
-        <button
-          type="button"
-          data-copy-email={data.contact.email}
-          class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white cursor-pointer hover:opacity-90"
-          style="background:var(--theme-accent);"
-        >
-          {data.contact.email} (Copy)
-        </button>
+        <ContactForm endpoint={data.contact.formEndpoint} dark={true} />
       </footer>
     </div>
 

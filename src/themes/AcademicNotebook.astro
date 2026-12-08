@@ -1,6 +1,8 @@
 ---
 import type { PortfolioProfile } from '../schema/profile.schema';
 import { withBase } from '../lib/paths';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 interface Props {
   data: PortfolioProfile;
@@ -63,9 +65,14 @@ const accent = data.theme.accentColor || '#4F46E5';
           />
         )}
         <div class="space-y-2.5">
-          <h1 class="font-academic-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950">
-            {data.profile.name}
-          </h1>
+          <div class="flex flex-wrap items-baseline gap-3">
+            <h1 class="font-academic-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950">
+              {data.profile.name}
+            </h1>
+            {data.profile.nativeName && (
+              <span class="text-sm text-zinc-500">{data.profile.nativeName}</span>
+            )}
+          </div>
           <div class="text-sm font-semibold" style="color:var(--theme-accent);">{data.profile.role}</div>
           <p class="font-academic-serif text-lg sm:text-xl italic text-zinc-700 leading-snug">
             {data.profile.tagline}
@@ -118,14 +125,21 @@ const accent = data.theme.accentColor || '#4F46E5';
         <h2 class="font-academic-serif text-xl font-bold text-zinc-950 pb-2" style="border-bottom:1px solid #E4E4E7;">
           Selected Publications &amp; Preprints
         </h2>
-        <ol class="space-y-3.5">
+        <ol class="space-y-4">
           {data.publications.map((pub, idx) => (
-            <li class="flex items-start gap-3 text-sm">
+            <li
+              class={pub.featured ? 'rounded-lg p-4 flex items-start gap-3 text-sm' : 'flex items-start gap-3 text-sm'}
+              style={
+                pub.featured
+                  ? 'background:#F8FAFC; border:1px solid #E4E4E7; border-left:3px solid var(--theme-accent);'
+                  : ''
+              }
+            >
               <span class="font-code-mono text-xs font-semibold pt-0.5 shrink-0" style="color:var(--theme-accent);">
                 [{idx + 1}]
               </span>
-              <div class="space-y-1">
-                <div class="font-medium text-zinc-900 leading-snug">
+              <div class="space-y-1.5">
+                <div class="font-semibold text-zinc-900 leading-snug">
                   {pub.url ? (
                     <a href={pub.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
                       {pub.title} ↗
@@ -138,6 +152,16 @@ const accent = data.theme.accentColor || '#4F46E5';
                   <span class="px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-700 mr-1.5">{pub.type}</span>
                   {pub.venue} · {pub.year}
                 </div>
+                {pub.summary && <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">{pub.summary}</p>}
+                {pub.links.length > 0 && (
+                  <div class="flex flex-wrap gap-3 pt-1 font-code-mono text-xs font-semibold" style="color:var(--theme-accent);">
+                    {pub.links.map((l) => (
+                      <a href={l.url} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                        {l.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </li>
           ))}
@@ -153,17 +177,17 @@ const accent = data.theme.accentColor || '#4F46E5';
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           {data.projects.map((p) => (
-            <article class="rounded-lg p-5 flex flex-col justify-between gap-3" style="background:#F8FAFC; border:1px solid #E4E4E7;">
+            <article class="studio-card rounded-lg p-5 flex flex-col justify-between gap-3" style="background:#F8FAFC; border:1px solid #E4E4E7;">
               <div class="space-y-2">
-                {p.image && (
-                  <img
-                    src={withBase(p.image)}
-                    alt={p.title}
-                    loading="lazy"
-                    class="w-full aspect-video object-cover rounded mb-1"
-                    style="border:1px solid #E4E4E7;"
-                  />
-                )}
+                <ProjectMedia
+                  title={p.title}
+                  image={p.image}
+                  imageFit={p.imageFit}
+                  confidential={p.confidential}
+                  highlightStat={p.highlightStat}
+                  stage={p.stage}
+                  variant="light"
+                />
                 <div class="flex items-center justify-between gap-2 font-code-mono text-xs">
                   {p.stage && <span class="font-semibold" style="color:var(--theme-accent);">{p.stage}</span>}
                   {p.period && <span class="text-zinc-500">{p.period}</span>}
@@ -298,13 +322,16 @@ const accent = data.theme.accentColor || '#4F46E5';
     )}
 
     <!-- Footer -->
-    <footer id="contact" class="pt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500" style="border-top:1px solid #E4E4E7;">
-      <div>
-        <span class="font-semibold text-zinc-900">{data.contact.heading}:</span> {data.contact.note}
+    <footer id="contact" class="pt-6 text-xs text-zinc-500" style="border-top:1px solid #E4E4E7;">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="font-semibold text-zinc-900">{data.contact.heading}:</span> {data.contact.note}
+        </div>
+        <a href={`mailto:${data.contact.email}`} class="font-code-mono font-semibold hover:underline" style="color:var(--theme-accent);">
+          {data.contact.email}
+        </a>
       </div>
-      <a href={`mailto:${data.contact.email}`} class="font-code-mono font-semibold hover:underline" style="color:var(--theme-accent);">
-        {data.contact.email}
-      </a>
+      <ContactForm endpoint={data.contact.formEndpoint} dark={false} />
     </footer>
   </main>
 </div>
