@@ -2,6 +2,7 @@
 import type { PortfolioProfile } from '../schema/profile.schema';
 import CadBlueprint from './CadBlueprint.astro';
 import ObsidianSystems from './ObsidianSystems.astro';
+import DevTerminal from './DevTerminal.astro';
 import EditorialExecutive from './EditorialExecutive.astro';
 import SplitDossier from './SplitDossier.astro';
 import CampusBento from './CampusBento.astro';
@@ -17,6 +18,7 @@ const preset = data.theme.preset;
 
 {preset === 'cad-blueprint' && <CadBlueprint data={data} />}
 {preset === 'obsidian-systems' && <ObsidianSystems data={data} />}
+{preset === 'dev-terminal' && <DevTerminal data={data} />}
 {preset === 'editorial-executive' && <EditorialExecutive data={data} />}
 {preset === 'split-dossier' && <SplitDossier data={data} />}
 {preset === 'campus-bento' && <CampusBento data={data} />}

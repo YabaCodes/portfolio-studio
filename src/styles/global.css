@@ -27,6 +27,11 @@
   }
 }
 
+/* Native <details> summary marker cleanup for TUI panels */
+.tui-details summary::-webkit-details-marker {
+  display: none;
+}
+
 /* CAD Blueprint Grid Patterns */
 .bp-grid-dark {
   background-color: #0b192c;

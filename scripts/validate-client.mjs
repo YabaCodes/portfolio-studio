@@ -13,6 +13,7 @@ import path from 'node:path';
 const VALID_PRESETS = new Set([
   'cad-blueprint',
   'obsidian-systems',
+  'dev-terminal',
   'editorial-executive',
   'split-dossier',
   'campus-bento',
@@ -38,6 +39,7 @@ const slugsToCheck =
     ? [
         '_demo-engineer',
         '_demo-software',
+        '_demo-terminal',
         '_demo-manager',
         '_demo-pm',
         '_demo-student',

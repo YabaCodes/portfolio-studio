@@ -3,12 +3,13 @@
 Multi-theme static portfolio engine built with **Astro 5 + Tailwind CSS v4 + TypeScript + Zod**.  
 One universal `profile.json` schema powers distinct, audience-tailored portfolio designs for **Engineers**, **Managers**, and **Students**—deployed statically at $0 hosting cost.
 
-## 6 Themes Included (2 Per Audience)
+## 7 Themes Included (8 Live Demos)
 
 | Theme Preset | Target Audience | Modes & Aesthetic |
 | :--- | :--- | :--- |
 | `cad-blueprint` | Hardware, Process, Robotics & Systems Engineers | **Dark Navy** (`dark`) or **Graph Paper** (`light`) technical spec layout |
 | `obsidian-systems` | Software, AI/ML & Infrastructure Engineers | Quiet-luxury obsidian dark mode, spotlight glow, monospace tech tags |
+| `dev-terminal` | Full-Stack, DevOps & CLI Developers | Tokyo Night Neovim / tiling-WM aesthetic, `const` bio, collapsible TUI panels, Vim `j`/`k` scroll |
 | `editorial-executive` | Directors, Managers & Operations Leads | Warm alabaster paper, editorial serif headlines, executive scope strip, print-ready bio PDF |
 | `split-dossier` | Technical Program Managers & Hiring Leads | Pinned dark-slate left rail + scrollable experience timeline + 1-click PDF dossier print |
 | `campus-bento` | Undergrads, Interns & Early-Career Builders | Modular rounded Bento tiles, live availability pill, coursework & capstone project cards |

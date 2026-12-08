@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "dev-terminal",
+    "mode": "dark",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "about",
+      "experience",
+      "projects",
+      "publications",
+      "competencies",
+      "education",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Liam Osei — Full-Stack & Developer Tools Engineer",
+    "description": "Building fast web applications, mobile apps, and developer CLIs with clean architecture.",
+    "domain": "liamosei.dev",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Liam Osei",
+    "nativeName": "Kwame · 歐力安",
+    "monogram": "LO",
+    "role": "Full-Stack & Developer Tools Engineer",
+    "tagline": "Crafting fast web apps, cross-platform mobile tools, and open-source CLIs.",
+    "location": "Taipei, Taiwan",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Open to Full-Stack & DevTools Roles",
+      "tone": "emerald"
+    },
+    "summary": [
+      "Full-stack software engineer with 7+ years shipping production web platforms, React Native mobile apps, and developer-experience CLIs across Europe and Asia.",
+      "Passionate about clean API design, fast feedback loops, and mentoring engineers through technical writing and conference talks."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "7+ yrs",
+      "label": "Production Shipping",
+      "sublabel": "Web, Mobile & CLI tools"
+    },
+    {
+      "value": "3.4k+",
+      "label": "GitHub Stars",
+      "sublabel": "Open-source DX packages"
+    },
+    {
+      "value": "250k+",
+      "label": "App Downloads",
+      "sublabel": "iOS & Android production"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Senior Full-Stack Engineer",
+      "organization": "Aether Cloud Labs",
+      "location": "Taipei, Taiwan",
+      "period": "2024 – Present",
+      "summary": "Lead frontend architecture and CLI tooling for cloud deployment workflows.",
+      "highlights": [
+        "Built unified TypeScript SDK and terminal CLI reducing developer onboarding from 45 minutes to under 3 minutes.",
+        "Architected real-time log streaming UI handling 10k+ concurrent build sessions."
+      ],
+      "tags": ["TypeScript", "Next.js", "Go", "CLI"]
+    },
+    {
+      "role": "Full-Stack Engineer (Remote)",
+      "organization": "Alpine Delivery Platform",
+      "location": "Zurich, Switzerland",
+      "period": "2021 – 2024",
+      "summary": "Owned consumer mobile apps and real-time dispatch backend across 14 European cities.",
+      "highlights": [
+        "Shipped React Native rider app with offline-first sync and live GPS telemetry used by 4,500+ couriers.",
+        "Cut API p95 checkout latency by 52% via Redis read-through caching and query optimization."
+      ],
+      "tags": ["React Native", "Ruby on Rails", "PostgreSQL", "Redis"]
+    },
+    {
+      "role": "Software Engineer",
+      "organization": "Kinetix Digital Studio",
+      "location": "Accra, Ghana",
+      "period": "2019 – 2021",
+      "summary": "Delivered client web and mobile applications for fintech and education startups.",
+      "highlights": [
+        "Led a 4-person engineering squad shipping 6 production apps from concept to App Store launch."
+      ],
+      "tags": ["React", "Flutter", "Node.js", "Firebase"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "TermKit — TUI Deploy Dashboard",
+      "role": "Creator",
+      "period": "2025 – Present",
+      "stage": "OPEN SOURCE",
+      "summary": "Keyboard-driven terminal UI for monitoring Cloudflare Pages, GitHub Actions, and server logs from one pane.",
+      "impact": "2.1k GitHub stars and 18k monthly npm/brew installs.",
+      "tags": ["Go", "BubbleTea", "CLI", "DevTools"],
+      "links": [
+        { "label": "GitHub", "url": "https://github.com" },
+        { "label": "Docs", "url": "https://example.com" }
+      ]
+    },
+    {
+      "title": "PulsePay Mobile Checkout",
+      "role": "Lead Mobile Engineer",
+      "period": "2023 – 2024",
+      "stage": "PRODUCTION",
+      "summary": "Cross-platform merchant mobile app supporting offline QR invoicing, instant refunds, and daily reconciliation.",
+      "impact": "Processed $18M+ annualized volume with 4.8★ App Store rating.",
+      "confidential": true,
+      "highlightStat": "$18M+ Volume · 4.8★ iOS & Android",
+      "tags": ["React Native", "TypeScript", "iOS", "Android"],
+      "links": [
+        { "label": "Case Summary", "url": "https://example.com" }
+      ]
+    },
+    {
+      "title": "LinguaLoop Flashcards",
+      "role": "Indie Maker",
+      "period": "2024",
+      "stage": "LIVE PRODUCT",
+      "summary": "Spaced-repetition Mandarin and Amharic companion app with audio shadowing and adaptive review decks.",
+      "impact": "12k+ active learners across web and mobile.",
+      "tags": ["Next.js", "React Native", "Web", "Mobile App"],
+      "links": [
+        { "label": "Live App", "url": "https://example.com" }
+      ]
+    }
+  ],
+  "competencies": [
+    {
+      "group": "Core Focus & Stack",
+      "items": ["TypeScript", "React Native", "Next.js", "Go / Node.js", "CLI Tools", "PostgreSQL"]
+    },
+    {
+      "group": "Infra & Shipping",
+      "items": ["Docker", "GitHub Actions", "Cloudflare", "Redis", "GraphQL", "Neovim / Linux"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.S. in Computer Science & Information Engineering",
+      "institution": "National Taiwan University of Science and Technology",
+      "period": "2021 – 2023",
+      "gpa": null,
+      "focus": "Software Engineering & Distributed Web Systems",
+      "coursework": []
+    }
+  ],
+  "publications": [
+    {
+      "type": "CONFERENCE TALK",
+      "title": "Shipping Fast Cross-Platform Apps Without Losing Native Feel",
+      "venue": "COSCUP · Taipei",
+      "year": "2026",
+      "featured": true,
+      "summary": "Live architecture walkthrough covering shared business logic, native navigation bridges, and automated CI release pipelines.",
+      "url": "https://example.com/talk",
+      "links": [
+        { "label": "Interactive Slides", "url": "https://example.com/slides" },
+        { "label": "Starter Repo", "url": "https://github.com" },
+        { "label": "Session Info", "url": "https://example.com/session" }
+      ]
+    }
+  ],
+  "testimonials": [],
+  "contact": {
+    "heading": "Find Me Online",
+    "note": "Always open to discussing full-stack engineering, developer tools, speaking, or interesting collaborations.",
+    "email": "liam@liamosei.dev",
+    "calendarUrl": "https://cal.com",
+    "formEndpoint": null,
+    "links": [
+      { "platform": "github", "label": "GitHub", "url": "https://github.com" },
+      { "platform": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" },
+      { "platform": "x", "label": "X / Twitter", "url": "https://x.com" }
+    ]
+  }
+}
