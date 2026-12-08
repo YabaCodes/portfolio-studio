@@ -23,7 +23,7 @@
   },
   "profile": {
     "name": "Kevin Wu",
-    "nativeName": "吳凱文",
+    "nativeName": null,
     "monogram": "KW",
     "role": "Staff Distributed Systems & AI Engineer",
     "tagline": "Building low-latency inference systems that never blink under load.",
