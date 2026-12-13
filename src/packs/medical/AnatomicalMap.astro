@@ -28,6 +28,7 @@ const {
 } = Astro.props;
 
 const firstTopic = topics[0];
+const communityTopic = topics.find((topic) => topic.region === "community");
 
 const REGION_TO_ICON: Record<string, string> = {
   brain: 'brain',
@@ -147,6 +148,8 @@ const HOTSPOTS: AtlasHotspot[] = [
     </p>
   </div>
 
+  <p class="sr-only" role="status" data-map-status></p>
+
   <!-- Topic Selector Pills -->
   <div class="no-print flex flex-wrap gap-2" role="group" aria-label="Clinical specialty topics">
     {topics.map((t, idx) => (
@@ -194,7 +197,7 @@ const HOTSPOTS: AtlasHotspot[] = [
           id="medical-anatomy-svg"
           viewBox="0 0 600 800"
           class="absolute inset-0 w-full h-full"
-          role="img"
+          role="group"
           aria-label="Interactive organ callout overlay"
         >
           {HOTSPOTS.map((h) => {
@@ -203,10 +206,15 @@ const HOTSPOTS: AtlasHotspot[] = [
             const boxCenterY = h.boxY + boxH / 2;
             const boxAnchorX = h.side === 'left' ? h.boxX + boxW : h.boxX;
             const isActive = firstTopic?.region === h.region;
+            const topic = topics.find((item) => item.region === h.region);
             return (
               <g
                 class="med-organ-group cursor-pointer"
                 data-organ-region={h.region}
+                role={topic ? "button" : undefined}
+                tabindex={topic ? "0" : undefined}
+                aria-label={topic?.label}
+                aria-pressed={topic ? String(isActive) : undefined}
                 data-active={isActive ? 'true' : 'false'}
               >
                 <!-- Soft radial spotlight ring over the organ -->
@@ -285,6 +293,10 @@ const HOTSPOTS: AtlasHotspot[] = [
           <g
             class="med-organ-group cursor-pointer"
             data-organ-region="community"
+            role={communityTopic ? "button" : undefined}
+            tabindex={communityTopic ? "0" : undefined}
+            aria-label={communityTopic?.label}
+            aria-pressed={communityTopic ? String(firstTopic?.region === "community") : undefined}
             data-active={firstTopic?.region === 'community' ? 'true' : 'false'}
           >
             <rect
