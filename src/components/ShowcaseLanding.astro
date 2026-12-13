@@ -1,6 +1,6 @@
 ---
 import { SHOWCASE_DEMOS, type DemoShowcaseItem } from '../lib/clientLoader';
-import { STUDIO_CONFIG } from '../lib/studioConfig';
+import { getIntakeHref, STUDIO_CONFIG } from '../lib/studioConfig';
 import { withBase } from '../lib/paths';
 
 const CATEGORIES: DemoShowcaseItem['category'][] = [
@@ -54,8 +54,6 @@ const PRICING_TIERS = [
   },
 ];
 
-const getOrderHref = (tierId: string) =>
-  STUDIO_CONFIG.intakeFormUrl || withBase(`/order/?tier=${tierId}`);
 ---
 
 <div class="min-h-screen px-5 sm:px-10 py-12 font-display-sans" style="background:#0B1120; color:#F8FAFC;">
@@ -213,7 +211,7 @@ const getOrderHref = (tierId: string) =>
               </ul>
             </div>
             <a
-              href={getOrderHref(tier.id)}
+              href={getIntakeHref({ tier: tier.id })}
               target={STUDIO_CONFIG.intakeFormUrl ? '_blank' : undefined}
               rel={STUDIO_CONFIG.intakeFormUrl ? 'noopener noreferrer' : undefined}
               class="w-full text-center px-4 py-2.5 rounded-xl text-xs font-semibold hover:opacity-90"
@@ -243,7 +241,7 @@ const getOrderHref = (tierId: string) =>
       </div>
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
         <a
-          href={STUDIO_CONFIG.intakeFormUrl || withBase('/order/')}
+          href={getIntakeHref()}
           target={STUDIO_CONFIG.intakeFormUrl ? '_blank' : undefined}
           rel={STUDIO_CONFIG.intakeFormUrl ? 'noopener noreferrer' : undefined}
           class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-950 hover:opacity-90"
