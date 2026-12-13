@@ -52,7 +52,7 @@ const ACCENT_SWATCHES = [
   <!-- Floating Demo Theme & Live Accent Switcher (hidden on print) -->
   <div
     data-demo-topbar
-    class="no-print sticky top-0 z-50 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-display-sans"
+    class:list={["no-print top-0 z-50 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-display-sans", profile.theme.preset === "medical-clinical" ? "relative md:sticky" : "sticky"]}
     style="background:rgba(15,23,42,0.96); color:#F8FAFC; border-bottom:1px solid rgba(148,163,184,0.22); backdrop-filter:blur(8px);"
   >
     <div class="flex items-center gap-3">
