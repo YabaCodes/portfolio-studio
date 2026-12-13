@@ -2,7 +2,7 @@
 import BaseLayout from '../../components/BaseLayout.astro';
 import ThemeRenderer from '../../themes/ThemeRenderer.astro';
 import { withBase } from '../../lib/paths';
-import { STUDIO_CONFIG } from '../../lib/studioConfig';
+import { getIntakeHref, STUDIO_CONFIG } from '../../lib/studioConfig';
 import {
   SHOWCASE_DEMOS,
   isShowcaseMode,
@@ -28,9 +28,7 @@ const TIER_BY_CATEGORY: Record<string, string> = {
   'Students & Researchers': 'student-starter',
 };
 const defaultTier = TIER_BY_CATEGORY[meta.category] || 'engineer-pro';
-const baseOrderUrl =
-  STUDIO_CONFIG.intakeFormUrl ||
-  withBase(`/order/?tier=${encodeURIComponent(defaultTier)}&theme=${encodeURIComponent(meta.themeName)}`);
+const baseOrderUrl = getIntakeHref({ tier: defaultTier, theme: meta.themeName });
 
 const ACCENT_SWATCHES = [
   { label: 'Default', hex: '' },
@@ -104,7 +102,7 @@ const ACCENT_SWATCHES = [
 
   <ThemeRenderer data={profile} />
 
-  <script is:inline define:vars={{ baseOrderUrl, hasExternalForm: Boolean(STUDIO_CONFIG.intakeFormUrl) }}>
+  <script is:inline define:vars={{ baseOrderUrl }}>
     (() => {
       const root = document.querySelector('[data-theme-root]');
       const orderBtn = document.getElementById('btn-use-this-style');
@@ -116,11 +114,10 @@ const ACCENT_SWATCHES = [
         btn.addEventListener('click', () => {
           const hex = btn.getAttribute('data-accent-swatch');
           root.style.setProperty('--theme-accent', hex || defaultAccent);
-          if (orderBtn && !hasExternalForm) {
-            orderBtn.setAttribute(
-              'href',
-              hex ? `${baseOrderUrl}&accent=${encodeURIComponent(hex)}` : baseOrderUrl,
-            );
+          if (orderBtn) {
+            const orderUrl = new URL(baseOrderUrl, window.location.href);
+            if (hex) orderUrl.searchParams.set('accent', hex);
+            orderBtn.setAttribute('href', hex ? orderUrl.toString() : baseOrderUrl);
           }
           document.querySelectorAll('[data-accent-swatch]').forEach((b) => {
             b.setAttribute('aria-pressed', String(b === btn));
