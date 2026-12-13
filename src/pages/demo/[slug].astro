@@ -66,7 +66,8 @@ const ACCENT_SWATCHES = [
             data-accent-swatch={sw.hex}
             title={`Accent: ${sw.label}`}
             aria-label={`Set accent color to ${sw.label}`}
-            class="w-4 h-4 rounded-full cursor-pointer transition-transform hover:scale-110"
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="h-6 w-6 rounded-full cursor-pointer transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-white aria-pressed:ring-2 aria-pressed:ring-white"
             style={
               idx === 0
                 ? 'background:conic-gradient(#38BDF8, #10B981, #D97706, #6366F1, #38BDF8); border:2px solid #FFFFFF;'
@@ -77,20 +78,17 @@ const ACCENT_SWATCHES = [
       </div>
     </div>
 
-    <div class="flex items-center gap-1.5 overflow-x-auto max-w-full">
-      {SHOWCASE_DEMOS.map((item) => (
-        <a
-          href={withBase(`/demo/${item.slug}`)}
-          class="shrink-0 px-2.5 py-1 rounded-md transition-colors"
-          style={
-            item.slug === slug
-              ? 'background:#38BDF8; color:#0F172A; font-weight:700;'
-              : 'background:rgba(255,255,255,0.08); color:#E2E8F0;'
-          }
-        >
-          {item.label}
-        </a>
-      ))}
+    <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+      <label class="flex min-w-0 flex-1 items-center gap-2">
+        <span>Theme</span>
+        <select id="demo-theme-picker" class="min-w-0 flex-1 rounded border border-slate-500 bg-slate-800 px-2 py-1.5 text-white">
+          {SHOWCASE_DEMOS.map((item) => (
+            <option value={withBase(`/demo/${item.slug}/`)} selected={item.slug === slug}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </label>
       <a
         id="btn-use-this-style"
         href={baseOrderUrl}
@@ -110,6 +108,8 @@ const ACCENT_SWATCHES = [
     (() => {
       const root = document.querySelector('[data-theme-root]');
       const orderBtn = document.getElementById('btn-use-this-style');
+      const themePicker = document.getElementById('demo-theme-picker');
+      themePicker?.addEventListener('change', () => window.location.assign(themePicker.value));
       if (!root) return;
       const defaultAccent = root.style.getPropertyValue('--theme-accent');
       document.querySelectorAll('[data-accent-swatch]').forEach((btn) => {
@@ -123,10 +123,8 @@ const ACCENT_SWATCHES = [
             );
           }
           document.querySelectorAll('[data-accent-swatch]').forEach((b) => {
-            b.style.outline = 'none';
+            b.setAttribute('aria-pressed', String(b === btn));
           });
-          btn.style.outline = '2px solid #FFFFFF';
-          btn.style.outlineOffset = '1px';
         });
       });
     })();
