@@ -32,6 +32,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Build Medical Pack Demo (Dr. Tinsae — Medical Clinical)
+        env:
+          CLIENT: tinsae-mekdim
+        run: npm run build
+
       - name: Build Engineer Demo (CAD Blueprint)
         env:
           CLIENT: _demo-engineer

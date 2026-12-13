@@ -8,6 +8,14 @@ export const ThemePresetSchema = z.enum([
   'split-dossier',
   'campus-bento',
   'academic-notebook',
+  'medical-clinical',
+]);
+
+export const ThemePaletteSchema = z.enum([
+  'surgical-teal',
+  'clinical-cobalt',
+  'cardiology-crimson',
+  'academic-indigo',
 ]);
 
 export const SectionKeySchema = z.enum([
@@ -39,6 +47,7 @@ export const ProfileSchema = z.object({
   theme: z.object({
     preset: ThemePresetSchema,
     mode: z.enum(['light', 'dark']).default('light'),
+    palette: ThemePaletteSchema.nullable().optional(),
     accentColor: z
       .string()
       .regex(/^#[0-9A-Fa-f]{6}$/, 'accentColor must be a 6-digit hex code like #0284C7')
@@ -153,6 +162,102 @@ export const ProfileSchema = z.object({
       }),
     )
     .default([]),
+  trackRecord: z
+    .object({
+      heading: z.string().optional(),
+      intro: z.string().optional(),
+      columns: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            badge: z.string().optional(),
+            tone: z.enum(['emerald', 'blue', 'amber', 'rose']).default('emerald'),
+            items: z.array(
+              z.object({
+                count: z.string().optional(),
+                text: z.string().min(1),
+              }),
+            ),
+          }),
+        )
+        .default([]),
+    })
+    .nullable()
+    .optional(),
+  workflow: z
+    .object({
+      heading: z.string().optional(),
+      subtitle: z.string().optional(),
+      phases: z
+        .array(
+          z.object({
+            id: z.string().min(1),
+            code: z.string().min(1),
+            shortLabel: z.string().min(1),
+            title: z.string().min(1),
+            icon: z.string().default('heart'),
+            summary: z.string().min(1),
+            responsibilities: z.array(z.string().min(1)).default([]),
+            deliverables: z.array(z.string().min(1)).default([]),
+          }),
+        )
+        .default([]),
+    })
+    .nullable()
+    .optional(),
+  interactiveMap: z
+    .object({
+      heading: z.string().optional(),
+      subtitle: z.string().optional(),
+      disclaimer: z.string().optional(),
+      kind: z.enum(['anatomical', 'aviation']).default('anatomical'),
+      topics: z
+        .array(
+          z.object({
+            id: z.string().min(1),
+            number: z.string().min(1),
+            label: z.string().min(1),
+            region: z.string().min(1),
+            title: z.string().min(1),
+            description: z.string().min(1),
+            roleNote: z.string().min(1),
+            linkedPhases: z
+              .array(
+                z.object({
+                  phaseId: z.string().min(1),
+                  label: z.string().min(1),
+                }),
+              )
+              .default([]),
+          }),
+        )
+        .default([]),
+    })
+    .nullable()
+    .optional(),
+  workingStandards: z
+    .object({
+      heading: z.string().optional(),
+      items: z.array(z.string().min(1)).default([]),
+    })
+    .nullable()
+    .optional(),
+  globalFootprint: z
+    .object({
+      heading: z.string().optional(),
+      summary: z.string().optional(),
+      locations: z
+        .array(
+          z.object({
+            country: z.string().min(1),
+            flag: z.string().min(1),
+            role: z.string().min(1),
+          }),
+        )
+        .default([]),
+    })
+    .nullable()
+    .optional(),
   contact: z.object({
     heading: z.string().min(1),
     note: z.string().optional().default(''),

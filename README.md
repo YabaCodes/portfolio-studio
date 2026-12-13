@@ -3,10 +3,11 @@
 Multi-theme static portfolio engine built with **Astro 5 + Tailwind CSS v4 + TypeScript + Zod**.  
 One universal `profile.json` schema powers distinct, audience-tailored portfolio designs for **Engineers**, **Managers**, and **Students**—deployed statically at $0 hosting cost.
 
-## 7 Themes Included (8 Live Demos)
+## 8 Themes Included (9 Live Demos)
 
 | Theme Preset | Target Audience | Modes & Aesthetic |
 | :--- | :--- | :--- |
+| `medical-clinical` | Physicians, Residents & Medical Researchers | Light/Dark clinical grid, 4 medical palettes, sticky 8-phase Care Pathway stepper, clickable bold Anatomical Systems SVG map |
 | `cad-blueprint` | Hardware, Process, Robotics & Systems Engineers | **Dark Navy** (`dark`) or **Graph Paper** (`light`) technical spec layout |
 | `obsidian-systems` | Software, AI/ML & Infrastructure Engineers | Quiet-luxury obsidian dark mode, spotlight glow, monospace tech tags |
 | `dev-terminal` | Full-Stack, DevOps & CLI Developers | Tokyo Night Neovim / tiling-WM aesthetic, `const` bio, collapsible TUI panels, Vim `j`/`k` scroll |

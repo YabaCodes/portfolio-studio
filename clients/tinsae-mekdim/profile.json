@@ -1,84 +1,449 @@
 {
   "schemaVersion": "1.0",
   "theme": {
-    "preset": "campus-bento",
-    "mode": "light",
-    "accentColor": "#0D9488",
+    "preset": "medical-clinical",
+    "mode": "dark",
+    "palette": "surgical-teal",
+    "accentColor": null,
     "sectionOrder": [
       "hero",
       "metrics",
-      "projects",
-      "education",
       "experience",
+      "projects",
       "competencies",
+      "education",
       "contact"
     ]
   },
   "seo": {
-    "title": "Dr. Tinsae Mekdim Hailu — Medical Doctor (M.D.)",
-    "description": "Medical Doctor graduated with Great Distinction from St. Paul's Hospital Millennium Medical College. Clinical care, public health outreach, clinical nutrition, and medical research.",
+    "title": "Dr. Tinsae Mekdim Hailu — Medical Doctor & M.S. Candidate (TMU)",
+    "description": "Medical Doctor (M.D., Great Distinction, SPHMMC) pursuing the International Master's Program in Medicine at Taipei Medical University, Taiwan.",
     "domain": "",
     "ogImage": null
   },
   "profile": {
     "name": "Dr. Tinsae Mekdim Hailu",
+    "nativeName": null,
     "monogram": "TM",
-    "role": "Medical Doctor (M.D.) · Licensed General Practitioner",
-    "tagline": "Compassionate clinical care, community health, and medical innovation.",
-    "location": "Addis Ababa, Ethiopia",
+    "role": "Medical Doctor (M.D.) · International Master's in Medicine, Taipei Medical University",
+    "tagline": "Clinical Medicine & Global Health, from Bedside Care to Research.",
+    "location": "Taipei, Taiwan · Originally Addis Ababa, Ethiopia",
     "avatarUrl": null,
     "resumeUrl": null,
     "availability": {
       "show": true,
-      "label": "Open to Clinical, Public Health & Research Roles",
+      "label": "Open to Clinical Research & Global Health Collaborations",
       "tone": "emerald"
     },
     "summary": [
-      "Medical Doctor graduated with Great Distinction from St. Paul's Hospital Millennium Medical College (SPHMMC) and licensed Junior General Medical Practitioner. Experienced across 10 core hospital rotations, surgical and emergency care, and community health initiatives—passionate about clinical nutrition, healthcare innovation, and medical research."
+      "Medical Doctor graduated with Great Distinction from St. Paul's Hospital Millennium Medical College (SPHMMC) and licensed Junior General Medical Practitioner, currently pursuing the International Master's Program in Medicine at Taipei Medical University (TMU) in Taiwan.",
+      "Experienced across 10 core hospital rotations, acute emergency and surgical care, and community health campaigns—driven by clinical nutrition, evidence-based healthcare innovation, and medical research."
     ]
   },
   "metrics": [
     {
-      "value": "3.66",
-      "label": "MD GPA · Great Distinction",
-      "sublabel": "SPHMMC · Exit Exam Passed"
+      "value": "3.66 GPA",
+      "label": "Doctor of Medicine (M.D.)",
+      "sublabel": "Great Distinction · SPHMMC · National Exit Exam Passed"
     },
     {
-      "value": "10",
+      "value": "TMU M.S.",
+      "label": "Graduate Medicine",
+      "sublabel": "International Master's in Medicine · Taiwan"
+    },
+    {
+      "value": "10 Depts",
       "label": "Clinical Rotations",
-      "sublabel": "Internal Med, Surgery, ER+"
+      "sublabel": "Internal Med, Surgery, ER, Peds, OB/GYN+"
     },
     {
-      "value": "C2",
-      "label": "English & Amharic",
-      "sublabel": "Native Amharic · C2 English"
+      "value": "Licensed",
+      "label": "General Practitioner",
+      "sublabel": "Junior GP Practice License (2025–2028)"
+    },
+    {
+      "value": "2 Countries",
+      "label": "Global Path",
+      "sublabel": "Ethiopia (MD & Clinic) · Taiwan (TMU M.S.)"
     }
   ],
+  "trackRecord": {
+    "heading": "Clinical & Community Track Record",
+    "intro": "Hands-on inpatient, emergency, and surgical care combined with multi-year public health volunteering across Ethiopia, now extending into graduate medical research in Taiwan.",
+    "columns": [
+      {
+        "title": "Hospital & Clinical Practice",
+        "badge": "SPHMMC · Addis Ababa",
+        "tone": "emerald",
+        "items": [
+          {
+            "count": "10",
+            "text": "Major hospital rotations: Internal Medicine, Surgery, Pediatrics, OB/GYN, Emergency & Critical Care, Psychiatry, ENT, Ophthalmology, Dermatology, and Dentistry"
+          },
+          {
+            "count": "OR",
+            "text": "Assisted surgical procedures and managed preoperative and postoperative ward care"
+          },
+          {
+            "count": "ER",
+            "text": "Managed acute medical and trauma emergency cases under attending supervision"
+          },
+          {
+            "count": "6+",
+            "text": "Core minor procedures performed: IV cannulation, catheterization, wound care, Implanon insertion, incision & drainage, and chest tube insertion"
+          }
+        ]
+      },
+      {
+        "title": "Community Health & Research",
+        "badge": "Outreach & TMU",
+        "tone": "blue",
+        "items": [
+          {
+            "count": "2×",
+            "text": "Virtue for Health free summer medical services (MOH & SPHMMC, Aug 2022 & Aug 2024) — Certificates of Appreciation"
+          },
+          {
+            "count": "4 mo",
+            "text": "EMSA SCOME Project Erta Ale practical outpatient care at Kolfe and Selam Health Centres (Jul–Nov 2022)"
+          },
+          {
+            "count": "CBTT",
+            "text": "Sululta Town community health case studies, door-to-door chronic disease & cervical cancer education, and blood donation drive"
+          },
+          {
+            "count": "TMU",
+            "text": "Graduate training in the International Master's Program in Medicine, bridging bedside practice with clinical nutrition and research"
+          }
+        ]
+      }
+    ]
+  },
+  "workflow": {
+    "heading": "Patient Care & Research Pathway",
+    "subtitle": "How I approach patient-centered clinical medicine—from initial triage and multidisciplinary care to preventive community health and graduate research. Click any phase to expand.",
+    "phases": [
+      {
+        "id": "triage",
+        "code": "01",
+        "shortLabel": "Assessment",
+        "title": "Patient History, Empathy & Triage",
+        "icon": "stethoscope",
+        "summary": "Structured clinical history-taking and physical examination grounded in active listening, cultural empathy, and clear symptom prioritization.",
+        "responsibilities": [
+          "Conduct focused and comprehensive patient histories across outpatient, inpatient, and emergency settings.",
+          "Practice active listening and compassionate counseling to build trust with patients and families.",
+          "Triage acute vs. chronic presentations rapidly to escalate critical cases early."
+        ],
+        "deliverables": [
+          "SPHMMC Inpatient & OPD Admissions",
+          "Kolfe & Selam Health Centre OPD (EMSA SCOME)",
+          "Bilingual Amharic & English (C2) patient care"
+        ]
+      },
+      {
+        "id": "rounds",
+        "code": "02",
+        "shortLabel": "Diagnostics",
+        "title": "Multidisciplinary Rounds & Clinical Reasoning",
+        "icon": "lungs",
+        "summary": "Collaborative differential diagnosis and treatment planning alongside nurses, residents, internists, and subspecialists.",
+        "responsibilities": [
+          "Present structured patient cases during daily ward rounds and clinical review meetings.",
+          "Synthesize physical exam findings with laboratory and imaging workups to refine care plans.",
+          "Coordinate safely across nursing, pharmacy, and specialty consult teams."
+        ],
+        "deliverables": [
+          "Internal Medicine & Pediatric Ward Rounds",
+          "Multidisciplinary Case Conferences",
+          "Problem-oriented clinical care plans"
+        ]
+      },
+      {
+        "id": "emergency",
+        "code": "03",
+        "shortLabel": "Emergency",
+        "title": "Acute, Trauma & Emergency Stabilization",
+        "icon": "heart",
+        "summary": "Time-critical bedside stabilization and monitoring of acute medical and surgical emergencies under senior supervision.",
+        "responsibilities": [
+          "Evaluate and manage acute trauma and urgent medical conditions in Emergency & Critical Care.",
+          "Establish rapid vascular access and monitor hemodynamic response to acute interventions.",
+          "Escalate critical decompensation promptly with crisp handover communication."
+        ],
+        "deliverables": [
+          "Emergency & Critical Care Rotation (SPHMMC)",
+          "Acute trauma & resuscitation support",
+          "High-pressure time management"
+        ]
+      },
+      {
+        "id": "surgery",
+        "code": "04",
+        "shortLabel": "Surgery",
+        "title": "Surgical Assistance & Perioperative Care",
+        "icon": "scalpel",
+        "summary": "End-to-end perioperative continuity—from preoperative optimization and operating-room assistance to postoperative recovery.",
+        "responsibilities": [
+          "Assist operating-room teams in general and specialty surgical procedures.",
+          "Manage preoperative workups, informed patient readiness, and postoperative ward monitoring.",
+          "Identify and address early postoperative complications and wound-healing needs."
+        ],
+        "deliverables": [
+          "General Surgery & OB/GYN Rotations",
+          "Pre-op & post-op inpatient management",
+          "Sterile technique & wound management"
+        ]
+      },
+      {
+        "id": "procedures",
+        "code": "05",
+        "shortLabel": "Procedures",
+        "title": "Hands-On Minor Clinical Procedures",
+        "icon": "syringe",
+        "summary": "Safe, sterile execution of essential bedside diagnostic and therapeutic procedures across emergency, ward, and outpatient clinics.",
+        "responsibilities": [
+          "Perform intravenous (IV) cannulation, urinary catheterization, and sterile wound care.",
+          "Execute minor surgical & outpatient procedures including incision & drainage, Implanon insertion, and chest tube insertion.",
+          "Maintain strict infection prevention, patient comfort, and post-procedure documentation."
+        ],
+        "deliverables": [
+          "IV Cannulation & Catheterization",
+          "Incision & Drainage / Wound Care",
+          "Chest Tube & Implanon Insertion"
+        ]
+      },
+      {
+        "id": "documentation",
+        "code": "06",
+        "shortLabel": "Records",
+        "title": "Medical Documentation & Continuity of Care",
+        "icon": "clipboard",
+        "summary": "Accurate, concise clinical documentation ensuring seamless shift handovers, safe prescribing, and clear discharge guidance.",
+        "responsibilities": [
+          "Author structured progress notes, clinical case reports, prescriptions, and discharge summaries.",
+          "Educate patients and caregivers clearly on medication adherence and follow-up warning signs.",
+          "Uphold patient privacy and hospital documentation standards."
+        ],
+        "deliverables": [
+          "Discharge Summaries & Clinical Reports",
+          "Accurate Prescription & Follow-up Plans",
+          "Safe Multidisciplinary Shift Handovers"
+        ]
+      },
+      {
+        "id": "community",
+        "code": "07",
+        "shortLabel": "Community",
+        "title": "Public Health Outreach & Clinical Nutrition",
+        "icon": "nutrition",
+        "summary": "Preventive medicine beyond hospital walls—combining community screening, health literacy, and clinical nutrition advocacy.",
+        "responsibilities": [
+          "Deliver free community medical services during national summer health outreach campaigns.",
+          "Conduct home-to-home education on chronic disease prevention and cervical cancer screening.",
+          "Investigate root community health barriers through structured field case studies."
+        ],
+        "deliverables": [
+          "Virtue for Health (MOH & SPHMMC, 2022 & 2024)",
+          "Sululta Town CBTT & Cervical Cancer Awareness",
+          "Community Blood Donation Campaign"
+        ]
+      },
+      {
+        "id": "research",
+        "code": "08",
+        "shortLabel": "Research",
+        "title": "Graduate Medical Research (TMU, Taiwan)",
+        "icon": "dna",
+        "summary": "Advancing from clinical practice into international biomedical and clinical research through the International Master's Program in Medicine.",
+        "responsibilities": [
+          "Build rigorous research methodology, critical appraisal, and scientific reporting skills at Taipei Medical University.",
+          "Explore intersections of clinical nutrition, chronic disease prevention, and healthcare innovation.",
+          "Bridge clinical perspectives from Ethiopia and Taiwan for globally relevant medical impact."
+        ],
+        "deliverables": [
+          "International Master's in Medicine (TMU)",
+          "Individual Medical Research Foundation (SPHMMC)",
+          "Member, Ethiopian Medical Association (EMA)"
+        ]
+      }
+    ]
+  },
+  "interactiveMap": {
+    "heading": "Clinical Systems & Specialty Explorer",
+    "subtitle": "Click any clinical specialty pill—or tap directly on an organ system in the diagram—to view hands-on clinical exposure and jump to linked care pathway phases.",
+    "disclaimer": "Stylized anatomical schematic highlighting Dr. Tinsae's 10 rotated clinical departments and research focus.",
+    "kind": "anatomical",
+    "topics": [
+      {
+        "id": "emergency",
+        "number": "1",
+        "label": "Emergency & Trauma",
+        "region": "heart",
+        "title": "Emergency, Trauma & Critical Care Medicine",
+        "description": "High-acuity stabilization of life-threatening medical and trauma emergencies requiring calm triage, rapid vascular access, and decisive teamwork.",
+        "roleNote": "Managed acute medical and trauma cases under supervision at SPHMMC Emergency & Critical Care, including IV cannulation, stabilization, and chest tube insertion.",
+        "linkedPhases": [
+          { "phaseId": "emergency", "label": "03 Emergency Care" },
+          { "phaseId": "procedures", "label": "05 Minor Procedures" }
+        ]
+      },
+      {
+        "id": "internal-med",
+        "number": "2",
+        "label": "Internal Medicine",
+        "region": "lungs",
+        "title": "Internal Medicine & Cardiopulmonary Care",
+        "description": "Comprehensive inpatient diagnosis and longitudinal management of complex systemic, respiratory, cardiovascular, and infectious conditions.",
+        "roleNote": "Completed multi-month Internal Medicine clerkships and 12-week internship rotation, participating in daily ward rounds, diagnostic workups, and discharge planning.",
+        "linkedPhases": [
+          { "phaseId": "triage", "label": "01 Assessment" },
+          { "phaseId": "rounds", "label": "02 Diagnostics & Rounds" }
+        ]
+      },
+      {
+        "id": "surgery",
+        "number": "3",
+        "label": "General Surgery",
+        "region": "surgical",
+        "title": "Surgery & Perioperative Patient Management",
+        "description": "Operating-room assistance paired with disciplined preoperative preparation, sterile wound care, and postoperative inpatient recovery.",
+        "roleNote": "Assisted surgical teams across general procedures, managed pre/post-op ward patients, and performed incision & drainage and sterile wound management.",
+        "linkedPhases": [
+          { "phaseId": "surgery", "label": "04 Surgical Support" },
+          { "phaseId": "procedures", "label": "05 Minor Procedures" }
+        ]
+      },
+      {
+        "id": "maternal-peds",
+        "number": "4",
+        "label": "OB/GYN & Pediatrics",
+        "region": "maternal",
+        "title": "Obstetrics, Gynecology & Pediatric Care",
+        "description": "Dedicated maternal, reproductive, and child health spanning hospital wards, preventive counseling, and community cervical cancer awareness.",
+        "roleNote": "Completed 12-week OB/GYN and 12-week Pediatrics internship rotations, performed Implanon insertion, and led door-to-door cervical cancer education in Sululta.",
+        "linkedPhases": [
+          { "phaseId": "triage", "label": "01 Assessment" },
+          { "phaseId": "community", "label": "07 Community Health" }
+        ]
+      },
+      {
+        "id": "nutrition",
+        "number": "5",
+        "label": "Clinical Nutrition",
+        "region": "digestive",
+        "title": "Clinical Nutrition & Metabolic Health",
+        "description": "Applying nutritional science and preventive medicine to chronic disease management, patient recovery, and sustainable community health.",
+        "roleNote": "Core personal passion alongside chronic disease community education in Sululta and graduate study in the International Master's Program in Medicine at TMU.",
+        "linkedPhases": [
+          { "phaseId": "community", "label": "07 Community & Nutrition" },
+          { "phaseId": "research", "label": "08 TMU Research" }
+        ]
+      },
+      {
+        "id": "psychiatry",
+        "number": "6",
+        "label": "Psychiatry & Neuro",
+        "region": "brain",
+        "title": "Psychiatry, Behavioral Health & Communication",
+        "description": "Empathetic mental health assessment emphasizing active listening, stigma-free patient communication, and holistic biopsychosocial care.",
+        "roleNote": "Rotated through SPHMMC Psychiatry with strong patient interviewing, active listening, and multidisciplinary behavioral care coordination.",
+        "linkedPhases": [
+          { "phaseId": "triage", "label": "01 Assessment" },
+          { "phaseId": "documentation", "label": "06 Documentation" }
+        ]
+      },
+      {
+        "id": "ent-ophthal",
+        "number": "7",
+        "label": "ENT, Eye & Derm",
+        "region": "head-sensory",
+        "title": "ENT, Ophthalmology, Dermatology & Dentistry",
+        "description": "Focused sensory and outpatient subspecialty evaluations strengthening broad general-practitioner diagnostic accuracy.",
+        "roleNote": "Completed dedicated specialty internship rotations across Ophthalmology, ENT, Dermatology, and Dentistry alongside outpatient clinic care at Kolfe & Selam.",
+        "linkedPhases": [
+          { "phaseId": "rounds", "label": "02 Diagnostics" },
+          { "phaseId": "documentation", "label": "06 Records" }
+        ]
+      },
+      {
+        "id": "research-ph",
+        "number": "8",
+        "label": "TMU Research & PH",
+        "region": "community",
+        "title": "Graduate Medical Research & Public Health",
+        "description": "Connecting frontline clinical observations with international medical science, population-level prevention, and healthcare innovation.",
+        "roleNote": "Pursuing the International Master's Program in Medicine at Taipei Medical University (TMU) while building on SPHMMC Research Methodology and MOH outreach.",
+        "linkedPhases": [
+          { "phaseId": "community", "label": "07 Public Health" },
+          { "phaseId": "research", "label": "08 Graduate Research" }
+        ]
+      }
+    ]
+  },
   "experience": [
+    {
+      "role": "Graduate Candidate — International Master's Program in Medicine",
+      "organization": "Taipei Medical University (TMU)",
+      "location": "Taipei, Taiwan",
+      "period": "Current",
+      "summary": "Advancing graduate medical education and clinical research methodology in an international academic medical environment.",
+      "highlights": [
+        "Focusing on evidence-based clinical medicine, healthcare innovation, and clinical nutrition perspectives.",
+        "Bridging clinical insights from high-volume hospital care in Ethiopia with international academic medicine in Taiwan."
+      ],
+      "tags": ["Graduate Medicine", "Clinical Research", "Global Health"]
+    },
     {
       "role": "Medical Intern",
       "organization": "St. Paul's Hospital Millennium Medical College (SPHMMC)",
       "location": "Addis Ababa, Ethiopia",
       "period": "Oct 2024 – Mar 2025",
-      "summary": "Rotated through 10 major departments: Internal Medicine, Surgery, Pediatrics, OB/GYN, Emergency & Critical Care, Psychiatry, ENT, Ophthalmology, Dermatology, and Dentistry.",
+      "summary": "Comprehensive clinical internship rotating across 10 major hospital departments.",
       "highlights": [
-        "Assisted in surgical procedures and managed preoperative and postoperative inpatient care.",
-        "Managed acute medical and trauma emergencies under supervision in Emergency & Critical Care Medicine.",
-        "Performed core clinical procedures including IV cannulation, catheterization, wound care, Implanon insertion, incision & drainage, and chest tube insertion.",
-        "Collaborated in multidisciplinary ward rounds, case discussions, and clear medical documentation."
+        "Rotated through Internal Medicine, Surgery, Pediatrics, OB/GYN, Emergency & Critical Care, Psychiatry, ENT, Ophthalmology, Dermatology, and Dentistry.",
+        "Assisted in surgical procedures, managed pre/post-operative ward care, and handled acute trauma emergencies under supervision.",
+        "Performed minor procedures including IV cannulation, catheterization, wound care, Implanon insertion, incision & drainage, and chest tube insertion.",
+        "Conducted Community-Based Team Training (CBTT) and public health case studies in Sululta Town."
       ],
       "tags": ["Internal Medicine", "Surgery", "Emergency Care", "Pediatrics", "OB/GYN"]
     }
   ],
+  "workingStandards": {
+    "heading": "Clinical Standards & Patient Approach",
+    "items": [
+      "Patient-centered active listening, empathy, and culturally sensitive communication",
+      "Evidence-based clinical reasoning and problem-oriented care planning",
+      "Strict sterile technique, infection prevention, and safe minor procedure execution",
+      "Clear, concise medical documentation, prescriptions, and discharge summaries",
+      "Collaborative multidisciplinary teamwork across nurses, specialists, and public health teams"
+    ]
+  },
+  "globalFootprint": {
+    "heading": "International Medical Journey",
+    "summary": "Combining frontline clinical training at one of Ethiopia's premier teaching hospitals with international graduate medicine in Taiwan.",
+    "locations": [
+      {
+        "country": "Taiwan",
+        "flag": "🇹🇼",
+        "role": "Taipei Medical University · International Master's in Medicine"
+      },
+      {
+        "country": "Ethiopia",
+        "flag": "🇪🇹",
+        "role": "SPHMMC Addis Ababa · M.D. (Great Distinction) & Licensed GP"
+      }
+    ]
+  },
   "projects": [
     {
       "title": "Virtue for Health — Free Medical Outreach",
-      "role": "Volunteer Physician / Medical Student",
+      "role": "Volunteer Medical Service",
       "period": "Aug 2022 & Aug 2024",
-      "stage": "VOLUNTARY CARE",
-      "summary": "Provided free summer medical consultations and community health services organized by the Ethiopian Ministry of Health (MOH) and SPHMMC.",
-      "impact": "Awarded Certificate of Appreciation for both 2022 and 2024 outreach campaigns.",
-      "tags": ["Public Health", "MOH & SPHMMC", "Free Clinic"],
+      "stage": "MOH & SPHMMC",
+      "summary": "Delivered free summer medical consultations and community healthcare organized by the Ministry of Health and SPHMMC.",
+      "impact": "Awarded Certificates of Appreciation across both 2022 and 2024 campaigns.",
+      "tags": ["Public Health", "Free Clinic", "Community Care"],
       "links": []
     },
     {
@@ -86,53 +451,77 @@
       "role": "Outpatient Clinical Volunteer",
       "period": "Jul – Nov 2022",
       "stage": "OUTPATIENT OPD",
-      "summary": "Completed practical outpatient department (OPD) clinical learning and patient care support at Kolfe and Selam Health Centres.",
-      "impact": "Awarded Certificate of Appreciation for 4 months of practical OPD service.",
-      "tags": ["Outpatient Care", "EMSA SCOME", "Patient Triage"],
+      "summary": "Completed practical outpatient department learning and patient support at Kolfe and Selam Health Centres.",
+      "impact": "Certificate of Appreciation for 4 months of practical OPD service.",
+      "tags": ["OPD Triage", "EMSA SCOME", "Primary Care"],
       "links": []
     },
     {
       "title": "Sululta Community Health & Awareness",
-      "role": "Community-Based Team Member",
+      "role": "CBTT Team Member",
       "period": "2024 – 2025",
-      "stage": "COMMUNITY HEALTH",
-      "summary": "Conducted Community-Based Team Training (CBTT) case studies, door-to-door chronic disease and cervical cancer education, and blood donation drives.",
-      "impact": "Identified priority community health needs and expanded preventive awareness in Sululta, Oromia.",
-      "tags": ["Preventive Care", "Cervical Cancer", "Blood Donation"],
+      "stage": "PREVENTIVE CARE",
+      "summary": "Led door-to-door chronic disease and cervical cancer awareness, CBTT case studies, and regional blood donation campaigns.",
+      "impact": "Expanded preventive screening awareness and community health mapping in Sululta, Oromia.",
+      "tags": ["Cervical Cancer", "Chronic Disease", "Blood Donation"],
       "links": []
     }
   ],
   "competencies": [
     {
-      "group": "Clinical & Healthcare Focus",
+      "group": "Clinical & Procedural Care",
       "items": [
         "Acute & Trauma Care",
-        "Pre & Post-Op Care",
-        "Minor Clinical Procedures",
-        "Medical Documentation",
-        "Clinical Nutrition",
-        "Public Health Campaigns"
+        "Pre & Post-Op Management",
+        "IV Cannulation & Catheterization",
+        "Wound Care & I&D",
+        "Chest Tube & Implanon Insertion",
+        "Medical Documentation & Reporting"
       ]
     },
     {
-      "group": "Leadership, Languages & Skills",
+      "group": "Communication & Leadership",
       "items": [
         "Active Listening & Empathy",
         "Multidisciplinary Teamwork",
-        "EMA Member",
-        "Amharic (Native)",
-        "English (C2 Proficient)",
+        "Problem-Oriented Solutions",
+        "Time Management",
+        "Community Health Campaigns"
+      ]
+    },
+    {
+      "group": "Research, Interests & Tools",
+      "items": [
+        "Clinical Nutrition",
+        "Healthcare Innovation",
+        "Research Methodology",
+        "Ethiopian Medical Association (EMA)",
         "Video Editing"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "Amharic (Native)",
+        "English (C2 — Listening, Reading & Speaking)"
       ]
     }
   ],
   "education": [
     {
+      "degree": "International Master's Program in Medicine",
+      "institution": "Taipei Medical University (TMU), Taiwan",
+      "period": "Current",
+      "gpa": null,
+      "focus": "Graduate Medical Education, Clinical Nutrition & Research",
+      "coursework": []
+    },
+    {
       "degree": "Doctor of Medicine (M.D.) — Great Distinction",
-      "institution": "St. Paul's Hospital Millennium Medical College",
+      "institution": "St. Paul's Hospital Millennium Medical College (SPHMMC), Addis Ababa",
       "period": "Oct 2017 – Apr 2025",
       "gpa": "3.66 / 4.00",
-      "focus": "Licensed Junior General Medical Practitioner (2025–2028)",
+      "focus": "National Exit Exam: PASS · Individual Medical Research Paper",
       "coursework": [
         "Internal Medicine",
         "Surgery",
@@ -143,11 +532,11 @@
       ]
     },
     {
-      "degree": "Medical Practice License — Junior General Medical Practitioner",
+      "degree": "Licensed Junior General Medical Practitioner",
       "institution": "Amhara National Regional State Bureau of Health",
       "period": "Jun 2025 – Jun 2028",
       "gpa": null,
-      "focus": null,
+      "focus": "Active Health Professionals Registration & Licensing Certificate",
       "coursework": []
     },
     {
@@ -163,9 +552,10 @@
   "testimonials": [],
   "contact": {
     "heading": "Let's Connect",
-    "note": "Open to clinical practice, public health programs, clinical nutrition initiatives, and medical research collaborations. References available upon request.",
+    "note": "Open to conversations on clinical medicine, graduate medical research in Taiwan, clinical nutrition, and global public health initiatives.",
     "email": "tintinmek2121@gmail.com",
     "calendarUrl": null,
+    "formEndpoint": null,
     "links": [
       {
         "platform": "linkedin",
