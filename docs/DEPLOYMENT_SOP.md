@@ -9,9 +9,8 @@ Standard operating procedure for deploying your public showcase and managing 10�
 This repo includes `.github/workflows/deploy-pages.yml`:
 - **On every Pull Request:** GitHub Actions automatically validates and builds all 3 demo clients (`_demo-engineer`, `_demo-manager`, `_demo-student`) plus the `_showcase` catalog so you get a green CI check before merging.
 - **On merge to `main`:** Automatically deploys the live showcase to **`https://yabacodes.github.io/portfolio-studio/`** (with subpath routing handled via `BASE_PATH=/portfolio-studio`).
-- **Unlisted Client Previews (All 6 Themes Automatically!):** Any non-demo client folder under `clients/<slug>/` is automatically published as a clean, bar-free preview at:
-  - Default theme: **`https://yabacodes.github.io/portfolio-studio/preview/<slug>/`**
-  - Compare any other theme on the same `profile.json`: **`https://yabacodes.github.io/portfolio-studio/preview/<slug>/<theme-preset>/`** (e.g., `/split-dossier/`, `/academic-notebook/`, `/editorial-executive/`, `/campus-bento/`, `/obsidian-systems/`, `/cad-blueprint/`).
+- **Local client reviews:** Run `CLIENT=_showcase npm run dev` and open `/preview/<slug>/` or `/preview/<slug>/<theme-preset>/`. Production builds omit these routes. Use an authenticated hosting environment to share a draft remotely.
+- **Client data:** Use a private workspace or repository for real profiles, resumes, and assets. The public showcase repository is for demo data.
 
 **One-time GitHub setting:** Open **Settings → Pages → Build and deployment → Source** and set it to **GitHub Actions**.
 
@@ -39,14 +38,14 @@ This repo includes `.github/workflows/deploy-pages.yml`:
    - Replace `clients/maya-lin/profile.json` using the intake form + AI prompt.
    - Drop optional `cv.pdf`, `avatar.webp`, or `og-preview.png` into `clients/maya-lin/assets/` (reference them as `"/cv.pdf"`, `"/avatar.webp"`, `"/og-preview.png"`).
    - Run `npm run validate -- maya-lin` and inspect locally via `CLIENT=maya-lin npm run dev`.
-3. **Commit & push** `clients/maya-lin/` to GitHub.
+3. **Commit & push** the approved, publishable profile and assets to a private client repository. Keep source CVs and working drafts outside the build inputs.
 4. **Create Cloudflare Pages project for the client:**
-   - Connect the same `YabaCodes/portfolio-studio` repo.
+   - Connect the private client repository.
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
    - **Environment variable:** `CLIENT=maya-lin`
    - **Build watch paths (important!):** Include `clients/maya-lin/*` and `src/*` so editing another client does not trigger unnecessary rebuilds.
-5. **Send preview link** (`maya-lin.pages.dev`) for sign-off.
+5. **Share an access-controlled preview** for sign-off before exposing a public deployment.
 6. **Connect custom domain (if purchased):**
    - In Cloudflare Pages → **Custom domains** → add `mayalin.co`.
    - Have the client add the DNS `CNAME` record in their own registrar account (SSL provisions automatically in ~2 minutes).
