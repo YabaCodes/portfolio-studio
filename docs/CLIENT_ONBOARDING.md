@@ -4,6 +4,20 @@ Fast 5-minute intake flow + AI prompt to convert any friend's resume into a read
 
 ---
 
+
+## Set up the hosted intake in Tally
+
+1. Create a form named **Request your portfolio preview** in the studio's Tally workspace.
+2. Add three lowercase hidden fields named `tier`, `theme`, and `accent`. These record what the visitor selected in the catalog. Use optional **Package or theme changes** text for overrides and confirm the final package before quoting. Treat the URL values as preferences.
+3. Add required fields for **Name**, **Reply email**, and **Target role or audience**. Add an optional professional link, a **Featured work** field for contribution, outcome, and what can be shown publicly, and a single optional PDF upload named **Current CV**. Provide a **Career summary** text field for visitors who skip the upload.
+4. Tell visitors the CV is used to prepare their private preview. Ask for separate approval before including any downloadable CV on the public site. Keep uploads in Tally's Submissions dashboard and avoid syncing file URLs to shared tools since exported URLs can grant access to anyone who has the link. Define a deletion schedule for source CVs and state it in the form.
+5. Set the thank-you screen to **Request received. We’ll email you if we need more details. Your first preview is due within 48 hours once we have complete intake.** Enable owner notifications in Tally for incoming requests.
+6. Publish the form and paste its share URL into `STUDIO_CONFIG.intakeFormUrl` in `src/lib/studioConfig.ts`. Storefront links open the hosted form once this is configured. The existing brief remains the fallback when the URL is empty.
+7. Verify the general request, a pricing-card request, and a demo request with a custom accent. In Tally Submissions, confirm that the pricing card sends `tier` and the demo sends all three values. Try resetting the accent, sending a dummy PDF, and submitting with only the career summary. Use synthetic data for these checks.
+
+See [Tally hidden fields](https://tally.so/help/hidden-fields) and [Tally file uploads](https://tally.so/help/file-uploads).
+
+
 ## 1. 5-Minute Client Intake Form *(Google Forms / Tally / Notion)*
 
 ### Section A — Style & Setup
