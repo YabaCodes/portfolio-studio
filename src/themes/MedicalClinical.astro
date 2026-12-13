@@ -72,8 +72,9 @@ const DOT_TONES: Record<string, string> = {
 >
   <!-- Sticky Glass Header with Scroll-Spy + Light/Dark Toggle -->
   <header
+    data-med-header
     class="no-print sticky z-40 backdrop-blur-md"
-    style="top:var(--studio-demo-offset, 0px); background:var(--med-nav); border-bottom:1px solid var(--med-border);"
+    style="top:var(--med-header-top, var(--studio-demo-offset, 0px)); background:var(--med-nav); border-bottom:1px solid var(--med-border);"
   >
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand -->
@@ -345,7 +346,7 @@ const DOT_TONES: Record<string, string> = {
 
     <!-- 3. INTERACTIVE CARE & RESEARCH PATHWAY (Sticky Stepper + Exclusive Expandable Cards) -->
     {hasWorkflow && data.workflow && (
-      <section id="pathway" class="space-y-5">
+      <section id="pathway" class="space-y-5 pb-20">
         <div class="space-y-2">
           <div class="font-tech-mono text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
             Expandable Practice Framework
@@ -360,10 +361,11 @@ const DOT_TONES: Record<string, string> = {
           )}
         </div>
 
-        <!-- Sticky Phase Stepper Bar -->
+        <!-- Sticky Phase Stepper Bar (stays pinned directly beneath header across all phases) -->
         <div
-          class="no-print sticky z-30 py-2.5 -mx-2 px-2 backdrop-blur-md"
-          style="top:calc(var(--studio-demo-offset, 0px) + 58px); background:var(--med-nav);"
+          data-med-stepper
+          class="no-print sticky z-30 py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 backdrop-blur-md"
+          style="top:var(--med-stepper-top, calc(var(--studio-demo-offset, 0px) + 58px)); background:var(--med-nav); border-bottom:1px solid var(--med-border);"
         >
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Care pathway phases">
             {data.workflow.phases.map((phase, idx) => (
@@ -389,7 +391,8 @@ const DOT_TONES: Record<string, string> = {
               id={`phase-${phase.id}`}
               data-phase-card={phase.id}
               data-expanded={idx === 0 ? 'true' : 'false'}
-              class="med-card med-phase-card rounded-2xl overflow-hidden scroll-mt-36"
+              class="med-card med-phase-card rounded-2xl overflow-hidden"
+              style="scroll-margin-top:var(--med-card-scroll-mt, 160px);"
             >
               <button
                 type="button"
@@ -819,11 +822,49 @@ const DOT_TONES: Record<string, string> = {
         });
       });
 
-      // 2. Exclusive Inline Expandable Pathway Cards + Bidirectional Stepper Sync
+      // 2. Dynamic Sticky Offsets + Exclusive Pathway Cards + Auto-Scroll Under Pinned Stepper
+      const demoBar = document.querySelector('[data-demo-topbar]');
+      const headerEl = root.querySelector('[data-med-header]');
+      const stepperEl = root.querySelector('[data-med-stepper]');
+
+      const getChromeHeights = () => ({
+        demoH: demoBar ? demoBar.getBoundingClientRect().height : 0,
+        headerH: headerEl ? headerEl.getBoundingClientRect().height : 0,
+        stepperH: stepperEl ? stepperEl.getBoundingClientRect().height : 0,
+      });
+
+      const syncStickyOffsets = () => {
+        const { demoH, headerH, stepperH } = getChromeHeights();
+        root.style.setProperty('--med-header-top', `${Math.round(demoH)}px`);
+        root.style.setProperty('--med-stepper-top', `${Math.round(demoH + headerH)}px`);
+        root.style.setProperty('--med-card-scroll-mt', `${Math.round(demoH + headerH + stepperH + 14)}px`);
+      };
+
+      syncStickyOffsets();
+      window.addEventListener('resize', syncStickyOffsets);
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(syncStickyOffsets);
+        if (demoBar) ro.observe(demoBar);
+        if (headerEl) ro.observe(headerEl);
+        if (stepperEl) ro.observe(stepperEl);
+      }
+
       const phaseCards = root.querySelectorAll('[data-phase-card]');
       const stepperBtns = root.querySelectorAll('[data-stepper-phase]');
 
-      const setOpenPhase = (targetId, allowCollapseAll = false) => {
+      const scrollCardBelowStepper = (phaseId) => {
+        const card = document.getElementById(`phase-${phaseId}`);
+        if (!card) return;
+        requestAnimationFrame(() => {
+          syncStickyOffsets();
+          const { demoH, headerH, stepperH } = getChromeHeights();
+          const targetTop =
+            window.scrollY + card.getBoundingClientRect().top - (demoH + headerH + stepperH + 12);
+          window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        });
+      };
+
+      const setOpenPhase = (targetId, allowCollapseAll = false, shouldScroll = false) => {
         let alreadyOpen = false;
         phaseCards.forEach((card) => {
           if (card.getAttribute('data-phase-card') === targetId && card.getAttribute('data-expanded') === 'true') {
@@ -847,21 +888,26 @@ const DOT_TONES: Record<string, string> = {
         stepperBtns.forEach((btn) => {
           const active = btn.getAttribute('data-stepper-phase') === nextOpenId;
           btn.setAttribute('aria-pressed', String(active));
+          if (active) {
+            btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+          }
         });
+
+        if (shouldScroll && nextOpenId) {
+          scrollCardBelowStepper(nextOpenId);
+        }
       };
 
       root.querySelectorAll('[data-phase-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          setOpenPhase(btn.getAttribute('data-phase-toggle'), true);
+          setOpenPhase(btn.getAttribute('data-phase-toggle'), true, true);
         });
       });
 
       stepperBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-stepper-phase');
-          setOpenPhase(id, false);
-          const card = document.getElementById(`phase-${id}`);
-          card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setOpenPhase(id, false, true);
         });
       });
 
@@ -900,9 +946,7 @@ const DOT_TONES: Record<string, string> = {
       root.querySelectorAll('[data-jump-phase]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const phaseId = btn.getAttribute('data-jump-phase');
-          setOpenPhase(phaseId, false);
-          const card = document.getElementById(`phase-${phaseId}`);
-          card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setOpenPhase(phaseId, false, true);
         });
       });
 
