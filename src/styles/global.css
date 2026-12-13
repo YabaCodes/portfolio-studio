@@ -99,17 +99,52 @@
 
 /* Anatomical SVG organ highlight states */
 .med-organ-group {
-  color: var(--med-muted);
-  opacity: 0.52;
-  transition: opacity 220ms ease, color 220ms ease, filter 220ms ease, transform 220ms ease;
-  transform-box: fill-box;
-  transform-origin: center;
+  color: rgba(203, 213, 225, 0.72);
+  opacity: 0.62;
+  transition: opacity 220ms ease, color 220ms ease, filter 220ms ease;
+}
+
+.med-organ-group:hover {
+  opacity: 0.92;
 }
 
 .med-organ-group[data-active='true'] {
   color: var(--theme-accent);
   opacity: 1;
-  filter: drop-shadow(0 0 10px var(--med-accent-glow));
+  filter: drop-shadow(0 0 8px var(--med-accent-glow));
+}
+
+.med-organ-pulse {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes med-beacon-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.med-organ-group[data-active='true'] .med-organ-pulse {
+  opacity: 0.75;
+  animation: med-beacon-pulse 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .med-organ-group[data-active='true'] .med-organ-pulse {
+    animation: none;
+    opacity: 0.45;
+  }
 }
 
 .med-nav-pill[data-active='true'] {
