@@ -2,15 +2,13 @@
 import BaseLayout from '../../../components/BaseLayout.astro';
 import ThemeRenderer from '../../../themes/ThemeRenderer.astro';
 import {
-  isShowcaseMode,
   listClientPreviewSlugs,
   loadClientProfile,
 } from '../../../lib/clientLoader';
 import { ThemePresetSchema, type ThemePreset } from '../../../schema/profile.schema';
 
 export function getStaticPaths() {
-  // Automatically emit per-theme preview links (/preview/<client>/<theme>/) in showcase/dev mode only
-  if (!isShowcaseMode() && !import.meta.env.DEV) {
+  if (!import.meta.env.DEV) {
     return [];
   }
   const slugs = listClientPreviewSlugs();
