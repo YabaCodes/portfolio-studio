@@ -7,6 +7,7 @@ When `CLIENT=<client-slug>` is built, Astro mounts `clients/<client-slug>/assets
 
 | Persona | `theme.preset` | `theme.mode` | Recommended `sectionOrder` |
 | :--- | :--- | :--- | :--- |
+| **Doctors & Medical Researchers** | `medical-clinical` | `dark` or `light` (live toggle) | `hero → metrics → trackRecord → workflow → interactiveMap → experience → projects → competencies → education → contact` *(palettes: `surgical-teal`, `clinical-cobalt`, `cardiology-crimson`, `academic-indigo`)* |
 | **Hardware / Process Engineers** | `cad-blueprint` | `dark` or `light` | `hero → metrics → projects → experience → competencies → publications → education → contact` |
 | **Software / AI Engineers** | `obsidian-systems` | `dark` | `hero → metrics → projects → experience → competencies → publications → education → contact` |
 | **Full-Stack / DevTools Devs** | `dev-terminal` | `dark` | `hero → metrics → about → experience → projects → publications → competencies → education → contact` |

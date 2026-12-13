@@ -18,6 +18,7 @@ const VALID_PRESETS = new Set([
   'split-dossier',
   'campus-bento',
   'academic-notebook',
+  'medical-clinical',
 ]);
 const VALID_SECTIONS = new Set([
   'hero',
@@ -37,6 +38,7 @@ const targetSlug = argSlug || process.env.CLIENT || '_demo-engineer';
 const slugsToCheck =
   targetSlug === '_showcase'
     ? [
+        'tinsae-mekdim',
         '_demo-engineer',
         '_demo-software',
         '_demo-terminal',

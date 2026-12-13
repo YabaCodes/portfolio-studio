@@ -7,6 +7,7 @@ import EditorialExecutive from './EditorialExecutive.astro';
 import SplitDossier from './SplitDossier.astro';
 import CampusBento from './CampusBento.astro';
 import AcademicNotebook from './AcademicNotebook.astro';
+import MedicalClinical from './MedicalClinical.astro';
 
 interface Props {
   data: PortfolioProfile;
@@ -23,3 +24,4 @@ const preset = data.theme.preset;
 {preset === 'split-dossier' && <SplitDossier data={data} />}
 {preset === 'campus-bento' && <CampusBento data={data} />}
 {preset === 'academic-notebook' && <AcademicNotebook data={data} />}
+{preset === 'medical-clinical' && <MedicalClinical data={data} />}

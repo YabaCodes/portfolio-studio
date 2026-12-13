@@ -23,6 +23,7 @@ const { slug } = Astro.params;
 const { meta, profile } = loadDemoProfile(slug!);
 
 const TIER_BY_CATEGORY: Record<string, string> = {
+  'Medical & Healthcare': 'engineer-pro',
   Engineers: 'engineer-pro',
   Managers: 'executive-dfy',
   'Students & Researchers': 'student-starter',
@@ -102,7 +103,9 @@ const ACCENT_SWATCHES = [
     </div>
   </div>
 
-  <ThemeRenderer data={profile} />
+  <div style="--studio-demo-offset:50px;">
+    <ThemeRenderer data={profile} />
+  </div>
 
   <script is:inline define:vars={{ baseOrderUrl, hasExternalForm: Boolean(STUDIO_CONFIG.intakeFormUrl) }}>
     (() => {

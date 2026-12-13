@@ -48,7 +48,7 @@ export function loadClientProfile(slug: string): PortfolioProfile {
 export interface DemoShowcaseItem {
   slug: string;
   clientSlug: string;
-  category: 'Engineers' | 'Managers' | 'Students & Researchers';
+  category: 'Medical & Healthcare' | 'Engineers' | 'Managers' | 'Students & Researchers';
   label: string;
   audience: string;
   themeName: string;
@@ -57,6 +57,15 @@ export interface DemoShowcaseItem {
 }
 
 export const SHOWCASE_DEMOS: DemoShowcaseItem[] = [
+  {
+    slug: 'medical-clinical',
+    clientSlug: 'tinsae-mekdim',
+    category: 'Medical & Healthcare',
+    label: 'Medical Clinical (Flagship)',
+    audience: 'Physicians, Residents & Medical Researchers',
+    themeName: 'Medical Clinical — Interactive Anatomy',
+    blurb: 'Light/Dark clinical grid, sticky 8-phase Care & Research Pathway stepper, and clickable bold Anatomical Systems SVG map.',
+  },
   {
     slug: 'engineer-dark',
     clientSlug: '_demo-engineer',

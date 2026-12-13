@@ -32,6 +32,125 @@
   display: none;
 }
 
+/* Hide scrollbars cleanly on mobile pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   Medical Pack V1 — Light & Dark Clinical Theme System
+   ========================================================= */
+.med-root {
+  --med-bg: #f6f9fb;
+  --med-surface: #ffffff;
+  --med-surface-2: #eef4f8;
+  --med-nav: rgba(246, 249, 251, 0.88);
+  --med-border: #d5e2eb;
+  --med-border-strong: #b6cbd9;
+  --med-text: #0f1c2e;
+  --med-muted: #4b6077;
+  --med-grid: rgba(13, 148, 136, 0.065);
+  --med-accent-soft: rgba(13, 148, 136, 0.11);
+  --med-accent-glow: rgba(13, 148, 136, 0.28);
+  --med-on-accent: #ffffff;
+  --med-banner-bg: #0c2335;
+  --med-banner-text: #f8fafc;
+  --med-banner-muted: #b6ccdf;
+  background-color: var(--med-bg);
+  background-image:
+    linear-gradient(to right, var(--med-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--med-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--med-text);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.med-root[data-dark] {
+  --med-bg: #08111c;
+  --med-surface: #0e1a2b;
+  --med-surface-2: #14243a;
+  --med-nav: rgba(8, 17, 28, 0.86);
+  --med-border: #1e334d;
+  --med-border-strong: #2c4769;
+  --med-text: #f1f6fb;
+  --med-muted: #98aec6;
+  --med-grid: rgba(45, 212, 191, 0.055);
+  --med-accent-soft: rgba(45, 212, 191, 0.14);
+  --med-accent-glow: rgba(45, 212, 191, 0.36);
+  --med-on-accent: #06131c;
+  --med-banner-bg: #0d263b;
+  --med-banner-text: #f8fafc;
+  --med-banner-muted: #a6c0d8;
+}
+
+.med-card {
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.med-card-interactive:hover {
+  border-color: var(--theme-accent);
+}
+
+/* Anatomical SVG organ highlight states */
+.med-organ-group {
+  color: var(--med-muted);
+  opacity: 0.52;
+  transition: opacity 220ms ease, color 220ms ease, filter 220ms ease, transform 220ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.med-organ-group[data-active='true'] {
+  color: var(--theme-accent);
+  opacity: 1;
+  filter: drop-shadow(0 0 10px var(--med-accent-glow));
+}
+
+.med-nav-pill[data-active='true'] {
+  background-color: var(--med-accent-soft);
+  color: var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+.med-stepper-btn[aria-pressed='true'] {
+  background-color: var(--med-accent-soft);
+  color: var(--theme-accent);
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 1px var(--theme-accent);
+}
+
+.med-topic-btn[aria-pressed='true'] {
+  background-color: var(--theme-accent);
+  color: var(--med-on-accent);
+  border-color: var(--theme-accent);
+}
+
+.med-phase-card[data-expanded='true'] {
+  border-color: var(--theme-accent);
+  box-shadow: 0 10px 30px -15px var(--med-accent-glow);
+}
+
+@media print {
+  .med-root,
+  .med-root[data-dark] {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    --med-surface: #ffffff;
+    --med-border: #cbd5e1;
+    --med-text: #0f172a;
+    --med-muted: #475569;
+  }
+  .med-phase-panel {
+    display: block !important;
+  }
+}
+
 /* CAD Blueprint Grid Patterns */
 .bp-grid-dark {
   background-color: #0b192c;

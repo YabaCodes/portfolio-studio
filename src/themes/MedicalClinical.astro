@@ -1,0 +1,932 @@
+---
+import type { PortfolioProfile } from '../schema/profile.schema';
+import { withBase } from '../lib/paths';
+import MedicalIcon from '../packs/medical/MedicalIcon.astro';
+import AnatomicalMap from '../packs/medical/AnatomicalMap.astro';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+interface Props {
+  data: PortfolioProfile;
+}
+
+const { data } = Astro.props;
+
+const PALETTES: Record<string, { light: string; dark: string }> = {
+  'surgical-teal': { light: '#0D9488', dark: '#2DD4BF' },
+  'clinical-cobalt': { light: '#1D4ED8', dark: '#60A5FA' },
+  'cardiology-crimson': { light: '#BE123C', dark: '#FB7185' },
+  'academic-indigo': { light: '#4338CA', dark: '#818CF8' },
+};
+
+const paletteKey = data.theme.palette || 'surgical-teal';
+const palettePair = PALETTES[paletteKey] || PALETTES['surgical-teal'];
+const initialDark = data.theme.mode === 'dark';
+const lightAccent = data.theme.accentColor || palettePair.light;
+const darkAccent = data.theme.accentColor || palettePair.dark;
+const initialAccent = initialDark ? darkAccent : lightAccent;
+
+// Split name for crisp two-tone brand lockup
+const nameParts = data.profile.name.split(' ');
+const brandLead = nameParts.slice(0, -1).join(' ') || data.profile.name;
+const brandAccent = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
+
+// Split tagline cleanly on comma for two-tone hero headline
+const commaIdx = data.profile.tagline.indexOf(',');
+const headlineMain =
+  commaIdx > 0 ? data.profile.tagline.slice(0, commaIdx + 1) : data.profile.tagline;
+const headlineAccent =
+  commaIdx > 0 ? data.profile.tagline.slice(commaIdx + 1).trim() : '';
+
+const linkedinLink = data.contact.links.find((l) => l.platform.toLowerCase() === 'linkedin') || data.contact.links[0];
+const hasTrackRecord = Boolean(data.trackRecord && data.trackRecord.columns.length > 0);
+const hasWorkflow = Boolean(data.workflow && data.workflow.phases.length > 0);
+const hasAnatomyMap = Boolean(data.interactiveMap && data.interactiveMap.topics.length > 0);
+
+const navItems = [
+  { id: 'profile', label: 'Profile' },
+  ...(hasTrackRecord ? [{ id: 'track-record', label: 'Track Record' }] : []),
+  ...(hasWorkflow ? [{ id: 'pathway', label: 'Care Pathway' }] : []),
+  ...(hasAnatomyMap ? [{ id: 'anatomy-map', label: 'Clinical Map' }] : []),
+  ...(data.experience.length > 0 ? [{ id: 'experience', label: 'Experience' }] : []),
+  ...(data.competencies.length > 0 ? [{ id: 'skills', label: 'Competencies' }] : []),
+  { id: 'contact', label: 'Contact' },
+];
+
+const DOT_TONES: Record<string, string> = {
+  emerald: '#10B981',
+  blue: '#3B82F6',
+  amber: '#F59E0B',
+  rose: '#F43F5E',
+};
+---
+
+<div
+  data-theme-root
+  data-medical-root
+  data-dark={initialDark ? '' : undefined}
+  data-light-accent={lightAccent}
+  data-dark-accent={darkAccent}
+  class="med-root min-h-screen font-body-sans"
+  style={`--theme-accent:${initialAccent};`}
+>
+  <!-- Sticky Glass Header with Scroll-Spy + Light/Dark Toggle -->
+  <header
+    class="no-print sticky z-40 backdrop-blur-md"
+    style="top:var(--studio-demo-offset, 0px); background:var(--med-nav); border-bottom:1px solid var(--med-border);"
+  >
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#profile" class="inline-flex items-center gap-2 font-display-sans text-sm sm:text-base font-extrabold tracking-tight shrink-0">
+        <span
+          class="w-7 h-7 rounded-lg inline-flex items-center justify-center"
+          style="background:var(--med-accent-soft); color:var(--theme-accent);"
+        >
+          <MedicalIcon name="heart" class="w-4 h-4" />
+        </span>
+        <span>
+          {brandLead}{brandAccent && <> <span style="color:var(--theme-accent);">{brandAccent}</span></>}
+        </span>
+      </a>
+
+      <!-- Center Scroll-Spy Pill Bar (no ugly mobile scrollbar) -->
+      <nav
+        aria-label="Portfolio sections"
+        class="order-3 md:order-2 w-full md:w-auto flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5"
+      >
+        {navItems.map((item, idx) => (
+          <a
+            href={`#${item.id}`}
+            data-med-nav={item.id}
+            data-active={idx === 0 ? 'true' : 'false'}
+            class="med-nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors"
+            style="border:1px solid transparent; color:var(--med-muted);"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Color Mode Pill Toggle (Light / Dark) -->
+      <div
+        role="group"
+        aria-label="Color mode"
+        class="order-2 md:order-3 inline-flex items-center p-0.5 rounded-full shrink-0"
+        style="background:var(--med-surface); border:1px solid var(--med-border);"
+      >
+        <button
+          type="button"
+          data-med-mode="light"
+          aria-label="Light mode"
+          aria-pressed={!initialDark ? 'true' : 'false'}
+          class="w-7 h-7 rounded-full inline-flex items-center justify-center cursor-pointer transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-med-mode="dark"
+          aria-label="Dark mode"
+          aria-pressed={initialDark ? 'true' : 'false'}
+          class="w-7 h-7 rounded-full inline-flex items-center justify-center cursor-pointer transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-16 sm:space-y-20">
+    <!-- 1. HERO + BLUEPRINT CLINICAL METRICS DOSSIER -->
+    <section id="profile" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left: Portrait + Identity + Two-Tone Headline + CTAs -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex items-center gap-4">
+          {data.profile.avatarUrl ? (
+            <img
+              src={withBase(data.profile.avatarUrl)}
+              alt={`Portrait of ${data.profile.name}`}
+              class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0"
+              style="border:2px solid var(--theme-accent);"
+            />
+          ) : (
+            <div
+              class="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl flex flex-col items-center justify-center shrink-0"
+              style="background:var(--med-accent-soft); border:1.5px solid var(--theme-accent); color:var(--theme-accent);"
+            >
+              <MedicalIcon name="stethoscope" class="w-6 h-6 mb-0.5" />
+              <span class="font-display-sans text-sm font-extrabold tracking-wider">{data.profile.monogram}</span>
+            </div>
+          )}
+
+          <div class="space-y-1 min-w-0">
+            <div class="font-display-sans text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
+              {brandLead}{brandAccent && <> <span style="color:var(--theme-accent);">{brandAccent}</span></>}
+              {data.profile.nativeName && (
+                <span class="text-xs font-medium ml-2" style="color:var(--med-muted);">{data.profile.nativeName}</span>
+              )}
+            </div>
+            <div class="text-xs sm:text-sm font-semibold" style="color:var(--med-muted);">
+              {data.profile.role}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs" style="color:var(--med-muted);">
+              <span>{data.profile.location}</span>
+              {data.profile.availability?.show && (
+                <span
+                  class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold text-[11px]"
+                  style="background:var(--med-accent-soft); color:var(--theme-accent);"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full inline-block" style="background:var(--theme-accent);"></span>
+                  {data.profile.availability.label}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <h1 class="font-display-sans text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+          {headlineMain}
+          {headlineAccent && (
+            <> <span style="color:var(--theme-accent);">{headlineAccent}</span></>
+          )}
+        </h1>
+
+        {data.profile.summary.length > 0 && (
+          <div class="space-y-2.5 text-sm sm:text-base leading-relaxed max-w-2xl" style="color:var(--med-muted);">
+            {data.profile.summary.map((para) => <p>{para}</p>)}
+          </div>
+        )}
+
+        <!-- 4 Clean Pill CTAs (matching yeabsramekdim.com) -->
+        <div class="no-print flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#experience"
+            class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-opacity hover:opacity-90"
+            style="background:var(--theme-accent); color:var(--med-on-accent);"
+          >
+            View experience →
+          </a>
+          {data.profile.resumeUrl ? (
+            <a
+              href={withBase(data.profile.resumeUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-85"
+              style="border:1px solid var(--med-border-strong); color:var(--med-text); background:var(--med-surface);"
+            >
+              Download CV (PDF)
+            </a>
+          ) : (
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer hover:opacity-85"
+              style="border:1px solid var(--med-border-strong); color:var(--med-text); background:var(--med-surface);"
+            >
+              Print CV (PDF)
+            </button>
+          )}
+          {linkedinLink && (
+            <a
+              href={linkedinLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={linkedinLink.label}
+              title={linkedinLink.label}
+              class="w-10 h-10 rounded-full inline-flex items-center justify-center hover:opacity-85"
+              style="border:1px solid var(--med-border-strong); color:var(--med-text); background:var(--med-surface);"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          )}
+          <button
+            type="button"
+            data-copy-email={data.contact.email}
+            class="px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer hover:opacity-85"
+            style="border:1px solid var(--med-border-strong); color:var(--theme-accent); background:var(--med-surface);"
+          >
+            Copy Email
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Corner-Bracketed Clinical Metrics Dossier Box -->
+      <div class="lg:col-span-5">
+        <div class="med-card rounded-2xl p-6 relative overflow-hidden">
+          <span class="pointer-events-none absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2" style="border-color:var(--theme-accent);"></span>
+          <span class="pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2" style="border-color:var(--theme-accent);"></span>
+
+          <!-- Subtle ECG Header Pulse -->
+          <div class="flex items-center justify-between pb-4 mb-4" style="border-bottom:1px solid var(--med-border);">
+            <span class="font-tech-mono text-[11px] uppercase tracking-widest font-semibold" style="color:var(--med-muted);">
+              Clinical Dossier
+            </span>
+            <svg class="w-16 h-4" viewBox="0 0 80 20" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--theme-accent);" aria-hidden="true">
+              <path d="M0 11 H22 L28 3 L35 18 L41 7 L46 11 H80" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-5 gap-y-5">
+            {data.metrics.map((m, idx) => (
+              <div
+                class={idx === 0 && data.metrics.length % 2 === 1 ? 'col-span-2 pb-4' : 'space-y-0.5'}
+                style={idx === 0 && data.metrics.length % 2 === 1 ? 'border-bottom:1px solid var(--med-border);' : ''}
+              >
+                <div class="font-display-sans text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:var(--theme-accent);">
+                  {m.value}
+                </div>
+                <div class="text-xs font-bold mt-0.5">{m.label}</div>
+                {m.sublabel && <div class="text-xs mt-0.5" style="color:var(--med-muted);">{m.sublabel}</div>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TRACK RECORD (2 Side-by-Side Structured Cards) -->
+    {hasTrackRecord && data.trackRecord && (
+      <section id="track-record" class="space-y-6">
+        <div class="space-y-2">
+          <div class="font-tech-mono text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
+            Clinical &amp; Community Footprint
+          </div>
+          <h2 class="font-display-sans text-2xl sm:text-3xl font-extrabold tracking-tight">
+            {data.trackRecord.heading || 'Clinical & Outreach Track Record'}
+          </h2>
+          {data.trackRecord.intro && (
+            <p class="text-sm sm:text-base max-w-3xl leading-relaxed" style="color:var(--med-muted);">
+              {data.trackRecord.intro}
+            </p>
+          )}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {data.trackRecord.columns.map((col) => (
+            <div class="med-card rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2 pb-3" style="border-bottom:1px solid var(--med-border);">
+                <div class="flex items-center gap-2.5">
+                  <span
+                    class="w-2.5 h-2.5 rounded-full inline-block"
+                    style={`background:${DOT_TONES[col.tone || 'emerald']};`}
+                  ></span>
+                  <h3 class="font-display-sans text-base sm:text-lg font-extrabold">{col.title}</h3>
+                </div>
+                {col.badge && (
+                  <span class="font-tech-mono text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:var(--med-accent-soft); color:var(--theme-accent);">
+                    {col.badge}
+                  </span>
+                )}
+              </div>
+              <ul class="space-y-3 text-xs sm:text-sm leading-relaxed">
+                {col.items.map((item) => (
+                  <li class="flex items-start gap-3">
+                    {item.count && (
+                      <span class="font-tech-mono text-xs font-bold pt-0.5 shrink-0 min-w-[2.2rem]" style="color:var(--theme-accent);">
+                        {item.count}
+                      </span>
+                    )}
+                    <span style="color:var(--med-muted);">{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 3. INTERACTIVE CARE & RESEARCH PATHWAY (Sticky Stepper + Exclusive Expandable Cards) -->
+    {hasWorkflow && data.workflow && (
+      <section id="pathway" class="space-y-5">
+        <div class="space-y-2">
+          <div class="font-tech-mono text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
+            Expandable Practice Framework
+          </div>
+          <h2 class="font-display-sans text-2xl sm:text-3xl font-extrabold tracking-tight">
+            {data.workflow.heading || 'Patient Care & Research Pathway'}
+          </h2>
+          {data.workflow.subtitle && (
+            <p class="text-sm sm:text-base max-w-3xl leading-relaxed" style="color:var(--med-muted);">
+              {data.workflow.subtitle}
+            </p>
+          )}
+        </div>
+
+        <!-- Sticky Phase Stepper Bar -->
+        <div
+          class="no-print sticky z-30 py-2.5 -mx-2 px-2 backdrop-blur-md"
+          style="top:calc(var(--studio-demo-offset, 0px) + 58px); background:var(--med-nav);"
+        >
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Care pathway phases">
+            {data.workflow.phases.map((phase, idx) => (
+              <button
+                type="button"
+                data-stepper-phase={phase.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class="med-stepper-btn shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all"
+                style="background:var(--med-surface); border:1px solid var(--med-border); color:var(--med-text);"
+              >
+                <MedicalIcon name={phase.icon} class="w-4 h-4 shrink-0" />
+                <span class="font-tech-mono opacity-75">{phase.code}</span>
+                <span>{phase.shortLabel}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Inline Exclusive Accordion Cards -->
+        <div class="space-y-3">
+          {data.workflow.phases.map((phase, idx) => (
+            <article
+              id={`phase-${phase.id}`}
+              data-phase-card={phase.id}
+              data-expanded={idx === 0 ? 'true' : 'false'}
+              class="med-card med-phase-card rounded-2xl overflow-hidden scroll-mt-36"
+            >
+              <button
+                type="button"
+                data-phase-toggle={phase.id}
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+                class="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span
+                    class="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0"
+                    style="background:var(--med-accent-soft); color:var(--theme-accent);"
+                  >
+                    <MedicalIcon name={phase.icon} class="w-5 h-5" />
+                  </span>
+                  <div class="min-w-0">
+                    <div class="font-tech-mono text-[11px] font-semibold uppercase tracking-wider" style="color:var(--theme-accent);">
+                      Phase {phase.code}
+                    </div>
+                    <h3 class="font-display-sans text-base sm:text-lg font-bold truncate">
+                      {phase.title}
+                    </h3>
+                  </div>
+                </div>
+                <span
+                  data-phase-chevron={phase.id}
+                  class="no-print w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 font-tech-mono text-sm transition-transform"
+                  style={`background:var(--med-surface-2); color:var(--theme-accent); transform:${idx === 0 ? 'rotate(180deg)' : 'rotate(0deg)'};`}
+                >
+                  ▾
+                </span>
+              </button>
+
+              <div
+                data-phase-panel={phase.id}
+                class={`med-phase-panel px-5 sm:px-6 pb-6 pt-2 space-y-4 ${idx === 0 ? '' : 'hidden'}`}
+                style="border-top:1px solid var(--med-border);"
+              >
+                <p class="text-sm leading-relaxed" style="color:var(--med-muted);">
+                  {phase.summary}
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                  {phase.responsibilities.length > 0 && (
+                    <div class="md:col-span-7 space-y-2">
+                      <div class="font-tech-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--theme-accent);">
+                        Clinical Responsibilities
+                      </div>
+                      <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-4 leading-relaxed" style="color:var(--med-muted);">
+                        {phase.responsibilities.map((r) => <li>{r}</li>)}
+                      </ul>
+                    </div>
+                  )}
+
+                  {phase.deliverables.length > 0 && (
+                    <div
+                      class="md:col-span-5 rounded-xl p-4 space-y-2"
+                      style="background:var(--med-surface-2); border:1px solid var(--med-border);"
+                    >
+                      <div class="font-tech-mono text-xs font-semibold uppercase tracking-wider" style="color:var(--theme-accent);">
+                        Applied Settings &amp; Outcomes
+                      </div>
+                      <ul class="space-y-1.5 text-xs leading-relaxed">
+                        {phase.deliverables.map((d) => (
+                          <li class="flex items-start gap-2">
+                            <span style="color:var(--theme-accent);">✓</span>
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 4. INTERACTIVE ANATOMICAL & CLINICAL SYSTEMS MAP -->
+    {hasAnatomyMap && data.interactiveMap && (
+      <AnatomicalMap
+        heading={data.interactiveMap.heading}
+        subtitle={data.interactiveMap.subtitle}
+        disclaimer={data.interactiveMap.disclaimer}
+        topics={data.interactiveMap.topics}
+      />
+    )}
+
+    <!-- 5. EXPERIENCE TIMELINE + CLINICAL STANDARDS & GLOBAL JOURNEY -->
+    {data.experience.length > 0 && (
+      <section id="experience" class="space-y-8">
+        <div class="space-y-2">
+          <div class="font-tech-mono text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
+            Clinical &amp; Academic Trajectory
+          </div>
+          <h2 class="font-display-sans text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Experience &amp; Global Journey
+          </h2>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative pl-6 sm:pl-8 space-y-7" style="border-left:2px solid var(--med-border-strong);">
+          {data.experience.map((e, idx) => (
+            <article class="relative med-card rounded-2xl p-6 space-y-2.5">
+              <span
+                class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full"
+                style={
+                  idx === 0
+                    ? 'background:var(--theme-accent); box-shadow:0 0 0 5px var(--med-accent-soft);'
+                    : 'background:var(--med-bg); border:2.5px solid var(--theme-accent);'
+                }
+              ></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-display-sans text-lg font-extrabold">{e.role}</h3>
+                <span class="font-tech-mono text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:var(--med-accent-soft); color:var(--theme-accent);">
+                  {e.period}
+                </span>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold" style="color:var(--med-muted);">
+                {e.organization}{e.location ? ` · ${e.location}` : ''}
+              </div>
+              {e.summary && <p class="text-sm leading-relaxed" style="color:var(--med-muted);">{e.summary}</p>}
+              {e.highlights.length > 0 && (
+                <ul class="text-xs sm:text-sm space-y-1.5 list-disc pl-4 pt-1 leading-relaxed" style="color:var(--med-muted);">
+                  {e.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <!-- Working Standards & Global Footprint 2-Column Subcards -->
+        {(data.workingStandards || data.globalFootprint) && (
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {data.workingStandards && data.workingStandards.items.length > 0 && (
+              <div class="med-card rounded-2xl p-6 space-y-3.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg inline-flex items-center justify-center" style="background:var(--med-accent-soft); color:var(--theme-accent);">
+                    <MedicalIcon name="clipboard" class="w-4 h-4" />
+                  </span>
+                  <h3 class="font-display-sans text-base font-extrabold">
+                    {data.workingStandards.heading || 'Clinical Standards & Ethics'}
+                  </h3>
+                </div>
+                <ul class="space-y-2 text-xs sm:text-sm" style="color:var(--med-muted);">
+                  {data.workingStandards.items.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span style="color:var(--theme-accent);">▸</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {data.globalFootprint && data.globalFootprint.locations.length > 0 && (
+              <div class="med-card rounded-2xl p-6 space-y-3.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg inline-flex items-center justify-center" style="background:var(--med-accent-soft); color:var(--theme-accent);">
+                    <MedicalIcon name="globe-pulse" class="w-4 h-4" />
+                  </span>
+                  <h3 class="font-display-sans text-base font-extrabold">
+                    {data.globalFootprint.heading || 'International Clinical & Academic Footprint'}
+                  </h3>
+                </div>
+                {data.globalFootprint.summary && (
+                  <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--med-muted);">
+                    {data.globalFootprint.summary}
+                  </p>
+                )}
+                <div class="space-y-2.5 pt-1">
+                  {data.globalFootprint.locations.map((loc) => (
+                    <div
+                      class="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm"
+                      style="background:var(--med-surface-2); border:1px solid var(--med-border);"
+                    >
+                      <span class="font-bold">{loc.flag} {loc.country}</span>
+                      <span style="color:var(--med-muted);">{loc.role}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+    )}
+
+    <!-- 6. COMMUNITY INITIATIVES / PROJECTS -->
+    {data.projects.length > 0 && (
+      <section id="projects" class="space-y-5">
+        <div class="space-y-1.5">
+          <div class="font-tech-mono text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
+            Initiatives &amp; Field Impact
+          </div>
+          <h2 class="font-display-sans text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Voluntary Services &amp; Initiatives
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {data.projects.map((p) => (
+            <article class="med-card med-card-interactive rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <ProjectMedia
+                  title={p.title}
+                  image={p.image}
+                  imageFit={p.imageFit}
+                  confidential={p.confidential}
+                  highlightStat={p.highlightStat}
+                  stage={p.stage}
+                  variant="light"
+                />
+                <div class="flex items-center justify-between gap-2 font-tech-mono text-[11px]">
+                  {p.stage && (
+                    <span class="px-2 py-0.5 rounded font-semibold" style="background:var(--med-accent-soft); color:var(--theme-accent);">
+                      {p.stage}
+                    </span>
+                  )}
+                  {p.period && <span style="color:var(--med-muted);">{p.period}</span>}
+                </div>
+                <h3 class="font-display-sans text-base font-extrabold leading-snug">{p.title}</h3>
+                <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--med-muted);">{p.summary}</p>
+                {p.impact && <p class="text-xs font-semibold pt-1">★ {p.impact}</p>}
+              </div>
+              {p.tags.length > 0 && (
+                <div class="flex flex-wrap gap-1.5 pt-3" style="border-top:1px solid var(--med-border);">
+                  {p.tags.map((t) => (
+                    <span class="px-2 py-0.5 rounded font-tech-mono text-[11px]" style="background:var(--med-surface-2); color:var(--med-muted);">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 7. RULE-SEPARATED COMPETENCIES TABLE (matching yeabsramekdim.com) -->
+    {data.competencies.length > 0 && (
+      <section id="skills" class="space-y-5">
+        <div class="space-y-1.5">
+          <div class="font-tech-mono text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
+            Core Capabilities
+          </div>
+          <h2 class="font-display-sans text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Clinical, Communication &amp; Language Skills
+          </h2>
+        </div>
+
+        <div class="med-card rounded-2xl divide-y" style="border-color:var(--med-border);">
+          {data.competencies.map((c) => (
+            <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline" style="border-color:var(--med-border);">
+              <div class="md:col-span-4 font-display-sans text-sm font-extrabold" style="color:var(--theme-accent);">
+                {c.group}
+              </div>
+              <div class="md:col-span-8 flex flex-wrap gap-2">
+                {c.items.map((item) => (
+                  <span
+                    class="px-3 py-1 rounded-lg text-xs font-medium"
+                    style="background:var(--med-surface-2); border:1px solid var(--med-border);"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 8. EDUCATION, LICENSING & RESEARCH / PUBLICATIONS -->
+    <section id="education" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {data.education.length > 0 && (
+        <div class="med-card rounded-2xl p-6 space-y-4">
+          <div class="font-tech-mono text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
+            Academic &amp; Licensing
+          </div>
+          <h2 class="font-display-sans text-xl font-extrabold">Education &amp; Credentials</h2>
+          <div class="space-y-4">
+            {data.education.map((ed) => (
+              <div class="pb-3.5 last:pb-0 space-y-1" style="border-bottom:1px solid var(--med-border);">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-bold">{ed.degree}</h3>
+                  <span class="font-tech-mono text-xs" style="color:var(--theme-accent);">{ed.period}</span>
+                </div>
+                <div class="text-xs sm:text-sm" style="color:var(--med-muted);">
+                  {ed.institution}{ed.gpa ? ` · GPA ${ed.gpa}` : ''}
+                </div>
+                {ed.focus && <div class="text-xs font-medium" style="color:var(--med-muted);">{ed.focus}</div>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="med-card rounded-2xl p-6 space-y-4 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="font-tech-mono text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
+            Research &amp; Professional Affiliations
+          </div>
+          <h2 class="font-display-sans text-xl font-extrabold">
+            {data.publications.length > 0 ? 'Publications & Research' : 'Research Interests & Memberships'}
+          </h2>
+          {data.publications.length > 0 ? (
+            <div class="space-y-3.5">
+              {data.publications.map((pub) => (
+                <div class="p-3.5 rounded-xl space-y-1" style="background:var(--med-surface-2); border-left:3px solid var(--theme-accent);">
+                  <div class="font-tech-mono text-[11px] font-semibold" style="color:var(--theme-accent);">
+                    {pub.type} · {pub.venue} ({pub.year})
+                  </div>
+                  <div class="text-sm font-bold">{pub.title}</div>
+                  {pub.summary && <p class="text-xs" style="color:var(--med-muted);">{pub.summary}</p>}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div class="space-y-3 text-xs sm:text-sm leading-relaxed" style="color:var(--med-muted);">
+              <p>
+                Currently pursuing graduate research training in the <strong style="color:var(--med-text);">International Master's Program in Medicine at Taipei Medical University</strong>, with focus areas in clinical nutrition, evidence-based preventive medicine, and scalable healthcare innovation.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-3 py-1 rounded-lg font-tech-mono text-xs" style="background:var(--med-accent-soft); color:var(--theme-accent);">Ethiopian Medical Association (EMA)</span>
+                <span class="px-3 py-1 rounded-lg font-tech-mono text-xs" style="background:var(--med-surface-2);">Clinical Nutrition</span>
+                <span class="px-3 py-1 rounded-lg font-tech-mono text-xs" style="background:var(--med-surface-2);">Healthcare Innovation</span>
+              </div>
+            </div>
+          )}
+        </div>
+        <p class="text-xs pt-4" style="border-top:1px solid var(--med-border); color:var(--med-muted);">
+          Academic &amp; clinical faculty references available upon request.
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. HIGH-CONTRAST CLINICAL CONTACT BANNER -->
+    <footer
+      id="contact"
+      class="rounded-3xl p-7 sm:p-10 space-y-5"
+      style="background:var(--med-banner-bg); color:var(--med-banner-text);"
+    >
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <div class="font-tech-mono text-xs uppercase tracking-widest font-semibold" style="color:var(--theme-accent);">
+            Contact &amp; Collaboration
+          </div>
+          <h2 class="font-display-sans text-2xl sm:text-3xl font-extrabold tracking-tight">
+            {data.contact.heading}
+          </h2>
+          {data.contact.note && (
+            <p class="text-sm leading-relaxed" style="color:var(--med-banner-muted);">
+              {data.contact.note}
+            </p>
+          )}
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-3 shrink-0">
+          {linkedinLink && (
+            <a
+              href={linkedinLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3 rounded-full text-xs sm:text-sm font-bold text-slate-950 bg-white hover:opacity-90"
+            >
+              Connect on {linkedinLink.label}
+            </a>
+          )}
+          <button
+            type="button"
+            data-copy-email={data.contact.email}
+            class="px-5 py-3 rounded-full text-xs sm:text-sm font-semibold text-white cursor-pointer hover:opacity-85"
+            style="border:1.5px solid rgba(255,255,255,0.4);"
+          >
+            Copy Email ({data.contact.email})
+          </button>
+        </div>
+      </div>
+
+      <ContactForm endpoint={data.contact.formEndpoint} dark={true} />
+
+      <div class="pt-5 text-xs flex flex-wrap items-center justify-between gap-2" style="border-top:1px solid rgba(255,255,255,0.14); color:var(--med-banner-muted);">
+        <span>© {new Date().getFullYear()} {data.profile.name}</span>
+        <span>Medical Pack · Built with Portfolio Studio</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Interactive Light/Dark Toggle, Scroll-Spy, Exclusive Pathway Stepper & Anatomical SVG Wiring -->
+  <script is:inline>
+    (() => {
+      const root = document.querySelector('[data-medical-root]');
+      if (!root) return;
+
+      // 1. Light / Dark mode toggle
+      const modeBtns = root.querySelectorAll('[data-med-mode]');
+      const applyMode = (isDark) => {
+        if (isDark) {
+          root.setAttribute('data-dark', '');
+        } else {
+          root.removeAttribute('data-dark');
+        }
+        const accent = isDark
+          ? root.getAttribute('data-dark-accent')
+          : root.getAttribute('data-light-accent');
+        if (accent) {
+          root.style.setProperty('--theme-accent', accent);
+        }
+        modeBtns.forEach((btn) => {
+          const active = (btn.getAttribute('data-med-mode') === 'dark') === isDark;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.style.background = active ? 'var(--theme-accent)' : 'transparent';
+          btn.style.color = active ? 'var(--med-on-accent)' : 'var(--med-muted)';
+        });
+      };
+
+      const savedMode = localStorage.getItem('med-clinical-mode');
+      applyMode(savedMode ? savedMode === 'dark' : root.hasAttribute('data-dark'));
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextDark = btn.getAttribute('data-med-mode') === 'dark';
+          localStorage.setItem('med-clinical-mode', nextDark ? 'dark' : 'light');
+          applyMode(nextDark);
+        });
+      });
+
+      // 2. Exclusive Inline Expandable Pathway Cards + Bidirectional Stepper Sync
+      const phaseCards = root.querySelectorAll('[data-phase-card]');
+      const stepperBtns = root.querySelectorAll('[data-stepper-phase]');
+
+      const setOpenPhase = (targetId, allowCollapseAll = false) => {
+        let alreadyOpen = false;
+        phaseCards.forEach((card) => {
+          if (card.getAttribute('data-phase-card') === targetId && card.getAttribute('data-expanded') === 'true') {
+            alreadyOpen = true;
+          }
+        });
+        const nextOpenId = allowCollapseAll && alreadyOpen ? null : targetId;
+
+        phaseCards.forEach((card) => {
+          const id = card.getAttribute('data-phase-card');
+          const open = id === nextOpenId;
+          card.setAttribute('data-expanded', String(open));
+          const toggle = card.querySelector('[data-phase-toggle]');
+          const panel = card.querySelector('[data-phase-panel]');
+          const chevron = card.querySelector('[data-phase-chevron]');
+          if (toggle) toggle.setAttribute('aria-expanded', String(open));
+          if (panel) panel.classList.toggle('hidden', !open);
+          if (chevron) chevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        stepperBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-stepper-phase') === nextOpenId;
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      };
+
+      root.querySelectorAll('[data-phase-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setOpenPhase(btn.getAttribute('data-phase-toggle'), true);
+        });
+      });
+
+      stepperBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-stepper-phase');
+          setOpenPhase(id, false);
+          const card = document.getElementById(`phase-${id}`);
+          card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // 3. Interactive Anatomical Systems SVG Explorer + Cross-Linking to Pathway
+      const topicBtns = root.querySelectorAll('[data-map-topic-btn]');
+      const organGroups = root.querySelectorAll('[data-organ-region]');
+      const detailPanels = root.querySelectorAll('[data-map-detail]');
+
+      const selectTopicById = (topicId) => {
+        let activeRegion = null;
+        topicBtns.forEach((btn) => {
+          const match = btn.getAttribute('data-map-topic-btn') === topicId;
+          btn.setAttribute('aria-pressed', String(match));
+          if (match) activeRegion = btn.getAttribute('data-region');
+        });
+        detailPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.getAttribute('data-map-detail') !== topicId);
+        });
+        organGroups.forEach((group) => {
+          group.setAttribute('data-active', String(group.getAttribute('data-organ-region') === activeRegion));
+        });
+      };
+
+      topicBtns.forEach((btn) => {
+        btn.addEventListener('click', () => selectTopicById(btn.getAttribute('data-map-topic-btn')));
+      });
+
+      organGroups.forEach((group) => {
+        group.addEventListener('click', () => {
+          const region = group.getAttribute('data-organ-region');
+          const matchingBtn = root.querySelector(`[data-map-topic-btn][data-region="${region}"]`);
+          if (matchingBtn) selectTopicById(matchingBtn.getAttribute('data-map-topic-btn'));
+        });
+      });
+
+      root.querySelectorAll('[data-jump-phase]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const phaseId = btn.getAttribute('data-jump-phase');
+          setOpenPhase(phaseId, false);
+          const card = document.getElementById(`phase-${phaseId}`);
+          card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // 4. Full-Coverage Scroll-Spy for Sticky Header Pills
+      const navLinks = root.querySelectorAll('[data-med-nav]');
+      const observedSections = Array.from(navLinks)
+        .map((link) => document.getElementById(link.getAttribute('data-med-nav')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && observedSections.length > 0) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const activeId = entry.target.id;
+              navLinks.forEach((l) => {
+                l.setAttribute('data-active', String(l.getAttribute('data-med-nav') === activeId));
+              });
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px', threshold: 0 },
+        );
+        observedSections.forEach((sec) => io.observe(sec));
+      }
+    })();
+  </script>
+</div>
