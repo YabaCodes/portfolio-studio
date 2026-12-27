@@ -43,3 +43,21 @@ export function logBlocks(sectionOrder: string[], profile: PortfolioProfile): Lo
   }
   return blocks;
 }
+
+/** Readable text for a contact link: the address without its scheme, `www.` or trailing slash. */
+export function linkText(url: string): string {
+  return url
+    .replace(/^(?:https?:\/\/|mailto:|tel:)/i, '')
+    .replace(/^www\./i, '')
+    .replace(/\/$/, '');
+}
+
+/**
+ * Font size, in dial units, for a metric value drawn inside a dial. The dial
+ * leaves about 76 units of width; short values use the full 26, longer ones
+ * shrink to fit, and nothing goes below 11.
+ */
+export function dialValueSize(value: string): number {
+  const fit = Math.floor((76 / (0.6 * Math.max(value.length, 1))) * 10) / 10;
+  return Math.max(11, Math.min(26, fit));
+}

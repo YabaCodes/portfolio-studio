@@ -1,11 +1,97 @@
 ---
 import type { PortfolioProfile } from '../schema/profile.schema';
+import { buildIdentityCard } from '../packs/aviation/lib/identityCard';
+import { getHeadings, type AviationPreset } from '../packs/aviation/lib/headings';
+import IdentityCard from '../packs/aviation/IdentityCard.astro';
+import CareerLog from '../packs/aviation/CareerLog.astro';
 
 interface Props {
   data: PortfolioProfile;
 }
 
 const { data } = Astro.props;
+
+// Every aviation page has the same shape: one opening scene picked by the
+// preset, then the shared career log. `theme.mode` is ignored on purpose: each
+// scene is one visual world that moves from dark to daylight.
+const preset = data.theme.preset as AviationPreset;
+const headings = getHeadings(preset);
+const card = buildIdentityCard(data);
+const accent = data.theme.accentColor || '#FFB23E';
+const availability = data.profile.availability;
+const sampleLabel = availability?.show && availability.label ? availability.label : undefined;
 ---
 
-<div data-aviation-root>{data.profile.name}</div>
+<div data-theme-root data-aviation-root style={`--theme-accent: ${accent}`}>
+  <header data-aviation-print-header class="av-print-header">
+    <p class="av-print-name">{data.profile.name}</p>
+    <p>{data.profile.role}</p>
+    <p>{data.profile.location} · {data.contact.email}</p>
+  </header>
+
+  <div class="av-card-stand">
+    <IdentityCard card={card} headings={headings} sampleLabel={sampleLabel} />
+  </div>
+
+  <CareerLog data={data} headings={headings} />
+</div>
+
+<style is:global>
+  [data-aviation-root] {
+    --night: #070b1a;
+    --sky: #2c6fe6;
+    --navy: #16224d;
+    --paper: #f4f6fb;
+    --ink: #0d1530;
+    --muted: #5a6482;
+    /* --sky darkened a touch so 12px labels on paper stay readable. */
+    --sky-ink: #1d58c9;
+    --av-display: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+    --av-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Archivo', Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-aviation-root] .av-mono {
+    font-family: var(--av-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  [data-aviation-root] .av-card-stand {
+    background: var(--night);
+    padding: 48px max(16px, 6vw);
+  }
+  [data-aviation-root] .av-card-stand > * {
+    max-width: 430px;
+  }
+  [data-aviation-root] .av-print-header {
+    display: none;
+  }
+
+  @media print {
+    [data-aviation-root] {
+      background: #fff;
+    }
+    [data-aviation-root] .av-card-stand {
+      display: none;
+    }
+    [data-aviation-root] .av-print-header {
+      display: block;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    [data-aviation-root] .av-print-name {
+      font-family: var(--av-display);
+      font-stretch: 118%;
+      font-weight: 800;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+  }
+</style>

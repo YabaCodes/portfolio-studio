@@ -1,0 +1,76 @@
+---
+import { dialValueSize } from './lib/careerLog';
+
+interface Props {
+  value: string;
+  label: string;
+  tone: 'sky' | 'accent';
+}
+
+const { value, label, tone } = Astro.props;
+
+// 24 ticks, one every 15 degrees, with a longer one at each quarter. The dial
+// carries no fill: these numbers have no scale to be proportional to.
+const ticks = Array.from({ length: 24 }, (_, index) => index * 15);
+const size = dialValueSize(value);
+const squeeze = size * 0.6 * value.length > 76;
+---
+
+<div class="dial" data-tone={tone}>
+  <svg viewBox="0 0 120 120" role="img" aria-label={value}>
+    <circle class="ring" cx="60" cy="60" r="56"></circle>
+    {ticks.map((deg) => (
+      <line class="tick" x1="60" y1="8" x2="60" y2={deg % 90 === 0 ? 16 : 13} transform={`rotate(${deg} 60 60)`} />
+    ))}
+    <text
+      class="value"
+      x="60"
+      y="60"
+      text-anchor="middle"
+      dominant-baseline="central"
+      font-size={size}
+      textLength={squeeze ? 76 : undefined}
+      lengthAdjust={squeeze ? 'spacingAndGlyphs' : undefined}>{value}</text>
+  </svg>
+  <p>{label}</p>
+</div>
+
+<style>
+  .dial {
+    text-align: center;
+    min-width: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    margin: 0 auto;
+  }
+  .ring {
+    fill: none;
+    stroke: #c9d2e6;
+    stroke-width: 1.5;
+  }
+  .tick {
+    stroke: var(--sky);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .dial[data-tone='accent'] .tick {
+    stroke: var(--theme-accent);
+  }
+  .value {
+    font-family: var(--av-display);
+    font-stretch: 112%;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    fill: var(--ink);
+  }
+  p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -23,7 +23,8 @@
     "new-client": "node scripts/new-client.mjs",
     "validate": "node scripts/validate-client.mjs",
     "export-client": "node scripts/export-client.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:aviation": "node scripts/check-aviation-build.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.6",

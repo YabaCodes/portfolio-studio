@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildWaypoints, logBlocks, splitMetrics } from '../../src/packs/aviation/lib/careerLog';
+import { buildWaypoints, dialValueSize, linkText, logBlocks, splitMetrics } from '../../src/packs/aviation/lib/careerLog';
 import { getHeadings } from '../../src/packs/aviation/lib/headings';
 
 describe('buildWaypoints', () => {
@@ -40,5 +40,35 @@ describe('getHeadings', () => {
     expect(h.eyebrow.experience).toBe('Route flown');
     expect(h.title.contact).toBe('Get in touch');
     expect(h.cardTitle).toBe('Boarding pass');
+  });
+});
+
+describe('linkText', () => {
+  it('shows a web address without its scheme, www or trailing slash', () => {
+    expect(linkText('https://www.linkedin.com/in/sample-profile/')).toBe('linkedin.com/in/sample-profile');
+    expect(linkText('http://example.com')).toBe('example.com');
+  });
+  it('shows the address or number of mailto and tel links', () => {
+    expect(linkText('mailto:liya@example.com')).toBe('liya@example.com');
+    expect(linkText('tel:+251900000000')).toBe('+251900000000');
+  });
+  it('leaves anything else as written', () => {
+    expect(linkText('/cv.pdf')).toBe('/cv.pdf');
+  });
+});
+
+describe('dialValueSize', () => {
+  const widthAt = (value: string) => dialValueSize(value) * 0.6 * value.length;
+  it('sets short values at full size', () => {
+    expect(dialValueSize('2')).toBe(26);
+    expect(dialValueSize('38')).toBe(26);
+  });
+  it('shrinks longer values to stay inside the dial', () => {
+    expect(dialValueSize('4,200 h')).toBeLessThan(26);
+    expect(widthAt('4,200 h')).toBeLessThanOrEqual(76);
+    expect(widthAt('2 Countries')).toBeLessThanOrEqual(76);
+  });
+  it('never drops below a readable size', () => {
+    expect(dialValueSize('a very long metric value')).toBe(11);
   });
 });
