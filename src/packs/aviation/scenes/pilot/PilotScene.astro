@@ -61,7 +61,7 @@ const size = headlineSize(headline);
         <span class="av-mono">Cruise, flight level 350</span>
         <h2 class:list={['headline', size]}>{headline}</h2>
       </div>
-      {line && <p class="arrive-line">{line}</p>}
+      {line && <p class="arrive-line" data-el="line">{line}</p>}
     </div>
 
     <div class="hint av-mono" data-el="hint" aria-hidden="true">Scroll to depart ↓</div>
@@ -138,6 +138,7 @@ const size = headlineSize(headline);
     const phase = part('phase');
     const groundSpeed = part('gs');
     const altitude = part('alt');
+    const line = part('line');
     const demoBar = document.querySelector<HTMLElement>('[data-demo-topbar]');
 
     // Demo pages pin a bar above the theme. The stage sticks just below it,
@@ -149,6 +150,9 @@ const size = headlineSize(headline);
         track.style.setProperty('--av-pin-top', `${sticky ? Math.round(demoBar.getBoundingClientRect().height) : 0}px`);
       }
       pinTop = parseFloat(getComputedStyle(stage!).top) || 0;
+      // A long summary is cut short inside the scene. When that happens the
+      // full paragraph is shown as plain text under the scene instead.
+      track.classList.toggle('is-clipped', Boolean(line && line.scrollHeight > line.clientHeight + 1));
     }
 
     function apply(f: PilotFrame) {
@@ -474,8 +478,15 @@ const size = headlineSize(headline);
     font-size: 18px;
     overflow-wrap: anywhere;
   }
-  .track.is-live + .lead {
+  .track.is-live + .lead,
+  .track.is-live.is-clipped + .lead .headline {
     display: none;
+  }
+  .track.is-live.is-clipped + .lead {
+    display: block;
+  }
+  .track.is-live.is-clipped + .lead p {
+    margin-top: 0;
   }
 
   @media print {
@@ -484,9 +495,13 @@ const size = headlineSize(headline);
       display: none;
     }
     .lead,
-    .track.is-live + .lead {
+    .track.is-live + .lead,
+    .track.is-live.is-clipped + .lead .headline {
       display: block;
       padding: 0 0 24px;
+    }
+    .track.is-live.is-clipped + .lead p {
+      margin-top: 14px;
     }
   }
 </style>
