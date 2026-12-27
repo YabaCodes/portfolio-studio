@@ -21,7 +21,7 @@ const EXPECTATIONS = {
       'data-aviation-scene="pilot"', 'data-stage', 'At gate', 'Calm hands, clear calls, on time.',
       'data-el="arrive" aria-hidden="true"',
     ],
-    mustNot: ['Ten years in the air', 'JETFO', 'TURBO', 'LEG 01', 'Parts order', '<form', 'undefined', 'NaN'],
+    mustNot: ['Ten years in the air', 'JETFO', 'TURBO', 'LEG 01', 'TASK 01', 'Parts order', 'Task card', '<form', 'undefined', 'NaN'],
   },
   '_demo-supply': {
     must: [
@@ -31,7 +31,15 @@ const EXPECTATIONS = {
       'data-aviation-scene="supply"', 'data-stage', 'data-globe', 'data-home="ADDIS ABABA"',
       'Part required', 'Keeping aircraft parts moving.', 'data-el="arrive" aria-hidden="true"',
     ],
-    mustNot: ['WPT 01', 'Boarding pass', '<form', 'undefined', 'NaN'],
+    mustNot: ['WPT 01', 'TASK 01', 'Boarding pass', 'Task card', '<form', 'undefined', 'NaN'],
+  },
+  '_demo-technician': {
+    must: [
+      'data-aviation-root', 'data-aviation-card', 'data-aviation-log', 'data-aviation-print-header',
+      'Dawit Alemu', 'Task card', 'Apprentice Technician, 2016', 'Licensed Aircraft Engineer, 2021',
+      'TASK 01', 'TASK 03', 'Work orders', 'Duty contact', 'dawit@example.com',
+    ],
+    mustNot: ['WPT 01', 'LEG 01', 'Boarding pass', 'Parts order', '<form', 'undefined', 'NaN'],
   },
 };
 

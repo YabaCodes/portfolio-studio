@@ -11,6 +11,7 @@ export const ThemePresetSchema = z.enum([
   'medical-clinical',
   'aviation-pilot',
   'aviation-supply',
+  'aviation-hangar',
 ]);
 
 export const ThemePaletteSchema = z.enum([

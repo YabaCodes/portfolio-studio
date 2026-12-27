@@ -51,6 +51,33 @@ describe('getHeadings', () => {
     expect(h.cardTitle).toBe('Parts order');
     expect(h.legPrefix).toBe('LEG');
   });
+  it('returns technician wording', () => {
+    const h = getHeadings('aviation-hangar');
+    expect(h.eyebrow.experience).toBe('Work orders');
+    expect(h.cardTitle).toBe('Task card');
+    expect(h.legPrefix).toBe('TASK');
+  });
+  it('gives every technician block an eyebrow and a title', () => {
+    const h = getHeadings('aviation-hangar');
+    expect(h.eyebrow).toEqual({
+      metrics: 'Tech log',
+      experience: 'Work orders',
+      projects: 'Major checks',
+      competencies: 'Authorisations',
+      education: 'Training record',
+      contact: 'Duty contact',
+    });
+    expect(h.title).toEqual({
+      metrics: 'The numbers that matter first',
+      experience: 'Experience, one task card at a time',
+      projects: 'Selected work',
+      competencies: 'Licences and type ratings',
+      education: 'Education and training',
+      contact: 'Get in touch',
+    });
+    expect(h.cardFrom).toBe('Started as');
+    expect(h.cardTo).toBe('Now');
+  });
   it('gives every supply block an eyebrow and a title', () => {
     const h = getHeadings('aviation-supply');
     expect(h.eyebrow).toEqual({

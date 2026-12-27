@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "aviation-hangar",
+    "mode": "light",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "experience",
+      "competencies",
+      "education",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Dawit Alemu, Licensed Aircraft Engineer, B1 (sample profile)",
+    "description": "Sample aircraft technician portfolio: a made-up licensed engineer, shown as a hangar check from lights-on to release to service and a maintenance-worded career record.",
+    "domain": "",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Dawit Alemu",
+    "monogram": "DA",
+    "role": "Licensed Aircraft Engineer, B1",
+    "tagline": "Every aircraft leaves airworthy.",
+    "location": "Addis Ababa",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Sample profile",
+      "tone": "amber"
+    },
+    "summary": [
+      "Ten years in the hangar, six of them signing aircraft back into service.",
+      "Certifying staff on narrow-body heavy checks, with a background in line maintenance and engine inspection."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "6",
+      "label": "Years licensed",
+      "sublabel": "Since 2021"
+    },
+    {
+      "value": "3",
+      "label": "Aircraft types",
+      "sublabel": "Two jets, one turboprop"
+    },
+    {
+      "value": "14",
+      "label": "Heavy checks led",
+      "sublabel": "Signed back into service"
+    },
+    {
+      "value": "6",
+      "label": "Technicians on shift",
+      "sublabel": "Base maintenance"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Licensed Aircraft Engineer",
+      "organization": "Entoto Aero Maintenance (sample company)",
+      "location": "Addis Ababa",
+      "period": "2021 – Present",
+      "summary": "Certifying staff on narrow-body heavy checks in base maintenance.",
+      "highlights": [
+        "Leads a six-person shift.",
+        "Has signed 14 aircraft back into service after heavy checks."
+      ],
+      "tags": [
+        "Base maintenance",
+        "Release to service",
+        "Shift leadership"
+      ]
+    },
+    {
+      "role": "Aircraft Technician",
+      "organization": "Blue Nile Line Services (sample company)",
+      "location": "Addis Ababa",
+      "period": "2018 – 2021",
+      "summary": "Turnaround and overnight checks, defect rectification and engine borescope inspections in line maintenance.",
+      "highlights": [],
+      "tags": [
+        "Line maintenance",
+        "Defect rectification",
+        "Borescope inspection"
+      ]
+    },
+    {
+      "role": "Apprentice Technician",
+      "organization": "Entoto Aero Maintenance (sample company)",
+      "location": "Addis Ababa",
+      "period": "2016 – 2018",
+      "summary": "Structured apprenticeship across airframe, engines and avionics workshops.",
+      "highlights": [],
+      "tags": [
+        "Airframe",
+        "Engines",
+        "Avionics"
+      ]
+    }
+  ],
+  "projects": [],
+  "competencies": [
+    {
+      "group": "Licences and ratings",
+      "items": [
+        "B1 maintenance licence",
+        "Boeing 737 type rating",
+        "Dash 8-400 type rating"
+      ]
+    },
+    {
+      "group": "Inspection and safety",
+      "items": [
+        "Borescope inspection",
+        "Engine ground runs",
+        "Human factors"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Certificate in Aircraft Maintenance Engineering",
+      "institution": "Highland Aviation Technical School (sample school)",
+      "period": "2014 – 2016",
+      "gpa": null,
+      "focus": "Airframe, powerplant and avionics fundamentals.",
+      "coursework": []
+    }
+  ],
+  "contact": {
+    "heading": "Get in touch",
+    "note": "Sample profile. Dawit Alemu is made up, and every figure on this page is invented.",
+    "email": "dawit@example.com",
+    "calendarUrl": null,
+    "formEndpoint": null,
+    "links": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://example.com/in/sample-profile"
+      },
+      {
+        "platform": "phone",
+        "label": "Phone",
+        "url": "https://example.com/call"
+      }
+    ]
+  }
+}
