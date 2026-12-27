@@ -76,7 +76,7 @@ const size = headlineSize(headline);
 </div>
 
 <script>
-  import { pilotFrame, scrollProgress, type PilotFrame } from '../../lib/sceneMath';
+  import { canPlayScene, isLineClipped, pilotFrame, scrollProgress, type PilotFrame } from '../../lib/sceneMath';
 
   const pad = (value: number, length: number) => String(Math.round(value)).padStart(length, '0');
 
@@ -111,10 +111,6 @@ const size = headlineSize(headline);
 
     const stars = part<HTMLCanvasElement>('stars');
     if (stars) drawStars(stars);
-
-    // Reduced motion keeps the static gate frame: nothing is pinned or animated.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    track.classList.add('is-live');
 
     const el = {
       dawn: style('dawn'),
@@ -152,7 +148,10 @@ const size = headlineSize(headline);
       pinTop = parseFloat(getComputedStyle(stage!).top) || 0;
       // A long summary is cut short inside the scene. When that happens the
       // full paragraph is shown as plain text under the scene instead.
-      track.classList.toggle('is-clipped', Boolean(line && line.scrollHeight > line.clientHeight + 1));
+      track.classList.toggle(
+        'is-clipped',
+        Boolean(line && isLineClipped(line.scrollHeight, line.clientHeight, line.offsetTop + line.offsetHeight, stage!.clientHeight)),
+      );
     }
 
     function apply(f: PilotFrame) {
@@ -196,9 +195,22 @@ const size = headlineSize(headline);
       set(el.arrive, 'transform', `translate3d(0, ${(1 - f.arrive) * 24}px, 0)`);
     }
 
+    /** Back to the static gate frame: drop everything `apply` wrote. */
+    function reset() {
+      for (const target of Object.values(el)) {
+        for (const property of ['transform', 'opacity', 'visibility']) target?.removeProperty(property);
+      }
+      setText(groundSpeed, '000');
+      setText(altitude, '00000');
+      setText(phase, 'At gate');
+      track.classList.remove('is-clipped');
+    }
+
+    let live = false;
     let queued = false;
     function tick() {
       queued = false;
+      if (!live) return;
       const p = scrollProgress(track.getBoundingClientRect().top, pinTop, track.offsetHeight, stage!.offsetHeight);
       apply(pilotFrame(p, stage!.offsetHeight, stage!.offsetWidth > 800));
     }
@@ -208,13 +220,29 @@ const size = headlineSize(headline);
       requestAnimationFrame(tick);
     }
 
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', () => {
-      measure();
-      ask();
-    });
-    measure();
-    tick();
+    // The scene plays only when motion is welcome and the screen is tall
+    // enough. Reduced motion, or a phone turned on its side, keeps (or returns
+    // to) the static gate frame, where nothing is pinned or animated.
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function sync() {
+      const play = canPlayScene(reducedMotion.matches, window.innerHeight);
+      if (play !== live) {
+        live = play;
+        track.classList.toggle('is-live', live);
+        if (!live) reset();
+      }
+      if (live) {
+        measure();
+        tick();
+      }
+    }
+
+    addEventListener('scroll', () => live && ask(), { passive: true });
+    addEventListener('resize', sync);
+    reducedMotion.addEventListener('change', sync);
+    // Text is measured again once the web fonts arrive, as they change its size.
+    document.fonts?.ready.then(sync);
+    sync();
   }
 
   document.querySelectorAll<HTMLElement>('[data-aviation-scene="pilot"]').forEach(initPilotScene);
@@ -372,9 +400,33 @@ const size = headlineSize(headline);
     gap: 22px;
     font-variant-numeric: tabular-nums;
   }
+  .hud span {
+    white-space: nowrap;
+  }
   .hud b {
     font-weight: 500;
-    color: var(--theme-accent);
+    color: var(--accent-readout);
+  }
+  /* Narrow phones: tighten the readouts so they stay on one line. */
+  @media (max-width: 380px) {
+    .hud {
+      gap: 10px;
+      padding-inline: 12px;
+      letter-spacing: 0.06em;
+    }
+    .read {
+      gap: 12px;
+    }
+  }
+  @media (max-width: 340px) {
+    .hud {
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .read {
+      gap: 10px;
+    }
   }
 
   .pass {
@@ -421,6 +473,13 @@ const size = headlineSize(headline);
     -webkit-line-clamp: 7;
     line-clamp: 7;
     overflow: hidden;
+  }
+  /* Short stages have room for fewer lines above the bottom edge. */
+  @media (max-height: 560px) {
+    .arrive-line {
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
+    }
   }
   .headline {
     font-family: var(--av-display);
@@ -499,6 +558,11 @@ const size = headlineSize(headline);
     .track.is-live.is-clipped + .lead .headline {
       display: block;
       padding: 0 0 24px;
+      background: none;
+    }
+    .lead .headline {
+      font-size: 26px;
+      max-width: none;
     }
     .track.is-live.is-clipped + .lead p {
       margin-top: 14px;

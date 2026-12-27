@@ -53,11 +53,29 @@ export function linkText(url: string): string {
 }
 
 /**
- * Font size, in dial units, for a metric value drawn inside a dial. The dial
- * leaves about 76 units of width; short values use the full 26, longer ones
- * shrink to fit, and nothing goes below 11.
+ * Estimated width of a metric value in ems, for the dial's display face
+ * (Archivo 800 at 112% width): digits and letters are wide, punctuation and
+ * spaces narrow, and a percent sign wider than a digit.
+ */
+export function dialValueWidth(value: string): number {
+  let ems = 0;
+  for (const char of value) {
+    if (" ,.:;'".includes(char)) ems += 0.32;
+    else if ('%MWmw'.includes(char)) ems += 1;
+    else ems += 0.7;
+  }
+  return ems;
+}
+
+/** Width in dial units that a value may take: it has to clear the quarter ticks. */
+export const DIAL_VALUE_ROOM = 76;
+
+/**
+ * Font size, in dial units, for a metric value drawn inside a dial. Short
+ * values use the full 26, longer ones shrink to fit the room between the
+ * ticks, and nothing goes below 11.
  */
 export function dialValueSize(value: string): number {
-  const fit = Math.floor((76 / (0.6 * Math.max(value.length, 1))) * 10) / 10;
+  const fit = Math.floor((DIAL_VALUE_ROOM / Math.max(dialValueWidth(value), 0.32)) * 10) / 10;
   return Math.max(11, Math.min(26, fit));
 }

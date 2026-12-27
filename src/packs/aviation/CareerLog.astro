@@ -344,7 +344,7 @@ const joined = (parts: (string | null | undefined)[]) => parts.filter(Boolean).j
   }
   .contact .eyebrow,
   .contact .reach span {
-    color: var(--theme-accent);
+    color: var(--accent-text);
   }
   .contact h2 {
     color: #fff;
@@ -377,13 +377,47 @@ const joined = (parts: (string | null | undefined)[]) => parts.filter(Boolean).j
       background: none;
       padding: 0;
     }
-    .wrap {
-      gap: 28px;
+    /* Grid rows do not split across pages, so the log prints as plain blocks. */
+    .wrap,
+    .route,
+    .entries,
+    .groups {
+      display: block;
     }
-    section,
+    .wrap > section + section {
+      margin-top: 26px;
+    }
+    .route > li + li,
+    .entries > li + li {
+      margin-top: 16px;
+    }
+    .groups > div + div {
+      margin-top: 14px;
+    }
+    h2 {
+      font-size: 24px;
+    }
+    h3 {
+      font-size: 17px;
+    }
+    .dials {
+      max-width: 520px;
+    }
+    /* Keep each entry whole and each heading with what follows it, but let
+       sections flow on from one another so no page is left half empty. (The
+       site-wide print rules keep whole sections together, which suits the
+       shorter themes.) */
+    section {
+      break-inside: auto;
+    }
     .route > li,
-    .entries > li {
+    .entries > li,
+    .contact {
       break-inside: avoid;
+    }
+    h2,
+    h3 {
+      break-after: avoid;
     }
     .route > li::before {
       background: #fff;

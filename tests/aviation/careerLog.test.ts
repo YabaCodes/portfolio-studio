@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildWaypoints, dialValueSize, linkText, logBlocks, splitMetrics } from '../../src/packs/aviation/lib/careerLog';
+import { buildWaypoints, dialValueSize, dialValueWidth, linkText, logBlocks, splitMetrics } from '../../src/packs/aviation/lib/careerLog';
 import { getHeadings } from '../../src/packs/aviation/lib/headings';
 
 describe('buildWaypoints', () => {
@@ -58,17 +58,30 @@ describe('linkText', () => {
 });
 
 describe('dialValueSize', () => {
-  const widthAt = (value: string) => dialValueSize(value) * 0.6 * value.length;
+  // The dial leaves about 76 units between its quarter ticks.
+  const widthAt = (value: string) => dialValueSize(value) * dialValueWidth(value);
   it('sets short values at full size', () => {
     expect(dialValueSize('2')).toBe(26);
     expect(dialValueSize('38')).toBe(26);
   });
   it('shrinks longer values to stay inside the dial', () => {
     expect(dialValueSize('4,200 h')).toBeLessThan(26);
-    expect(widthAt('4,200 h')).toBeLessThanOrEqual(76);
-    expect(widthAt('2 Countries')).toBeLessThanOrEqual(76);
+    for (const value of ['4,200 h', '99.2%', '100%', '12,400', '$1.2M']) {
+      expect(widthAt(value)).toBeLessThanOrEqual(76);
+    }
   });
-  it('never drops below a readable size', () => {
+  it('never drops below a readable size, where the dial squeezes the value instead', () => {
     expect(dialValueSize('a very long metric value')).toBe(11);
+    expect(dialValueSize('2 Countries')).toBe(11);
+  });
+});
+
+describe('dialValueWidth', () => {
+  it('counts wide digits and a wider percent sign', () => {
+    // Measured in Archivo 800 at 112% width: "100%" at size 26 is about 82 units wide.
+    expect(dialValueWidth('100%') * 26).toBeGreaterThan(78);
+  });
+  it('counts punctuation and spaces as narrow', () => {
+    expect(dialValueWidth('4,200')).toBeLessThan(dialValueWidth('42000'));
   });
 });

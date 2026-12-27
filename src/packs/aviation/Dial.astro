@@ -1,5 +1,5 @@
 ---
-import { dialValueSize } from './lib/careerLog';
+import { DIAL_VALUE_ROOM, dialValueSize, dialValueWidth } from './lib/careerLog';
 
 interface Props {
   value: string;
@@ -13,7 +13,8 @@ const { value, label, tone } = Astro.props;
 // carries no fill: these numbers have no scale to be proportional to.
 const ticks = Array.from({ length: 24 }, (_, index) => index * 15);
 const size = dialValueSize(value);
-const squeeze = size * 0.6 * value.length > 76;
+// At the smallest size a very long value still would not fit, so it is squeezed.
+const squeeze = size * dialValueWidth(value) > DIAL_VALUE_ROOM;
 ---
 
 <div class="dial" data-tone={tone}>
@@ -29,7 +30,7 @@ const squeeze = size * 0.6 * value.length > 76;
       text-anchor="middle"
       dominant-baseline="central"
       font-size={size}
-      textLength={squeeze ? 76 : undefined}
+      textLength={squeeze ? DIAL_VALUE_ROOM : undefined}
       lengthAdjust={squeeze ? 'spacingAndGlyphs' : undefined}>{value}</text>
   </svg>
   <p>{label}</p>

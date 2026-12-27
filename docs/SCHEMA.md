@@ -31,7 +31,8 @@ Set `theme.accentColor` to `null` to use the theme's built-in palette, or supply
 - The first four `metrics` are drawn as dials and any others are listed as a plain row. `experience` entries are numbered as waypoints, `WPT 01` being the oldest.
 - The scene closes on `profile.tagline` and the first paragraph of `profile.summary`.
 - `profile.availability.label` is printed on the pass's tear-off strip when `availability.show` is `true` (the sample profile uses it to say "Sample profile").
-- With reduced motion on, with JavaScript off, and in print, the scene does not play: the page shows the first frame (or a plain header in print) followed by the log.
+- **Not shown by aviation presets (v1):** `profile.summary` paragraphs after the first, `profile.nativeName`, `profile.avatarUrl`, `profile.resumeUrl`, `metrics[].sublabel`, `contact.heading`, project `image`, `highlightStat` and `confidential`, and the `about`, `testimonials`, `publications`, `trackRecord`, `workflow`, `interactiveMap`, `workingStandards` and `globalFootprint` blocks. Put anything a reader must see in the fields listed above.
+- On a screen under 480px tall (a phone on its side), with reduced motion on, with JavaScript off, and in print, the scene does not play: the page shows the first frame (or a plain header in print) followed by the log.
 
 ## Null-Safe Behavior & Optional Enhancements
 All themes automatically omit empty sections:

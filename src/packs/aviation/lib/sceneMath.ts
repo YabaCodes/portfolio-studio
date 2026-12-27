@@ -116,3 +116,20 @@ export function scrollProgress(trackTop: number, pinTop: number, trackHeight: nu
   const span = trackHeight - stageHeight;
   return span <= 0 ? 0 : clamp01((pinTop - trackTop) / span);
 }
+
+/** Shortest viewport, in pixels, on which a scene plays. Below it (a phone on its side) the text has no room above the artwork. */
+export const MIN_SCENE_HEIGHT = 480;
+
+/** Whether a scene should pin and play. Otherwise the page keeps its static first frame. */
+export function canPlayScene(reducedMotion: boolean, viewportHeight: number): boolean {
+  return !reducedMotion && viewportHeight >= MIN_SCENE_HEIGHT;
+}
+
+/**
+ * Whether a scene's closing line is cut short: either its line clamp dropped
+ * text, or it runs past the bottom of the stage. `lineBottom` is measured from
+ * the top of the stage.
+ */
+export function isLineClipped(scrollHeight: number, clientHeight: number, lineBottom: number, stageHeight: number): boolean {
+  return scrollHeight > clientHeight + 1 || lineBottom > stageHeight + 1;
+}

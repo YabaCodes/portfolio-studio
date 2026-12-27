@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clamp01, mapRange, phaseAt, pilotFrame, scrollProgress, smoothstep } from '../../src/packs/aviation/lib/sceneMath';
+import { canPlayScene, clamp01, isLineClipped, mapRange, phaseAt, pilotFrame, scrollProgress, smoothstep } from '../../src/packs/aviation/lib/sceneMath';
 
 describe('helpers', () => {
   it('clamps and maps', () => {
@@ -72,5 +72,32 @@ describe('scrollProgress', () => {
   });
   it('stays at the gate when the track is no taller than the stage', () => {
     expect(scrollProgress(-100, 0, 800, 800)).toBe(0);
+  });
+});
+
+describe('canPlayScene', () => {
+  it('plays on phones held upright and on larger screens', () => {
+    expect(canPlayScene(false, 568)).toBe(true);
+    expect(canPlayScene(false, 800)).toBe(true);
+  });
+  it('stays on the static frame when the screen is too short for the scene', () => {
+    // A phone on its side: the headline would sit on top of the aircraft.
+    expect(canPlayScene(false, 390)).toBe(false);
+    expect(canPlayScene(false, 479)).toBe(false);
+  });
+  it('stays on the static frame with reduced motion', () => {
+    expect(canPlayScene(true, 800)).toBe(false);
+  });
+});
+
+describe('isLineClipped', () => {
+  it('is false when the whole line fits', () => {
+    expect(isLineClipped(120, 120, 700, 800)).toBe(false);
+  });
+  it('is true when the line clamp cut the text', () => {
+    expect(isLineClipped(240, 172, 700, 800)).toBe(true);
+  });
+  it('is true when the text runs past the bottom of the stage', () => {
+    expect(isLineClipped(172, 172, 499, 480)).toBe(true);
   });
 });
