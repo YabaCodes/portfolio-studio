@@ -19,6 +19,7 @@ const PRESET_TO_DEMO = {
   'campus-bento': '_demo-student',
   'academic-notebook': '_demo-researcher',
   'medical-clinical': 'tinsae-mekdim',
+  'aviation-pilot': '_demo-pilot',
 };
 
 const args = process.argv.slice(2);
@@ -28,7 +29,7 @@ const preset = presetArg ? presetArg.split('=')[1] : 'cad-blueprint';
 
 if (!slug) {
   console.error(
-    'Usage: npm run new-client -- <client-slug> [--preset=medical-clinical|cad-blueprint|obsidian-systems|dev-terminal|editorial-executive|split-dossier|campus-bento|academic-notebook]',
+    'Usage: npm run new-client -- <client-slug> [--preset=medical-clinical|cad-blueprint|obsidian-systems|dev-terminal|editorial-executive|split-dossier|campus-bento|academic-notebook|aviation-pilot]',
   );
   process.exit(1);
 }

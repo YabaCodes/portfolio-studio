@@ -15,13 +15,16 @@
     "dev:student": "CLIENT=_demo-student astro dev",
     "dev:researcher": "CLIENT=_demo-researcher astro dev",
     "dev:medical": "CLIENT=tinsae-mekdim astro dev",
+    "dev:pilot": "CLIENT=_demo-pilot astro dev",
     "build": "node scripts/validate-client.mjs && astro build",
     "build:showcase": "CLIENT=_showcase astro build",
     "preview": "astro preview",
     "check": "astro check",
     "new-client": "node scripts/new-client.mjs",
     "validate": "node scripts/validate-client.mjs",
-    "export-client": "node scripts/export-client.mjs"
+    "export-client": "node scripts/export-client.mjs",
+    "test": "vitest run",
+    "check:aviation": "node scripts/check-aviation-build.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.6",
@@ -31,6 +34,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
   }
 }

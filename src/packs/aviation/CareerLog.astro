@@ -1,0 +1,440 @@
+---
+import type { PortfolioProfile } from '../../schema/profile.schema';
+import type { AviationHeadings } from './lib/headings';
+import { buildWaypoints, linkText, logBlocks, splitMetrics } from './lib/careerLog';
+import { withBase } from '../../lib/paths';
+import Dial from './Dial.astro';
+
+interface Props {
+  data: PortfolioProfile;
+  headings: AviationHeadings;
+}
+
+const { data, headings } = Astro.props;
+
+const blocks = logBlocks(data.theme.sectionOrder, data);
+const { dials, rest } = splitMetrics(data.metrics);
+const waypoints = buildWaypoints(data.experience);
+
+const isWeb = (url: string) => /^https?:\/\//i.test(url);
+const href = (url: string) => (url.startsWith('/') ? withBase(url) : url);
+const joined = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ');
+---
+
+<main data-aviation-log class="log">
+  <div class="wrap">
+    {blocks.map((block) => (
+      <section data-log-block={block} class:list={[block === 'contact' && 'contact']}>
+        <span class="av-mono eyebrow">{headings.eyebrow[block]}</span>
+        <h2>{headings.title[block]}</h2>
+
+        {block === 'metrics' && (
+          <>
+            <ul class="dials">
+              {dials.map((metric, index) => (
+                <li>
+                  <Dial value={metric.value} label={metric.label} tone={index < 2 ? 'sky' : 'accent'} />
+                </li>
+              ))}
+            </ul>
+            {rest.length > 0 && (
+              <dl class="rest">
+                {rest.map((metric) => (
+                  <div>
+                    <dt class="av-mono">{metric.label}</dt>
+                    <dd>{metric.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </>
+        )}
+
+        {block === 'experience' && (
+          <ol class="route">
+            {waypoints.map(({ code, entry }) => (
+              <li>
+                <span class="av-mono tag">{joined([code, entry.period])}</span>
+                <h3>{entry.role}</h3>
+                <p class="where">{joined([entry.organization, entry.location])}</p>
+                {entry.summary && <p>{entry.summary}</p>}
+                {entry.highlights.length > 0 && (
+                  <ul class="points">
+                    {entry.highlights.map((point) => <li>{point}</li>)}
+                  </ul>
+                )}
+                {entry.tags.length > 0 && <p class="av-mono small">{joined(entry.tags)}</p>}
+              </li>
+            ))}
+          </ol>
+        )}
+
+        {block === 'projects' && (
+          <ul class="entries">
+            {data.projects.map((project) => (
+              <li>
+                {(project.stage || project.period) && (
+                  <span class="av-mono tag">{joined([project.stage, project.period])}</span>
+                )}
+                <h3>{project.title}</h3>
+                {project.role && <p class="where">{project.role}</p>}
+                <p>{project.summary}</p>
+                {project.impact && <p class="strong">{project.impact}</p>}
+                {project.tags.length > 0 && <p class="av-mono small">{joined(project.tags)}</p>}
+                {project.links.length > 0 && (
+                  <p class="links">
+                    {project.links.map((link) => (
+                      <a
+                        href={href(link.url)}
+                        target={isWeb(link.url) ? '_blank' : undefined}
+                        rel={isWeb(link.url) ? 'noopener noreferrer' : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {block === 'competencies' && (
+          <div class="groups">
+            {data.competencies.map((group) => (
+              <div>
+                <h3 class="av-mono group">{group.group}</h3>
+                <ul class="chips">
+                  {group.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {block === 'education' && (
+          <ul class="entries">
+            {data.education.map((school) => (
+              <li>
+                <span class="av-mono tag">{school.period}</span>
+                <h3>{school.degree}</h3>
+                <p class="where">{school.institution}</p>
+                {school.focus && <p>{school.focus}</p>}
+                {school.gpa && <p class="strong">GPA {school.gpa}</p>}
+                {school.coursework.length > 0 && <p class="av-mono small">{joined(school.coursework)}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {block === 'contact' && (
+          <>
+            <ul class="reach">
+              {data.contact.links.map((link) => (
+                <li>
+                  <span class="av-mono">{link.label}</span>
+                  <a
+                    href={href(link.url)}
+                    target={isWeb(link.url) ? '_blank' : undefined}
+                    rel={isWeb(link.url) ? 'noopener noreferrer' : undefined}
+                  >
+                    {linkText(link.url)}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <span class="av-mono">Email</span>
+                <a href={`mailto:${data.contact.email}`}>{data.contact.email}</a>
+              </li>
+            </ul>
+            {data.contact.note && <p class="note">{data.contact.note}</p>}
+          </>
+        )}
+      </section>
+    ))}
+  </div>
+</main>
+
+<style>
+  .log {
+    background: var(--paper);
+    padding: 40px max(16px, 6vw) 72px;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+  h2 {
+    font-family: var(--av-display);
+    font-stretch: 118%;
+    font-weight: 800;
+    font-size: clamp(28px, 6vw, 44px);
+    line-height: 1.05;
+    margin: 6px 0 0;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  h3 {
+    font-family: var(--av-display);
+    font-stretch: 110%;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.25;
+    margin: 2px 0 4px;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin: 0;
+    max-width: 62ch;
+    color: #2a3352;
+    overflow-wrap: anywhere;
+  }
+  .eyebrow,
+  .tag {
+    display: block;
+    color: var(--sky-ink);
+  }
+  .where {
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .strong {
+    margin-top: 6px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .small {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Key numbers as instrument dials */
+  .dials {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .rest {
+    margin: 26px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #c9d2e6;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 36px;
+  }
+  .rest dt {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .rest dd {
+    margin: 2px 0 0;
+    font-family: var(--av-display);
+    font-stretch: 110%;
+    font-weight: 700;
+    font-size: 19px;
+  }
+
+  /* Experience as a dashed route of waypoints */
+  .route {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0 0 0 30px;
+    border-left: 2px dashed #aab6d6;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .route > li {
+    position: relative;
+  }
+  .route > li::before {
+    content: '';
+    position: absolute;
+    left: -39px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    background: var(--paper);
+    border: 3px solid var(--sky);
+    transform: rotate(45deg);
+  }
+  .points {
+    list-style: disc;
+    margin: 8px 0 0;
+    padding: 0 0 0 20px;
+    max-width: 62ch;
+    color: #2a3352;
+    display: grid;
+    gap: 4px;
+  }
+
+  /* Selected work and training record */
+  .entries {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 30px 36px;
+  }
+  .links {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Skills as outlined pills */
+  .groups {
+    margin-top: 22px;
+    display: grid;
+    gap: 22px;
+  }
+  .group {
+    font-family: var(--av-mono);
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0;
+    color: var(--muted);
+  }
+  .chips {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chips li {
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 15px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* Contact as a navy panel */
+  .contact {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 18px;
+    padding: 28px max(18px, 4vw);
+  }
+  .contact .eyebrow,
+  .contact .reach span {
+    color: var(--accent-text);
+  }
+  .contact h2 {
+    color: #fff;
+  }
+  .reach {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px 18px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+  .reach span {
+    display: block;
+  }
+  .note {
+    margin-top: 20px;
+    color: #c3cbe4;
+    font-size: 14px;
+  }
+
+  @media (max-width: 620px) {
+    .dials {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media print {
+    .log {
+      background: none;
+      padding: 0;
+    }
+    /* Grid rows do not split across pages, so the log prints as plain blocks. */
+    .wrap,
+    .route,
+    .entries,
+    .groups {
+      display: block;
+    }
+    .wrap > section + section {
+      margin-top: 26px;
+    }
+    .route > li + li,
+    .entries > li + li {
+      margin-top: 16px;
+    }
+    .groups > div + div {
+      margin-top: 14px;
+    }
+    h2 {
+      font-size: 24px;
+    }
+    h3 {
+      font-size: 17px;
+    }
+    .dials {
+      max-width: 520px;
+    }
+    /* Keep each entry whole and each heading with what follows it, but let
+       sections flow on from one another so no page is left half empty. (The
+       site-wide print rules keep whole sections together, which suits the
+       shorter themes.) */
+    section {
+      break-inside: auto;
+    }
+    .route > li,
+    .entries > li,
+    .contact {
+      break-inside: avoid;
+    }
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+    .route > li::before {
+      background: #fff;
+    }
+    /* Printers drop backgrounds, so the navy panel becomes an outlined box. */
+    .contact {
+      background: none;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+    .contact h2,
+    .contact .eyebrow,
+    .contact .reach span {
+      color: var(--ink);
+    }
+    .note {
+      color: var(--muted);
+    }
+  }
+</style>

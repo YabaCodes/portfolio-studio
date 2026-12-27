@@ -72,6 +72,17 @@ jobs:
           CLIENT: _demo-researcher
         run: npm run build
 
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build Pilot Demo (Aviation Pilot)
+        env:
+          CLIENT: _demo-pilot
+        run: npm run build
+
+      - name: Check the built Aviation Pilot page
+        run: npm run check:aviation
+
       - name: Build Showcase Catalog (GitHub Pages subpath)
         env:
           CLIENT: _showcase

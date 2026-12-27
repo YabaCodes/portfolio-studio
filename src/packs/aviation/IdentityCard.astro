@@ -1,0 +1,139 @@
+---
+import type { IdentityCardData } from './lib/identityCard';
+import type { AviationHeadings } from './lib/headings';
+
+interface Props {
+  card: IdentityCardData;
+  headings: AviationHeadings;
+  /** Optional note on the tear-off strip. Sample profiles use it to say they are samples. */
+  sampleLabel?: string;
+}
+
+const { card, headings, sampleLabel } = Astro.props;
+
+const fields = [
+  ...(card.journey
+    ? [
+        { label: headings.cardFrom, value: card.journey.from },
+        { label: headings.cardTo, value: card.journey.to },
+      ]
+    : []),
+  ...card.extras,
+];
+---
+
+<article data-aviation-card class="pass">
+  <header class="av-mono">
+    <span>{headings.cardTitle}</span>
+    <span>{card.corner}</span>
+  </header>
+  <div class="who">
+    <h1 class:list={[card.name.length > 22 && 'long']}>{card.name}</h1>
+    <p class="role">{card.role}</p>
+  </div>
+  {fields.length > 0 && (
+    <dl>
+      {fields.map((field) => (
+        <div>
+          <dt class="av-mono">{field.label}</dt>
+          <dd>{field.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  <div class="tear">
+    <div class="bars" aria-hidden="true"></div>
+    {sampleLabel && <span class="av-mono">{sampleLabel}</span>}
+  </div>
+</article>
+
+<style>
+  .pass {
+    background: #fbfcff;
+    color: var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 11px 18px;
+  }
+  header span:last-child {
+    color: var(--accent-text);
+  }
+  .who {
+    padding: 18px 18px 6px;
+  }
+  h1 {
+    font-family: var(--av-display);
+    font-stretch: 118%;
+    font-weight: 800;
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  h1.long {
+    font-size: clamp(22px, 6vw, 30px);
+    line-height: 1.05;
+  }
+  .role {
+    margin: 0;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    margin: 0;
+    padding: 16px 18px 18px;
+  }
+  dt {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  dd {
+    margin: 2px 0 0;
+    font-family: var(--av-display);
+    font-stretch: 110%;
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .tear {
+    border-top: 2px dashed #c5cbdb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 18px;
+  }
+  .bars {
+    flex: 1;
+    height: 30px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ink) 0 2px,
+      transparent 2px 5px,
+      var(--ink) 5px 9px,
+      transparent 9px 11px,
+      var(--ink) 11px 12px,
+      transparent 12px 16px
+    );
+  }
+  .tear span {
+    color: var(--muted);
+    font-size: 11px;
+  }
+</style>

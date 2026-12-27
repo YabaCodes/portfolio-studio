@@ -3,11 +3,12 @@
 Multi-theme static portfolio engine built with **Astro 5 + Tailwind CSS v4 + TypeScript + Zod**.  
 One universal `profile.json` schema powers distinct, audience-tailored portfolio designs for **Engineers**, **Managers**, and **Students**—deployed statically at $0 hosting cost.
 
-## 8 Themes Included (9 Live Demos)
+## 9 Themes Included (10 Live Demos)
 
 | Theme Preset | Target Audience | Modes & Aesthetic |
 | :--- | :--- | :--- |
 | `medical-clinical` | Physicians, Residents & Medical Researchers | Light/Dark clinical grid, 4 medical palettes, sticky 8-phase Care Pathway stepper, clickable bold Anatomical Systems SVG map |
+| `aviation-pilot` | Pilots and flight crew | Scroll-driven take-off scene from gate to cruise, then a flight-log career record with instrument dials and numbered waypoints. `theme.mode` is ignored and there is no contact form |
 | `cad-blueprint` | Hardware, Process, Robotics & Systems Engineers | **Dark Navy** (`dark`) or **Graph Paper** (`light`) technical spec layout |
 | `obsidian-systems` | Software, AI/ML & Infrastructure Engineers | Quiet-luxury obsidian dark mode, spotlight glow, monospace tech tags |
 | `dev-terminal` | Full-Stack, DevOps & CLI Developers | Tokyo Night Neovim / tiling-WM aesthetic, `const` bio, collapsible TUI panels, Vim `j`/`k` scroll |
@@ -28,6 +29,11 @@ npm run dev:showcase
 npm run dev:engineer
 npm run dev:manager
 npm run dev:student
+npm run dev:pilot
+
+# Unit tests, and a check of the built aviation page
+npm test
+CLIENT=_demo-pilot npm run build && npm run check:aviation
 ```
 
 ## Managing Clients

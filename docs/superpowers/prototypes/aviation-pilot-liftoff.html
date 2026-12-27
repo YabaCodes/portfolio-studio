@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lift-off portfolio prototype</title>
+<meta name="claude:search" content="A throwaway prototype of a pilot's portfolio website. Scrolling plays a take-off: a boarding pass with the pilot's name, the runway roll, lift-off through cloud, then cruise above a cloud deck, followed by a short readable career log with gauges, waypoints and contact details. The profile shown is a made-up sample. Scroll-driven animation, aviation theme, digital CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: pre-dawn tarmac to daylight above cloud. Pinned scene, then a plain readable log. */
+  --night:#070b1a; --amber:#ffb23e; --sky:#2c6fe6; --navy:#16224d; --paper:#f4f6fb; --ink:#0d1530; --muted:#5a6482;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"Archivo",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.track{height:520vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night);color:#fff}
+.still .track{height:auto}.still .stage{position:relative}
+.layer{position:absolute;inset:0}
+.sky.night{background:linear-gradient(#060918 0%,#111a3d 48%,#3b2b52 64%,#b9653a 71%,#ffb86b 73%)}
+.sky.dawn{background:linear-gradient(#182a63 0%,#5672c4 45%,#f1b98a 68%,#ffe1b0 73%);opacity:0}
+.sky.day{background:linear-gradient(#0b3fb0 0%,#2c6fe6 50%,#9cc7ff 100%);opacity:0}
+.stars{width:100%;height:70%;position:absolute;top:0;left:0}
+.ground{position:absolute;left:0;right:0;top:70%;height:100%;background:linear-gradient(#0b0d14,#05060a 40%);border-top:1px solid rgba(255,190,110,.55);will-change:transform}
+.lights,.dashes{position:absolute;left:0;width:400%;will-change:transform}
+.lights{top:14px;height:8px;background:radial-gradient(circle,#ffd58a 0 2.2px,rgba(255,213,138,.25) 3px,transparent 4.5px) 0 0/120px 8px repeat-x}
+.dashes{top:17%;height:4px;opacity:.55;background:repeating-linear-gradient(90deg,#e9ecf5 0 64px,transparent 64px 160px)}
+.clouds{position:absolute;left:-25%;width:150%;height:70%;top:0;opacity:0;will-change:transform;
+  background:
+  radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0)) 4% 20%/42% 60% no-repeat,
+  radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0)) 46% 70%/50% 70% no-repeat,
+  radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0)) 96% 25%/44% 56% no-repeat}
+.clouds.near{left:-40%;width:180%;height:90%}
+.deck{position:absolute;left:-10%;width:120%;bottom:0;height:40%;opacity:0;will-change:transform;
+  background:
+  radial-gradient(closest-side,var(--paper) 50%,rgba(244,246,251,0)) 2% 34%/30% 44% no-repeat,
+  radial-gradient(closest-side,var(--paper) 50%,rgba(244,246,251,0)) 30% 22%/34% 50% no-repeat,
+  radial-gradient(closest-side,var(--paper) 50%,rgba(244,246,251,0)) 62% 36%/32% 44% no-repeat,
+  radial-gradient(closest-side,var(--paper) 50%,rgba(244,246,251,0)) 96% 24%/34% 50% no-repeat,
+  linear-gradient(rgba(244,246,251,0) 28%,var(--paper) 52%)}
+.whiteout{background:var(--paper);opacity:0;pointer-events:none}
+.plane{position:absolute;left:50%;bottom:calc(30% - 5px);width:min(128vw,960px);transform:translate(-56%,0);transform-origin:50% 96%;will-change:transform}
+.plane svg{display:block;width:100%;height:auto;overflow:visible}
+.beacon{animation:blink 1.4s steps(1) infinite}
+@keyframes blink{0%,12%{opacity:1}13%,100%{opacity:0}}
+</style>
+<section class="track" aria-label="Take-off sequence">
+<div class="stage" id="stage">
+  <div class="layer sky night"></div>
+  <div class="layer sky dawn" id="dawn"></div>
+  <div class="layer sky day" id="day"></div>
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <div class="clouds far" id="cfar"></div>
+  <div class="ground" id="ground"><div class="lights" id="lights"></div><div class="dashes" id="dashes"></div></div>
+  <div class="deck" id="deck"></div>
+
+  <div class="plane" id="plane" aria-hidden="true">
+    <svg viewBox="0 0 600 152">
+      <defs>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcff"/><stop offset=".55" stop-color="#d9deea"/><stop offset="1" stop-color="#8e97ae"/></linearGradient>
+        <path id="fus" d="M36 80C36 67 66 60 108 60L468 60C518 60 560 70 588 85C560 97 520 101 468 101L120 101C80 101 46 93 36 80Z"/>
+        <path id="fin" d="M58 64L26 8L66 8L138 60Z"/>
+        <path id="stab" d="M52 79L12 70L30 67L100 77Z"/>
+        <path id="wing" d="M318 93L226 129L254 129L382 97Z"/>
+        <rect id="eng" x="292" y="103" width="56" height="19" rx="9"/>
+      </defs>
+      <g id="gear" stroke="#2a3045" stroke-width="4" fill="#11141f">
+        <path d="M312 100V138M500 98V140" fill="none"/>
+        <circle cx="303" cy="143" r="8.5"/><circle cx="321" cy="143" r="8.5"/><circle cx="500" cy="145" r="6.5"/>
+      </g>
+      <g id="lit">
+        <use href="#fin" fill="#16224d"/><path d="M41 34L84 34L104 48L49 48Z" fill="#ffb23e"/>
+        <use href="#stab" fill="#aab2c6"/>
+        <use href="#fus" fill="url(#body)"/>
+        <path d="M130 75H486" stroke="#1b2540" stroke-width="5" stroke-dasharray="5 8" fill="none"/>
+        <path d="M527 70L552 72L562 79L530 79Z" fill="#1b2540"/>
+        <path d="M60 88H560" stroke="#16224d" stroke-width="2.5" fill="none" opacity=".7"/>
+        <use href="#wing" fill="#8a93aa"/>
+        <use href="#eng" fill="#e3e7f0"/><rect x="336" y="104" width="12" height="17" rx="6" fill="#1b2540"/>
+      </g>
+      <g id="sil" fill="#04060c">
+        <use href="#fin"/><use href="#stab"/><use href="#fus"/><use href="#wing"/><use href="#eng"/>
+        <path d="M108 60L468 60C518 60 560 70 588 85" fill="none" stroke="#ffc680" stroke-width="1.6" opacity=".8"/>
+        <path d="M527 70L552 72L562 79L530 79Z" fill="#ffd9a0" opacity=".55"/>
+      </g>
+      <circle class="beacon" cx="300" cy="58" r="3.2" fill="#ff4a3d"/>
+    </svg>
+  </div>
+
+  <div class="clouds near" id="cnear"></div>
+  <div class="layer whiteout" id="whiteout"></div>
+
+<style>
+.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:16px;padding:18px max(16px,4vw);opacity:0;color:#fff}
+.hud .phase::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:10px}
+.hud .read{display:flex;gap:22px;font-variant-numeric:tabular-nums}
+.hud b{font-weight:500;color:var(--amber)}
+.pass{position:absolute;left:max(16px,6vw);top:11%;width:min(430px,calc(100% - 32px));background:#fbfcff;color:var(--ink);border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden;will-change:transform}
+.pass header{background:var(--navy);color:#fff;display:flex;justify-content:space-between;padding:11px 18px}
+.pass header span:last-child{color:var(--amber)}
+.pass .who{padding:18px 18px 6px}
+.pass h1{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.pass .role{margin:0;color:var(--muted)}
+.pass dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:0;padding:16px 18px 18px}
+.pass dt{color:var(--muted);font-size:11px}
+.pass dd{margin:2px 0 0;font-family:var(--display);font-stretch:110%;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.pass .tear{border-top:2px dashed #c5cbdb;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px}
+.pass .bars{flex:1;height:30px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 16px)}
+.pass .tear span{color:var(--muted);font-size:11px}
+.hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;opacity:.9}
+.arrive{position:absolute;left:max(16px,6vw);right:max(16px,6vw);top:14%;opacity:0;color:#fff}
+.arrive h2{font-family:var(--display);font-stretch:120%;font-weight:800;font-size:clamp(34px,9vw,76px);line-height:.98;margin:10px 0 12px;letter-spacing:-.015em;text-wrap:balance;max-width:14ch}
+.arrive p{margin:0;max-width:34ch;font-size:18px}
+</style>
+  <div class="hud mono" id="hud">
+    <span class="phase" id="phase">At gate</span>
+    <span class="read"><span>GS <b id="gs">000</b> kt</span><span>ALT <b id="alt">00000</b> ft</span></span>
+  </div>
+
+  <div class="pass" id="pass">
+    <header class="mono"><span>Boarding pass</span><span>Sample profile</span></header>
+    <div class="who">
+      <h1>Liya Bekele</h1>
+      <p class="role">First Officer, Boeing 737</p>
+    </div>
+    <dl>
+      <div><dt class="mono">From</dt><dd>Cadet, 2016</dd></div>
+      <div><dt class="mono">To</dt><dd>First Officer, 2026</dd></div>
+      <div><dt class="mono">Seat</dt><dd>Right</dd></div>
+      <div><dt class="mono">Total time</dt><dd>4,200 h</dd></div>
+    </dl>
+    <div class="tear"><div class="bars"></div><span class="mono">Gate B12</span></div>
+  </div>
+
+  <div class="arrive" id="arrive">
+    <span class="mono">Cruise, flight level 350</span>
+    <h2>Ten years in the air.</h2>
+    <p>The full career log is just below the clouds.</p>
+  </div>
+
+  <div class="hint mono" id="hint">Scroll to depart ↓</div>
+</div>
+</section>
+
+<style>
+.log{background:var(--paper);padding:8px max(16px,6vw) 72px}
+.log .wrap{max-width:980px;margin:0 auto;display:grid;gap:56px}
+.log h2{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.05;margin:6px 0 0;letter-spacing:-.01em}
+.eyebrow{color:var(--sky)}
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.gauge{text-align:center}
+.gauge svg{width:100%;max-width:150px;height:auto}
+.gauge .v{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:26px;fill:var(--ink)}
+.gauge p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.route{list-style:none;margin:26px 0 0;padding:0 0 0 30px;border-left:2px dashed #aab6d6;display:grid;gap:30px}
+.route li{position:relative}
+.route li::before{content:"";position:absolute;left:-39px;top:5px;width:14px;height:14px;background:var(--paper);border:3px solid var(--sky);transform:rotate(45deg)}
+.route .wpt{color:var(--sky)}
+.route h3{font-family:var(--display);font-stretch:110%;font-weight:700;font-size:21px;margin:2px 0 4px}
+.route p{margin:0;max-width:62ch;color:#2a3352}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips span{border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:15px}
+.contact{background:var(--navy);color:#fff;border-radius:18px;padding:28px max(18px,4vw)}
+.contact h2{color:#fff}
+.contact ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.contact li span{display:block;color:var(--amber)}
+.note{color:var(--muted);font-size:14px;margin:0}
+@media (max-width:620px){.gauges{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main class="log">
+<div class="wrap">
+  <section>
+    <span class="mono eyebrow">Flight log</span>
+    <h2>The numbers a chief pilot looks for first</h2>
+    <div class="gauges">
+      <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#dbe1f0" stroke-width="9"/><circle cx="60" cy="60" r="50" fill="none" stroke="#2c6fe6" stroke-width="9" stroke-linecap="round" stroke-dasharray="264 314" transform="rotate(-90 60 60)"/><text class="v" x="60" y="68" text-anchor="middle">4,200</text></svg><p>Total hours</p></div>
+      <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#dbe1f0" stroke-width="9"/><circle cx="60" cy="60" r="50" fill="none" stroke="#2c6fe6" stroke-width="9" stroke-linecap="round" stroke-dasharray="195 314" transform="rotate(-90 60 60)"/><text class="v" x="60" y="68" text-anchor="middle">3,100</text></svg><p>Hours on the 737</p></div>
+      <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#dbe1f0" stroke-width="9"/><circle cx="60" cy="60" r="50" fill="none" stroke="#ffb23e" stroke-width="9" stroke-linecap="round" stroke-dasharray="220 314" transform="rotate(-90 60 60)"/><text class="v" x="60" y="68" text-anchor="middle">2,450</text></svg><p>Sectors flown</p></div>
+      <div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#dbe1f0" stroke-width="9"/><circle cx="60" cy="60" r="50" fill="none" stroke="#ffb23e" stroke-width="9" stroke-linecap="round" stroke-dasharray="157 314" transform="rotate(-90 60 60)"/><text class="v" x="60" y="68" text-anchor="middle">2</text></svg><p>Type ratings</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="mono eyebrow">Route flown</span>
+    <h2>Experience, one waypoint at a time</h2>
+    <ol class="route">
+      <li><span class="mono wpt">JETFO · 2021 to now</span><h3>First Officer, Boeing 737</h3><p>Short and medium-haul line flying across 38 destinations. Line training support for new first officers since 2024.</p></li>
+      <li><span class="mono wpt">TURBO · 2018 to 2021</span><h3>First Officer, Dash 8-400</h3><p>Regional operations into short and high-altitude airfields, with 1,100 hours on type.</p></li>
+      <li><span class="mono wpt">CADET · 2016 to 2018</span><h3>Cadet pilot, aviation academy</h3><p>Commercial licence with instrument and multi-engine ratings. Graduated second in a class of 24.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="mono eyebrow">Papers on board</span>
+    <h2>Licences and ratings</h2>
+    <div class="chips"><span>Commercial Pilot Licence</span><span>Instrument rating</span><span>Multi-engine rating</span><span>B737 type rating</span><span>Dash 8-400 type rating</span><span>ICAO English, level 6</span></div>
+  </section>
+
+  <section class="contact">
+    <span class="mono" style="color:var(--amber)">Cleared to contact</span>
+    <h2>Reach Liya directly</h2>
+    <ul>
+      <li><span class="mono">LinkedIn</span>linkedin.com/in/sample-profile</li>
+      <li><span class="mono">Email</span>liya@example.com</li>
+      <li><span class="mono">Phone</span>+000 000 000 000</li>
+    </ul>
+  </section>
+
+  <p class="note">Prototype to judge the take-off idea. Liya Bekele is a made-up sample profile, and every figure on this page is invented.</p>
+</div>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still)document.documentElement.classList.add('still');
+  var track=document.querySelector('.track'),stage=$('stage');
+  var el={dawn:$('dawn'),day:$('day'),stars:$('stars'),ground:$('ground'),lights:$('lights'),dashes:$('dashes'),cfar:$('cfar'),cnear:$('cnear'),deck:$('deck'),white:$('whiteout'),plane:$('plane'),gear:$('gear'),sil:$('sil'),pass:$('pass'),hud:$('hud'),hint:$('hint'),arrive:$('arrive'),phase:$('phase'),gs:$('gs'),alt:$('alt')};
+
+  // stars, drawn once
+  (function(){
+    var c=el.stars,w=c.width=c.offsetWidth,h=c.height=c.offsetHeight,x=c.getContext('2d'),s=7;
+    function r(){s=(s*16807)%2147483647;return s/2147483647}
+    for(var i=0;i<140;i++){var y=r()*h;x.globalAlpha=(1-y/h)*(.3+r()*.7);x.fillStyle='#fff';x.fillRect(r()*w,y,r()<.15?2:1,r()<.15?2:1)}
+  })();
+
+  function cl(v){return v<0?0:v>1?1:v}
+  function m(p,a,b){return cl((p-a)/(b-a))}
+  function ss(t){return t*t*(3-2*t)}
+  function pad(n,l){n=String(Math.round(n));while(n.length<l)n='0'+n;return n}
+
+  function render(p){
+    var vh=stage.offsetHeight;
+    var roll=m(p,.10,.52), rot=ss(m(p,.44,.54)), climb=ss(m(p,.50,.70)), level=ss(m(p,.76,.92));
+    var above=p>.71;
+    // gate
+    var out=ss(m(p,.03,.13));
+    el.pass.style.transform='translate('+(-60*out)+'px,'+(-90*out)+'px) rotate('+(-5*out)+'deg)';
+    el.pass.style.opacity=1-out; el.pass.style.visibility=out>=1?'hidden':'visible';
+    el.hint.style.opacity=.9*(1-m(p,0,.04));
+    el.hud.style.opacity=m(p,.08,.14);
+    // runway
+    var dist=roll*roll*9000+m(p,.52,.72)*5200;
+    el.lights.style.transform='translate3d('+(-(dist%120))+'px,0,0)';
+    el.dashes.style.transform='translate3d('+(-((dist*1.7)%160))+'px,0,0)';
+    el.ground.style.transform='translate3d(0,'+(climb*vh*.7)+'px,0)';
+    el.ground.style.opacity=above?0:1;
+    // sky
+    el.dawn.style.opacity=ss(m(p,.30,.62));
+    el.day.style.opacity=ss(m(p,.685,.725));
+    el.stars.style.opacity=1-m(p,.30,.55);
+    // clouds
+    var cf=m(p,.55,.74), cn=m(p,.60,.76);
+    el.cfar.style.opacity=above?0:cl(cf*4); el.cfar.style.transform='translate3d('+(-cf*8)+'%,'+(-70+cf*150)+'%,0)';
+    el.cnear.style.opacity=above?0:cl(cn*4); el.cnear.style.transform='translate3d('+(-cn*14)+'%,'+(-90+cn*210)+'%,0)';
+    el.white.style.opacity=cl(1-Math.abs(p-.71)/.065);
+    el.deck.style.opacity=above?1:0;
+    el.deck.style.transform='translate3d('+(-m(p,.71,1)*5)+'%,'+((1-ss(m(p,.71,.80)))*18)+'%,0)';
+    // aircraft
+    var pitch=-11*rot*(1-level), sc=1-.38*ss(m(p,.72,.92));
+    var wide=stage.offsetWidth>800?14:0;
+    var x=-56+6*ss(m(p,.10,.50))+wide*ss(m(p,.72,.92)), y=-(climb*vh*.10)-(ss(m(p,.72,.92))*vh*.03);
+    el.plane.style.transform='translate('+x+'%,'+y+'px) rotate('+pitch+'deg) scale('+sc+')';
+    el.gear.style.opacity=1-m(p,.56,.63);
+    el.sil.style.opacity=1-ss(m(p,.34,.62));
+    // readouts
+    var gs=p<.52?roll*roll*155:155+m(p,.52,.9)*295, alt=ss(m(p,.52,.9))*35000;
+    el.gs.textContent=pad(gs,3); el.alt.textContent=pad(alt,5);
+    el.phase.textContent=p<.10?'At gate':p<.44?'Take-off roll':p<.54?'Rotate':p<.88?'Climb':'Cruise';
+    el.arrive.style.opacity=ss(m(p,.86,.95));
+    el.arrive.style.transform='translate3d(0,'+((1-ss(m(p,.86,.95)))*24)+'px,0)';
+  }
+
+  var queued=false;
+  function tick(){queued=false;
+    var r=track.getBoundingClientRect(),span=track.offsetHeight-stage.offsetHeight;
+    render(still||span<=0?0:cl(-r.top/span));
+  }
+  function ask(){if(!queued){queued=true;requestAnimationFrame(tick)}}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+  tick();
+})();
+</script>
+</body>
+</html>
