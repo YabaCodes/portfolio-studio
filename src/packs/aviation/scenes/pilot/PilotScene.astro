@@ -76,28 +76,10 @@ const size = headlineSize(headline);
 </div>
 
 <script>
-  import { canPlayScene, isLineClipped, pilotFrame, scrollProgress, type PilotFrame } from '../../lib/sceneMath';
+  import { pilotFrame, type PilotFrame } from '../../lib/sceneMath';
+  import { drawStars, playScene } from '../../lib/scenePlayer';
 
   const pad = (value: number, length: number) => String(Math.round(value)).padStart(length, '0');
-
-  /** Stars, drawn once from a seeded generator so every visit shows the same sky. */
-  function drawStars(canvas: HTMLCanvasElement) {
-    const context = canvas.getContext('2d');
-    if (!context) return;
-    const width = (canvas.width = canvas.offsetWidth);
-    const height = (canvas.height = canvas.offsetHeight);
-    let seed = 7;
-    const random = () => {
-      seed = (seed * 16807) % 2147483647;
-      return seed / 2147483647;
-    };
-    context.fillStyle = '#fff';
-    for (let i = 0; i < 140; i++) {
-      const y = random() * height;
-      context.globalAlpha = (1 - y / height) * (0.3 + random() * 0.7);
-      context.fillRect(random() * width, y, random() < 0.15 ? 2 : 1, random() < 0.15 ? 2 : 1);
-    }
-  }
 
   function setText(el: Element | null, text: string) {
     if (el && el.textContent !== text) el.textContent = text;
@@ -110,7 +92,7 @@ const size = headlineSize(headline);
     const style = (name: string) => part(name)?.style;
 
     const stars = part<HTMLCanvasElement>('stars');
-    if (stars) drawStars(stars);
+    if (stars) drawStars(stars, 7);
 
     const el = {
       dawn: style('dawn'),
@@ -134,25 +116,6 @@ const size = headlineSize(headline);
     const phase = part('phase');
     const groundSpeed = part('gs');
     const altitude = part('alt');
-    const line = part('line');
-    const demoBar = document.querySelector<HTMLElement>('[data-demo-topbar]');
-
-    // Demo pages pin a bar above the theme. The stage sticks just below it,
-    // or at the very top when that bar is not sticky (as on phones).
-    let pinTop = 0;
-    function measure() {
-      if (demoBar) {
-        const sticky = getComputedStyle(demoBar).position === 'sticky';
-        track.style.setProperty('--av-pin-top', `${sticky ? Math.round(demoBar.getBoundingClientRect().height) : 0}px`);
-      }
-      pinTop = parseFloat(getComputedStyle(stage!).top) || 0;
-      // A long summary is cut short inside the scene. When that happens the
-      // full paragraph is shown as plain text under the scene instead.
-      track.classList.toggle(
-        'is-clipped',
-        Boolean(line && isLineClipped(line.scrollHeight, line.clientHeight, line.offsetTop + line.offsetHeight, stage!.clientHeight)),
-      );
-    }
 
     function apply(f: PilotFrame) {
       const set = (target: CSSStyleDeclaration | undefined, property: string, value: string | number) => {
@@ -203,46 +166,12 @@ const size = headlineSize(headline);
       setText(groundSpeed, '000');
       setText(altitude, '00000');
       setText(phase, 'At gate');
-      track.classList.remove('is-clipped');
     }
 
-    let live = false;
-    let queued = false;
-    function tick() {
-      queued = false;
-      if (!live) return;
-      const p = scrollProgress(track.getBoundingClientRect().top, pinTop, track.offsetHeight, stage!.offsetHeight);
-      apply(pilotFrame(p, stage!.offsetHeight, stage!.offsetWidth > 800));
-    }
-    function ask() {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(tick);
-    }
-
-    // The scene plays only when motion is welcome and the screen is tall
-    // enough. Reduced motion, or a phone turned on its side, keeps (or returns
-    // to) the static gate frame, where nothing is pinned or animated.
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    function sync() {
-      const play = canPlayScene(reducedMotion.matches, window.innerHeight);
-      if (play !== live) {
-        live = play;
-        track.classList.toggle('is-live', live);
-        if (!live) reset();
-      }
-      if (live) {
-        measure();
-        tick();
-      }
-    }
-
-    addEventListener('scroll', () => live && ask(), { passive: true });
-    addEventListener('resize', sync);
-    reducedMotion.addEventListener('change', sync);
-    // Text is measured again once the web fonts arrive, as they change its size.
-    document.fonts?.ready.then(sync);
-    sync();
+    playScene(track, stage, {
+      render: (progress) => apply(pilotFrame(progress, stage.offsetHeight, stage.offsetWidth > 800)),
+      reset,
+    });
   }
 
   document.querySelectorAll<HTMLElement>('[data-aviation-scene="pilot"]').forEach(initPilotScene);

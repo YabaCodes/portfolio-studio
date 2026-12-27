@@ -27,6 +27,8 @@ const EXPECTATIONS = {
       'data-aviation-root', 'data-aviation-card', 'data-aviation-log', 'data-aviation-print-header',
       'Hana Tesfaye', 'Parts order', 'Logistics Trainee, 2017', 'Supply Chain Specialist, 2022',
       'LEG 01', 'LEG 03', 'Routing', 'Notify party', 'hana@example.com',
+      'data-aviation-scene="supply"', 'data-stage', 'data-globe', 'data-home="ADDIS ABABA"',
+      'Part required', 'Keeping aircraft parts moving.',
     ],
     mustNot: ['WPT 01', 'Boarding pass', '<form', 'undefined', 'NaN'],
   },
