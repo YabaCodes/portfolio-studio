@@ -1,8 +1,8 @@
 # Aviation theme family: design
 
-Date: 2026-12-27 (revised the same day after Yaba's review)
+Date: 2026-12-27 (revised twice the same day after Yaba's reviews; the cargo loading scene was replaced by the supply chain scene)
 Status: approved to build by Yaba on 2026-12-27. Build plan for step 1: `docs/superpowers/plans/2026-12-27-aviation-foundation-pilot.md`
-Prototype: `docs/superpowers/prototypes/aviation-pilot-liftoff.html` (approved as the direction for the pilot scene)
+Prototypes: `docs/superpowers/prototypes/aviation-pilot-liftoff.html` (pilot scene) and `docs/superpowers/prototypes/aviation-supply-part-journey.html` (supply chain scene), both approved as directions
 
 ## 1. Intent
 
@@ -45,7 +45,7 @@ The build has failed, even if it works, when any of these is true:
 - Themes plug in the way the other eight do: a preset name, a renderer, a pack folder for parts.
 - Existing client profiles must keep validating unchanged.
 - Demo pages wrap a theme under a sticky top bar. A pinned scene sits below that bar and sizes itself to the remaining height.
-- Motion uses transforms and opacity only, driven by scroll position. No animation library.
+- Motion uses transforms and opacity only, driven by scroll position. No animation library. One exception: the supply chain scene's globe is drawn on a canvas each frame.
 - Version 1 ships no raster images for the scenes.
 - Work happens on a branch and reaches `main` through pull requests, as the repo already does.
 
@@ -86,7 +86,7 @@ Kept as **one repo**. Doctors and aviation share the engine (profile format, che
 | Preset | For | Identity card | Journey | Ends on |
 |---|---|---|---|---|
 | `aviation-pilot` | Pilots | Boarding pass | Gate before dawn, take-off roll, rotation, climb through cloud, cruise | Cloud deck |
-| `aviation-cargo` | Supply chain, cargo, logistics | Air waybill label on a cargo container | Warehouse at night, container towed across the apron at dawn, lifted to the freighter's cargo door, door closes, aircraft departs | Daylight sky |
+| `aviation-supply` | Supply chain, logistics, procurement | Parts order | Aircraft grounded in a hangar at night with a "part required" marker on its engine; the view lifts to a dotted globe where the part travels from a supplier through two hubs to the home airport while a wider network of routes lights up and a clock counts down; the part arrives by cart and is fitted; the aircraft rolls out of the hangar at dawn and flies | Cloud deck |
 | `aviation-hangar` | Technicians, maintenance engineers | Task card on a clipboard | Dark hangar, doors slide open, inspection light travels along an aircraft with panels open, panels close one by one, "released to service" stamp, aircraft towed into daylight | Daylight through the doors |
 | `aviation-cabin` | Cabin crew | Crew ID badge | Dim cabin looking down the aisle, cabin lighting comes up, window shades rise row by row onto dawn, the view moves to a window and out into the sky | Sky |
 
@@ -100,7 +100,23 @@ The pilot scene is specified by the approved prototype, frame by frame:
 | 54 to 88% | Climb | Ground drops away, gear retracts, cloud layers pass, brief whiteout, daylight. Altitude climbs |
 | 88 to 100% | Cruise | Aircraft levels above a white cloud deck. The person's tagline is the headline |
 
-The other three scenes are specified here only as concepts. **Each one gets its own throwaway prototype, and Yaba approves it, before it is built into the repo.** The hangar and cabin interiors are the hardest to draw well in code, so their prototypes carry the most risk.
+The supply chain scene is specified by its approved prototype:
+
+| Scroll | Tracker step | What happens |
+|---|---|---|
+| 0 to 14% | Part required | Lit hangar, aircraft with a pulsing amber ring on its engine, parts order card, hint to scroll |
+| 14 to 62% | In transit | The hangar sinks away and a dotted globe fades in. An amber route draws from the supplier through two hubs to the home airport, the globe turns to follow the part, further routes light up, and the clock counts down from 19:00 |
+| 62 to 74% | Arrived | Back in the hangar. A crate arrives on a cart and the part lifts into the engine |
+| 74 to 82% | Fitted | The ring turns green and reads "Fitted". The clock reads "On time" |
+| 82 to 100% | Released | The view follows the aircraft out, so the hangar slides away and the dawn apron appears. The ground drops, the aircraft climbs away, and the person's tagline is the headline above a cloud deck |
+
+The globe is decorative and is not a real map: its dots do not form real continents and the supplier and hubs are not real places. The home airport label is the person's `profile.location`.
+
+Yaba has asked for this scene's animation to be refined later, with more context and realism. That refinement is a separate pass after the first build.
+
+A cargo loading scene (a container towed to an aircraft and lifted into the hold) was prototyped first and dropped on 2026-12-27 in favour of this one.
+
+The hangar and cabin scenes are specified here only as concepts. **Each one gets its own throwaway prototype, and Yaba approves it, before it is built into the repo.** The technician's hangar scene can reuse the hangar and parked-aircraft artwork from the supply chain scene, and must tell a different story (inspection and release, not a part's journey). The cabin interior is the hardest to draw well in code, so its prototype carries the most risk.
 
 ### 7.3 Career log (shared)
 
@@ -112,7 +128,7 @@ The other three scenes are specified here only as concepts. **Each one gets its 
 | Skills and credentials | `competencies`, `education` |
 | Contact | `contact.links`, `contact.email`, `contact.note` |
 
-Blocks follow `theme.sectionOrder`; a block left out of that list is not shown. Each preset supplies its own headings for these blocks (for example "Route flown" for pilots, "Shipments and stations" for cargo, "Tech log" for the hangar).
+Blocks follow `theme.sectionOrder`; a block left out of that list is not shown. Each preset supplies its own headings for these blocks (for example "Route flown" for pilots, "Routing" for supply chain, "Tech log" for the hangar).
 
 ### 7.4 Where every word comes from
 
@@ -124,7 +140,8 @@ Blocks follow `theme.sectionOrder`; a block left out of that list is not shown. 
 | Card corner label | `profile.location` |
 | Closing headline and line of each scene | `profile.tagline`, first paragraph of `profile.summary` |
 | Readouts and phase labels inside a scene | Fixed by the theme. They are scenery and identical for everyone |
-| Waypoint labels | Generated: `WPT 01` for the oldest role, counting up |
+| Waypoint labels | Generated: a prefix per preset (`WPT` for pilots, `LEG` for supply chain) and `01` for the oldest role, counting up |
+| Home airport label on the supply chain globe | `profile.location` |
 
 The prototype's hand-written waypoint names and its "Ten years in the air" headline are dropped, because nothing in a profile file could produce them.
 
@@ -143,15 +160,15 @@ Each scene is one visual world moving from dark to daylight, so `theme.mode` is 
 - Four new presets, registered everywhere presets are listed (profile schema, theme renderer, font map, validate script, new-client script, schema doc, README table).
 - One family renderer, `src/themes/AviationFamily.astro`, which picks the scene and the headings from the preset.
 - Parts in `src/packs/aviation/`: one folder per scene, plus the shared log, identity card, dial and heading sets.
-- One made-up sample client per preset (`_demo-pilot`, `_demo-cargo`, `_demo-technician`, `_demo-cabin`), plus showcase entries under a new "Aviation" category.
-- Real client folders are added as their details arrive, starting with Yaba's sister on `aviation-cargo`.
+- One made-up sample client per preset (`_demo-pilot`, `_demo-supply`, `_demo-technician`, `_demo-cabin`), plus showcase entries under a new "Aviation" category.
+- Real client folders are added as their details arrive, starting with Yaba's sister on `aviation-supply`.
 
 ### 7.8 Build order
 
 Each step is its own pull request and ends with Yaba looking at it on his phone.
 
 1. Shared foundation and `aviation-pilot` (already prototyped).
-2. `aviation-cargo` prototype, approval, build. Sister's site follows when her details arrive.
+2. `aviation-supply` (prototype approved). Sister's site follows when her details arrive.
 3. `aviation-hangar` prototype, approval, build.
 4. `aviation-cabin` prototype, approval, build.
 5. Pitch kit: the aviation showcase live on a link, with all four demos.
@@ -169,12 +186,13 @@ Each step is its own pull request and ends with Yaba looking at it on his phone.
 3. No contact form on these themes.
 4. No light/dark switch on these themes.
 5. The existing `interactiveMap.kind: "aviation"` option in the schema is left alone and not used.
-6. Build order: pilot, cargo, hangar, cabin. Cabin is last because it is the hardest to draw and has no named customer yet.
+6. Build order: pilot, supply chain, hangar, cabin. Cabin is last because it is the hardest to draw and has no named customer yet.
+7. The supply chain scene assumes aircraft spare parts. If the first customer works in customer freight or purchasing, the hangar opening and closing change and the globe section stays.
 
 ## 9. Open with Yaba
 
-- The date of the trip, which sets how much polish each scene can get.
-- His sister's CV or LinkedIn details for her site.
+- His sister's details for her site, to be collected with the portfolio details form. The pitch trip is in February 2027.
+- Which side of supply chain his sister works on (see call 7).
 
 ## 10. Left to the builder
 
@@ -186,4 +204,4 @@ File and component boundaries inside the pack, exact easing and timing values (s
 - Publishing Dr. Tinsae's site.
 - Prices and pitch wording for doctors and aviation staff.
 - Moving customer profiles out of the public repo before paying customers arrive.
-- Richer scene artwork.
+- Richer scene artwork, and the refinement pass on the supply chain scene.
