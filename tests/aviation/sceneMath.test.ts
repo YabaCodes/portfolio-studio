@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clamp01, mapRange, phaseAt, pilotFrame, smoothstep } from '../../src/packs/aviation/lib/sceneMath';
+import { clamp01, mapRange, phaseAt, pilotFrame, scrollProgress, smoothstep } from '../../src/packs/aviation/lib/sceneMath';
 
 describe('helpers', () => {
   it('clamps and maps', () => {
@@ -52,5 +52,25 @@ describe('pilotFrame', () => {
   });
   it('shifts the aircraft right in cruise only on wide stages', () => {
     expect(pilotFrame(1, 800, true).plane.x).toBeGreaterThan(pilotFrame(1, 800, false).plane.x);
+  });
+});
+
+describe('scrollProgress', () => {
+  // A 5200px track holding an 800px stage leaves 4400px of scroll.
+  it('is 0 until the track reaches the pin line', () => {
+    expect(scrollProgress(300, 0, 5200, 800)).toBe(0);
+    expect(scrollProgress(0, 0, 5200, 800)).toBe(0);
+  });
+  it('runs to 1 as the track scrolls past', () => {
+    expect(scrollProgress(-2200, 0, 5200, 800)).toBe(0.5);
+    expect(scrollProgress(-4400, 0, 5200, 800)).toBe(1);
+    expect(scrollProgress(-9000, 0, 5200, 800)).toBe(1);
+  });
+  it('starts from the pin line when the stage sticks below a top bar', () => {
+    expect(scrollProgress(50, 50, 5200, 800)).toBe(0);
+    expect(scrollProgress(-2150, 50, 5200, 800)).toBe(0.5);
+  });
+  it('stays at the gate when the track is no taller than the stage', () => {
+    expect(scrollProgress(-100, 0, 800, 800)).toBe(0);
   });
 });

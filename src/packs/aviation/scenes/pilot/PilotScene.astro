@@ -1,0 +1,492 @@
+---
+import type { IdentityCardData } from '../../lib/identityCard';
+import type { AviationHeadings } from '../../lib/headings';
+import { headlineSize } from '../../lib/sceneText';
+import IdentityCard from '../../IdentityCard.astro';
+import Aircraft from './Aircraft.astro';
+
+interface Props {
+  card: IdentityCardData;
+  headings: AviationHeadings;
+  /** Closing headline of the scene: the profile's tagline. */
+  headline: string;
+  /** Closing line of the scene: the first summary paragraph. May be empty. */
+  line: string;
+  sampleLabel?: string;
+}
+
+const { card, headings, headline, line, sampleLabel } = Astro.props;
+const size = headlineSize(headline);
+---
+
+<!--
+  Static by default: one stage showing the gate frame and the identity card,
+  with the closing words set as plain text underneath. The client script adds
+  `is-live` (unless reduced motion is on), which pins the stage and plays the
+  take-off against scroll position. No JavaScript, reduced motion and print
+  therefore all fall back to readable content with no extra code.
+-->
+<section data-aviation-scene="pilot" class="track" aria-label="Take-off sequence">
+  <div data-stage class="stage">
+    <div class="layer sky night"></div>
+    <div class="layer sky dawn" data-el="dawn"></div>
+    <div class="layer sky day" data-el="day"></div>
+    <canvas class="stars" data-el="stars" aria-hidden="true"></canvas>
+    <div class="clouds far" data-el="farCloud"></div>
+    <div class="ground" data-el="ground">
+      <div class="lights" data-el="lights"></div>
+      <div class="dashes" data-el="dashes"></div>
+    </div>
+    <div class="deck" data-el="deck"></div>
+
+    <div class="plane" data-el="plane"><Aircraft /></div>
+
+    <div class="clouds near" data-el="nearCloud"></div>
+    <div class="layer whiteout" data-el="whiteout"></div>
+
+    <div class="hud av-mono" data-el="hud" aria-hidden="true">
+      <span class="phase" data-el="phase">At gate</span>
+      <span class="read">
+        <span>GS <b data-el="gs">000</b> kt</span>
+        <span>ALT <b data-el="alt">00000</b> ft</span>
+      </span>
+    </div>
+
+    <div class="pass" data-el="pass">
+      <IdentityCard card={card} headings={headings} sampleLabel={sampleLabel} />
+    </div>
+
+    <div class="arrive" data-el="arrive">
+      <div class="arrive-head">
+        <span class="av-mono">Cruise, flight level 350</span>
+        <h2 class:list={['headline', size]}>{headline}</h2>
+      </div>
+      {line && <p class="arrive-line">{line}</p>}
+    </div>
+
+    <div class="hint av-mono" data-el="hint" aria-hidden="true">Scroll to depart ↓</div>
+  </div>
+</section>
+
+<div class="lead" data-aviation-lead>
+  <div class="lead-wrap">
+    <h2 class:list={['headline', size]}>{headline}</h2>
+    {line && <p>{line}</p>}
+  </div>
+</div>
+
+<script>
+  import { pilotFrame, scrollProgress, type PilotFrame } from '../../lib/sceneMath';
+
+  const pad = (value: number, length: number) => String(Math.round(value)).padStart(length, '0');
+
+  /** Stars, drawn once from a seeded generator so every visit shows the same sky. */
+  function drawStars(canvas: HTMLCanvasElement) {
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    const width = (canvas.width = canvas.offsetWidth);
+    const height = (canvas.height = canvas.offsetHeight);
+    let seed = 7;
+    const random = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+    context.fillStyle = '#fff';
+    for (let i = 0; i < 140; i++) {
+      const y = random() * height;
+      context.globalAlpha = (1 - y / height) * (0.3 + random() * 0.7);
+      context.fillRect(random() * width, y, random() < 0.15 ? 2 : 1, random() < 0.15 ? 2 : 1);
+    }
+  }
+
+  function setText(el: Element | null, text: string) {
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+
+  function initPilotScene(track: HTMLElement) {
+    const stage = track.querySelector<HTMLElement>('[data-stage]');
+    if (!stage) return;
+    const part = <T extends Element = HTMLElement>(name: string) => track.querySelector<T>(`[data-el="${name}"]`);
+    const style = (name: string) => part(name)?.style;
+
+    const stars = part<HTMLCanvasElement>('stars');
+    if (stars) drawStars(stars);
+
+    // Reduced motion keeps the static gate frame: nothing is pinned or animated.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    track.classList.add('is-live');
+
+    const el = {
+      dawn: style('dawn'),
+      day: style('day'),
+      stars: style('stars'),
+      ground: style('ground'),
+      lights: style('lights'),
+      dashes: style('dashes'),
+      farCloud: style('farCloud'),
+      nearCloud: style('nearCloud'),
+      deck: style('deck'),
+      whiteout: style('whiteout'),
+      plane: style('plane'),
+      gear: track.querySelector<SVGElement>('[data-gear]')?.style,
+      silhouette: track.querySelector<SVGElement>('[data-silhouette]')?.style,
+      pass: style('pass'),
+      hud: style('hud'),
+      hint: style('hint'),
+      arrive: style('arrive'),
+    };
+    const phase = part('phase');
+    const groundSpeed = part('gs');
+    const altitude = part('alt');
+    const demoBar = document.querySelector<HTMLElement>('[data-demo-topbar]');
+
+    // Demo pages pin a bar above the theme. The stage sticks just below it,
+    // or at the very top when that bar is not sticky (as on phones).
+    let pinTop = 0;
+    function measure() {
+      if (demoBar) {
+        const sticky = getComputedStyle(demoBar).position === 'sticky';
+        track.style.setProperty('--av-pin-top', `${sticky ? Math.round(demoBar.getBoundingClientRect().height) : 0}px`);
+      }
+      pinTop = parseFloat(getComputedStyle(stage!).top) || 0;
+    }
+
+    function apply(f: PilotFrame) {
+      const set = (target: CSSStyleDeclaration | undefined, property: string, value: string | number) => {
+        target?.setProperty(property, String(value));
+      };
+      // Gate
+      set(el.pass, 'transform', `translate(${-60 * f.passOut}px, ${-90 * f.passOut}px) rotate(${-5 * f.passOut}deg)`);
+      set(el.pass, 'opacity', 1 - f.passOut);
+      set(el.pass, 'visibility', f.passOut >= 1 ? 'hidden' : 'visible');
+      set(el.hint, 'opacity', f.hintOpacity);
+      set(el.hud, 'opacity', f.hudOpacity);
+      // Runway
+      set(el.lights, 'transform', `translate3d(${f.lightsX}px, 0, 0)`);
+      set(el.dashes, 'transform', `translate3d(${f.dashesX}px, 0, 0)`);
+      set(el.ground, 'transform', `translate3d(0, ${f.groundY}px, 0)`);
+      set(el.ground, 'opacity', f.groundVisible ? 1 : 0);
+      // Sky
+      set(el.dawn, 'opacity', f.dawn);
+      set(el.day, 'opacity', f.day);
+      set(el.stars, 'opacity', f.stars);
+      // Cloud
+      set(el.farCloud, 'opacity', f.farCloud.opacity);
+      set(el.farCloud, 'transform', `translate3d(${f.farCloud.x}%, ${f.farCloud.y}%, 0)`);
+      set(el.nearCloud, 'opacity', f.nearCloud.opacity);
+      set(el.nearCloud, 'transform', `translate3d(${f.nearCloud.x}%, ${f.nearCloud.y}%, 0)`);
+      set(el.whiteout, 'opacity', f.whiteout);
+      set(el.deck, 'opacity', f.deckVisible ? 1 : 0);
+      set(el.deck, 'transform', `translate3d(${f.deckX}%, ${f.deckY}%, 0)`);
+      // Aircraft
+      set(el.plane, 'transform', `translate(${f.plane.x}%, ${f.plane.y}px) rotate(${f.plane.pitch}deg) scale(${f.plane.scale})`);
+      set(el.gear, 'opacity', f.gear);
+      set(el.silhouette, 'opacity', f.silhouette);
+      // Readouts
+      setText(groundSpeed, pad(f.groundSpeed, 3));
+      setText(altitude, pad(f.altitude, 5));
+      setText(phase, f.phase);
+      // Cruise
+      set(el.arrive, 'opacity', f.arrive);
+      set(el.arrive, 'visibility', f.arrive <= 0 ? 'hidden' : 'visible');
+      set(el.arrive, 'transform', `translate3d(0, ${(1 - f.arrive) * 24}px, 0)`);
+    }
+
+    let queued = false;
+    function tick() {
+      queued = false;
+      const p = scrollProgress(track.getBoundingClientRect().top, pinTop, track.offsetHeight, stage!.offsetHeight);
+      apply(pilotFrame(p, stage!.offsetHeight, stage!.offsetWidth > 800));
+    }
+    function ask() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(tick);
+    }
+
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', () => {
+      measure();
+      ask();
+    });
+    measure();
+    tick();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-aviation-scene="pilot"]').forEach(initPilotScene);
+</script>
+
+<style>
+  /* Static frame: one stage, not pinned. */
+  .track {
+    position: relative;
+  }
+  .stage {
+    position: relative;
+    height: calc(100vh - var(--studio-demo-offset, 0px));
+    height: calc(100svh - var(--studio-demo-offset, 0px));
+    min-height: 480px;
+    overflow: hidden;
+    background: var(--night);
+    color: #fff;
+  }
+
+  /* Live: the track is the scroll distance and the stage pins inside it. */
+  .track.is-live {
+    height: 520vh;
+  }
+  .track.is-live .stage {
+    position: sticky;
+    top: var(--av-pin-top, var(--studio-demo-offset, 0px));
+    height: calc(100vh - var(--av-pin-top, var(--studio-demo-offset, 0px)));
+    height: calc(100svh - var(--av-pin-top, var(--studio-demo-offset, 0px)));
+    min-height: 0;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+  }
+  .sky.night {
+    background: linear-gradient(#060918 0%, #111a3d 48%, #3b2b52 64%, #b9653a 71%, #ffb86b 73%);
+  }
+  .sky.dawn {
+    background: linear-gradient(#182a63 0%, #5672c4 45%, #f1b98a 68%, #ffe1b0 73%);
+    opacity: 0;
+  }
+  .sky.day {
+    background: linear-gradient(#0b3fb0 0%, #2c6fe6 50%, #9cc7ff 100%);
+    opacity: 0;
+  }
+  .stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+  }
+  .ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 70%;
+    height: 100%;
+    background: linear-gradient(#0b0d14, #05060a 40%);
+    border-top: 1px solid rgba(255, 190, 110, 0.55);
+    will-change: transform;
+  }
+  .lights,
+  .dashes {
+    position: absolute;
+    left: 0;
+    width: 400%;
+    will-change: transform;
+  }
+  .lights {
+    top: 14px;
+    height: 8px;
+    background: radial-gradient(circle, #ffd58a 0 2.2px, rgba(255, 213, 138, 0.25) 3px, transparent 4.5px) 0 0/120px 8px
+      repeat-x;
+  }
+  .dashes {
+    top: 17%;
+    height: 4px;
+    opacity: 0.55;
+    background: repeating-linear-gradient(90deg, #e9ecf5 0 64px, transparent 64px 160px);
+  }
+  .clouds {
+    position: absolute;
+    left: -25%;
+    width: 150%;
+    height: 70%;
+    top: 0;
+    opacity: 0;
+    will-change: transform;
+    background:
+      radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)) 4% 20%/42% 60% no-repeat,
+      radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)) 46% 70%/50% 70% no-repeat,
+      radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)) 96% 25%/44% 56% no-repeat;
+  }
+  .clouds.near {
+    left: -40%;
+    width: 180%;
+    height: 90%;
+  }
+  .deck {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    bottom: 0;
+    height: 40%;
+    opacity: 0;
+    will-change: transform;
+    background:
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 2% 34%/30% 44% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 30% 22%/34% 50% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 62% 36%/32% 44% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 96% 24%/34% 50% no-repeat,
+      linear-gradient(rgba(244, 246, 251, 0) 28%, var(--paper) 52%);
+  }
+  .whiteout {
+    background: var(--paper);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .plane {
+    position: absolute;
+    left: 50%;
+    bottom: calc(30% - 5px);
+    width: min(128vw, 960px);
+    transform: translate(-56%, 0);
+    transform-origin: 50% 96%;
+    will-change: transform;
+  }
+
+  .hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px max(16px, 4vw);
+    opacity: 0;
+    color: #fff;
+  }
+  .phase::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--theme-accent);
+    margin-right: 10px;
+  }
+  .read {
+    display: flex;
+    gap: 22px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud b {
+    font-weight: 500;
+    color: var(--theme-accent);
+  }
+
+  .pass {
+    position: absolute;
+    left: max(16px, 6vw);
+    top: 11%;
+    width: min(430px, calc(100% - 32px));
+    will-change: transform;
+  }
+
+  /* Closing words. In the scene the headline sits in the sky above the
+     aircraft and the line rests on the cloud deck below it, so neither can
+     run into the artwork however long the profile's text is. */
+  .arrive {
+    display: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .track.is-live .arrive {
+    display: block;
+  }
+  .arrive-head {
+    position: absolute;
+    left: max(16px, 6vw);
+    right: max(16px, 6vw);
+    top: 14%;
+    color: #fff;
+  }
+  .arrive-line {
+    position: absolute;
+    left: max(16px, 6vw);
+    right: max(16px, 6vw);
+    top: 68%;
+    margin: 0;
+    max-width: 58ch;
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+  .headline {
+    font-family: var(--av-display);
+    font-stretch: 120%;
+    font-weight: 800;
+    font-size: clamp(34px, 9vw, 76px);
+    line-height: 0.98;
+    margin: 10px 0 0;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    max-width: 14ch;
+  }
+  .headline.medium {
+    font-size: clamp(28px, 7.4vw, 54px);
+    line-height: 1;
+    max-width: 20ch;
+  }
+  .headline.small {
+    font-size: clamp(22px, 5.6vw, 40px);
+    line-height: 1.04;
+    max-width: 26ch;
+  }
+
+  .hint {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    text-align: center;
+    color: #fff;
+    opacity: 0.9;
+  }
+  .track.is-live .hint {
+    display: block;
+  }
+
+  /* The same closing words as plain text, for when the scene does not play. */
+  .lead {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 44px max(16px, 6vw) 0;
+  }
+  .lead-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .lead .headline {
+    margin-top: 0;
+  }
+  .lead p {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+  .track.is-live + .lead {
+    display: none;
+  }
+
+  @media print {
+    .track,
+    .track.is-live {
+      display: none;
+    }
+    .lead,
+    .track.is-live + .lead {
+      display: block;
+      padding: 0 0 24px;
+    }
+  }
+</style>

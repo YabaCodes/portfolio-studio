@@ -2,7 +2,7 @@
 import type { PortfolioProfile } from '../schema/profile.schema';
 import { buildIdentityCard } from '../packs/aviation/lib/identityCard';
 import { getHeadings, type AviationPreset } from '../packs/aviation/lib/headings';
-import IdentityCard from '../packs/aviation/IdentityCard.astro';
+import PilotScene from '../packs/aviation/scenes/pilot/PilotScene.astro';
 import CareerLog from '../packs/aviation/CareerLog.astro';
 
 interface Props {
@@ -29,9 +29,15 @@ const sampleLabel = availability?.show && availability.label ? availability.labe
     <p>{data.profile.location} · {data.contact.email}</p>
   </header>
 
-  <div class="av-card-stand">
-    <IdentityCard card={card} headings={headings} sampleLabel={sampleLabel} />
-  </div>
+  {preset === 'aviation-pilot' && (
+    <PilotScene
+      card={card}
+      headings={headings}
+      headline={data.profile.tagline}
+      line={data.profile.summary[0] ?? ''}
+      sampleLabel={sampleLabel}
+    />
+  )}
 
   <CareerLog data={data} headings={headings} />
 </div>
@@ -62,13 +68,6 @@ const sampleLabel = availability?.show && availability.label ? availability.labe
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  [data-aviation-root] .av-card-stand {
-    background: var(--night);
-    padding: 48px max(16px, 6vw);
-  }
-  [data-aviation-root] .av-card-stand > * {
-    max-width: 430px;
-  }
   [data-aviation-root] .av-print-header {
     display: none;
   }
@@ -76,9 +75,6 @@ const sampleLabel = availability?.show && availability.label ? availability.labe
   @media print {
     [data-aviation-root] {
       background: #fff;
-    }
-    [data-aviation-root] .av-card-stand {
-      display: none;
     }
     [data-aviation-root] .av-print-header {
       display: block;

@@ -22,6 +22,7 @@ const must = [
   'data-aviation-root', 'data-aviation-card', 'data-aviation-log', 'data-aviation-print-header',
   'Liya Bekele', 'Boarding pass', 'Cadet, 2016', 'First Officer, 2021',
   'WPT 01', 'WPT 03', 'Route flown', 'Cleared to contact', 'liya@example.com',
+  'data-aviation-scene="pilot"', 'data-stage', 'At gate', 'Calm hands, clear calls, on time.',
 ];
 const mustNot = ['Ten years in the air', 'JETFO', 'TURBO', '<form', 'undefined', 'NaN'];
 

@@ -106,3 +106,13 @@ export function pilotFrame(p: number, stageHeight: number, wide: boolean): Pilot
     arrive: smoothstep(mapRange(p, 0.86, 0.95)),
   };
 }
+
+/**
+ * Scroll progress through a pinned track, 0 to 1. `trackTop` is the track's
+ * viewport top, and `pinTop` is where the stage sticks (0, or the height of a
+ * bar pinned above it). Progress starts when the track reaches that line.
+ */
+export function scrollProgress(trackTop: number, pinTop: number, trackHeight: number, stageHeight: number): number {
+  const span = trackHeight - stageHeight;
+  return span <= 0 ? 0 : clamp01((pinTop - trackTop) / span);
+}
