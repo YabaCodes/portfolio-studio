@@ -1,0 +1,770 @@
+---
+import type { IdentityCardData } from '../../lib/identityCard';
+import type { AviationHeadings } from '../../lib/headings';
+import { PANELS } from '../../lib/hangarScene';
+import { headlineSize } from '../../lib/sceneText';
+import IdentityCard from '../../IdentityCard.astro';
+import Hangar from '../supply/Hangar.astro';
+import ParkedAircraft from '../supply/ParkedAircraft.astro';
+import InspectionPanel from './InspectionPanel.astro';
+
+interface Props {
+  card: IdentityCardData;
+  headings: AviationHeadings;
+  /** Closing headline of the scene: the profile's tagline. */
+  headline: string;
+  /** Closing line of the scene: the first summary paragraph. May be empty. */
+  line: string;
+  /** Who signs the release stamp: the person's name. */
+  signer: string;
+  sampleLabel?: string;
+}
+
+const { card, headings, headline, line, signer, sampleLabel } = Astro.props;
+const size = headlineSize(headline);
+// Five tracker dots: one per panel, and one for the release.
+const dots = PANELS.length + 1;
+---
+
+<!--
+  A hangar check: the lamps come on in a dark hangar, the view walks along the
+  aircraft while four open panels are inspected and closed, a release stamp
+  lands with the person's name, and a tug tows the aircraft out at dawn.
+
+  Static by default: one stage showing the lit hangar, the identity card and
+  the first open panel, with the closing words as plain text underneath. The
+  darkness at the start belongs to the playing scene only, so a page that does
+  not play never opens on a near-black picture. The client script adds
+  `is-live` (see scenePlayer.ts), which pins the stage and plays the check
+  against scroll position.
+-->
+<section data-aviation-scene="hangar" class="track" aria-label="A hangar inspection and release to service">
+  <div data-stage class="stage">
+    <div class="layer sky night"></div>
+    <div class="layer sky dawn" data-el="dawn"></div>
+    <div class="layer sky day" data-el="day"></div>
+    <canvas class="stars" data-el="stars" aria-hidden="true"></canvas>
+
+    <div class="world" data-el="world" aria-hidden="true">
+      <!-- Airport buildings on the horizon, seen once the hangar is left behind. -->
+      <svg class="far" viewBox="0 0 2400 130" preserveAspectRatio="none">
+        <g fill="#0d1433">
+          <rect x="60" y="78" width="320" height="52"></rect>
+          <rect x="120" y="62" width="150" height="20"></rect>
+          <path d="M470 130V40h10V22h26v18h10v90z"></path>
+          <rect x="462" y="14" width="62" height="12" rx="3"></rect>
+          <path d="M620 130V92q110-46 220 0v38z"></path>
+          <path d="M860 130V96q90-38 180 0v34z"></path>
+          <rect x="1120" y="84" width="420" height="46"></rect>
+          <rect x="1200" y="70" width="120" height="16"></rect>
+          <path d="M1640 130V88q120-50 240 0v42z"></path>
+          <rect x="1960" y="80" width="300" height="50"></rect>
+          <rect x="2290" y="96" width="110" height="34"></rect>
+        </g>
+        <g fill="#ffcf7a" opacity=".7">
+          <rect x="478" y="17" width="30" height="5"></rect>
+          <rect x="140" y="92" width="6" height="5"></rect>
+          <rect x="200" y="92" width="6" height="5"></rect>
+          <rect x="1180" y="98" width="6" height="5"></rect>
+          <rect x="1300" y="98" width="6" height="5"></rect>
+          <rect x="2010" y="94" width="6" height="5"></rect>
+        </g>
+      </svg>
+      <div class="ground">
+        <div class="apron-lights" data-el="apronLights"></div>
+        <div class="apron-line" data-el="apronLine"></div>
+      </div>
+
+      <svg class="fg" data-el="fg" viewBox="0 0 1200 600">
+        <defs>
+          <radialGradient id="av-hangar-torch">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".55"></stop>
+            <stop offset=".6" stop-color="#fff6dc" stop-opacity=".18"></stop>
+            <stop offset="1" stop-color="#fff6dc" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <!-- A longer hangar than the supply scene's, so the view can walk from the engine to the nose. -->
+        <Hangar left={-2600} right={2300} lampFrom={-1950} lampTo={2145} />
+        <!-- On the hangar floor behind the aircraft: a work stand, a toolbox and cones. -->
+        <g data-el="kit">
+          <path
+            d="M366 410V470M424 410V470M360 407H430M360 407V380H430V407M360 410L318 470M346 430H360M332 450H360"
+            fill="none"
+            stroke="#f2c230"
+            stroke-width="4"
+            stroke-linecap="round"></path>
+          <rect x="452" y="456" width="30" height="14" rx="2" fill="#c8402f"></rect>
+          <g fill="#ff8a1f">
+            <path d="M252 470L260 446L268 470Z"></path>
+            <path d="M1012 470L1020 446L1028 470Z"></path>
+          </g>
+        </g>
+        <ParkedAircraft marker={false}>
+          <!-- The landing gear again, in a lighter metal: under these lamps it is one of the four checks. -->
+          <g>
+            <path d="M-560 372V448" stroke="#6b759c" stroke-width="9"></path>
+            <circle cx="-576" cy="456" r="14" fill="#11141f"></circle>
+            <circle cx="-544" cy="456" r="14" fill="#11141f"></circle>
+            <path d="M800 372V446" stroke="#6b759c" stroke-width="7"></path>
+            <circle cx="800" cy="457" r="12" fill="#11141f" stroke="#6b759c" stroke-width="2"></circle>
+            <circle cx="800" cy="457" r="4" fill="#aab2c6"></circle>
+          </g>
+          {PANELS.map((panel, index) => <InspectionPanel panel={panel} index={index} />)}
+          <!-- The tug that tows the aircraft out, coupled to the nose gear. -->
+          <g class="tug" data-el="tug">
+            <path d="M806 452H842" stroke="#56608f" stroke-width="5"></path>
+            <g transform="translate(838 0)">
+              <path d="M4 452V392Q4 384 12 384H42Q48 384 51 390L62 414H106Q118 414 118 426V452Z" fill="#f2b033"></path>
+              <path d="M12 392H40L50 414H12Z" fill="#16224d"></path>
+              <rect x="0" y="444" width="122" height="8" rx="3" fill="#39447a"></rect>
+              <circle cx="26" cy="456" r="12" fill="#11141f"></circle>
+              <circle cx="96" cy="456" r="12" fill="#11141f"></circle>
+              <circle class="beacon" cx="26" cy="380" r="4.5" fill="#ff8a1f"></circle>
+            </g>
+          </g>
+        </ParkedAircraft>
+      </svg>
+    </div>
+
+    <div class="dark" data-el="dark"></div>
+    <div class="deck" data-el="deck"></div>
+    <svg class="away" data-el="away" viewBox="0 0 600 152" aria-hidden="true">
+      <g fill="#f4f6fb">
+        <path d="M36 80C36 67 66 60 108 60L468 60C518 60 560 70 588 85C560 97 520 101 468 101L120 101C80 101 46 93 36 80Z"></path>
+        <path d="M58 64L26 8L66 8L138 60Z"></path>
+        <path d="M52 79L12 70L30 67L100 77Z"></path>
+        <path d="M318 93L226 129L254 129L382 97Z" fill="#c6cde0"></path>
+      </g>
+    </svg>
+
+    <div class="stamp" data-stamp data-el="stamp" aria-hidden="true">
+      <strong>Released to service</strong>
+      <span class="av-mono">Signed · {signer}</span>
+    </div>
+
+    <div class="hud av-mono" data-el="hud" aria-hidden="true">
+      <span class="state">
+        <ol class="steps" data-el="steps">
+          {Array.from({ length: dots }, (_, index) => <li class:list={[index === 0 && 'now']} />)}
+        </ol>
+        <b data-el="phase">Aircraft in</b>
+      </span>
+      <span class="count">
+        <span class="count-label">Tasks </span><b data-el="count">0/{PANELS.length}</b>
+      </span>
+    </div>
+
+    <div class="pass" data-el="pass">
+      <IdentityCard card={card} headings={headings} sampleLabel={sampleLabel} />
+    </div>
+
+    <div class="arrive" data-el="arrive" aria-hidden="true">
+      <div class="arrive-head">
+        <span class="av-mono">Released to service</span>
+        <h2 class:list={['headline', size]}>{headline}</h2>
+      </div>
+      {line && <p class="arrive-line" data-el="line">{line}</p>}
+    </div>
+
+    <div class="hint av-mono" data-el="hint" aria-hidden="true">Scroll to start the check ↓</div>
+  </div>
+</section>
+
+<div class="lead" data-aviation-lead>
+  <div class="lead-wrap">
+    <h2 class:list={['headline', size]}>{headline}</h2>
+    {line && <p>{line}</p>}
+  </div>
+</div>
+
+<script>
+  import { PANELS, hangarFrame, type HangarFrame } from '../../lib/hangarScene';
+  import { drawStars, playScene } from '../../lib/scenePlayer';
+
+  function setText(el: Element | null, text: string) {
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+
+  type Styled = HTMLElement | SVGElement;
+
+  function initHangarScene(track: HTMLElement) {
+    const stage = track.querySelector<HTMLElement>('[data-stage]');
+    if (!stage) return;
+    const part = <T extends Element = HTMLElement>(name: string) => track.querySelector<T>(`[data-el="${name}"]`);
+    const style = (name: string) => part<Styled>(name)?.style;
+
+    const stars = part<HTMLCanvasElement>('stars');
+    if (stars) drawStars(stars, 11);
+
+    const el = {
+      dawn: style('dawn'),
+      day: style('day'),
+      stars: style('stars'),
+      world: style('world'),
+      hangar: style('hangar'),
+      kit: style('kit'),
+      plane: style('plane'),
+      tug: style('tug'),
+      apronLights: style('apronLights'),
+      apronLine: style('apronLine'),
+      dark: style('dark'),
+      deck: style('deck'),
+      away: style('away'),
+      stamp: style('stamp'),
+      pass: style('pass'),
+      hud: style('hud'),
+      hint: style('hint'),
+      arrive: style('arrive'),
+    };
+    const lamps = Array.from(track.querySelectorAll<SVGElement>('[data-lamp]'), (lamp) => lamp.style);
+    const panels = Array.from(track.querySelectorAll<SVGElement>('[data-panel]'), (root) => ({
+      root,
+      cover: root.querySelector<SVGElement>('[data-el="cover"]')?.style,
+      light: root.querySelector<SVGElement>('[data-el="light"]')?.style,
+    }));
+    const phase = part('phase');
+    const count = part('count');
+    const steps = Array.from(part('steps')?.children ?? []);
+    const artwork = part<SVGElement>('fg');
+
+    // Pixels per unit of the artwork's 1200-wide view box.
+    let unitPx = 1;
+    function resize() {
+      unitPx = artwork ? artwork.getBoundingClientRect().width / 1200 || 1 : 1;
+    }
+
+    // Tracker and panels: the DOM is only touched when a state changes.
+    let shownDots = -1;
+    function showDots(filled: number) {
+      if (filled === shownDots) return;
+      shownDots = filled;
+      steps.forEach((dot, index) => {
+        dot.classList.toggle('done', index < filled);
+        dot.classList.toggle('now', index === filled);
+      });
+    }
+    const shownDone: Array<boolean | null> = panels.map(() => null);
+    function showDone(index: number, done: boolean) {
+      if (shownDone[index] === done) return;
+      shownDone[index] = done;
+      panels[index].root.classList.toggle('is-done', done);
+    }
+
+    const set = (target: CSSStyleDeclaration | undefined, property: string, value: string | number) => {
+      target?.setProperty(property, String(value));
+    };
+
+    function apply(f: HangarFrame) {
+      // Aircraft in: the task card leaves
+      set(el.pass, 'transform', `translate(${-60 * f.cardOut}px, ${-90 * f.cardOut}px) rotate(${-5 * f.cardOut}deg)`);
+      set(el.pass, 'opacity', 1 - f.cardOut);
+      set(el.hint, 'opacity', f.hintOpacity);
+      set(el.hud, 'opacity', f.hudOpacity);
+      // Lights on
+      set(el.dark, 'opacity', f.darkness);
+      lamps.forEach((lamp, index) => set(lamp, 'opacity', f.lamps[index] ?? 1));
+      // The view walks along the aircraft, then follows it out of the hangar
+      const shift = 30 - f.camera;
+      set(el.plane, 'transform', `translate(${shift + f.planeX}px, 0)`);
+      set(el.hangar, 'transform', `translate(${shift + f.hangarX}px, 0)`);
+      set(el.kit, 'transform', `translate(${shift + f.hangarX}px, 0)`);
+      const travelled = -f.hangarX * unitPx;
+      set(el.apronLights, 'transform', `translate3d(${-(travelled % 120)}px, 0, 0)`);
+      set(el.apronLine, 'transform', `translate3d(${-(travelled % 160)}px, 0, 0)`);
+      // The four checks
+      panels.forEach((panel, index) => {
+        const state = f.panels[index];
+        if (!state) return;
+        set(panel.cover, 'transform', `translate(${state.coverX}px, 0)`);
+        set(panel.light, 'opacity', state.light);
+        showDone(index, state.done);
+      });
+      // Sign-off and tow
+      set(el.stamp, 'opacity', f.stamp.opacity);
+      set(el.stamp, 'transform', `rotate(-7deg) scale(${f.stamp.scale})`);
+      set(el.tug, 'transform', `translate(${f.tug.x}px, 0)`);
+      set(el.tug, 'opacity', f.tug.opacity);
+      // Light and departure
+      set(el.dawn, 'opacity', f.dawn);
+      set(el.day, 'opacity', f.day);
+      set(el.stars, 'opacity', f.stars);
+      set(el.world, 'transform', `translate3d(0, ${f.worldY}px, 0)`);
+      set(el.deck, 'opacity', f.deck);
+      set(el.deck, 'transform', `translate3d(0, ${(1 - f.deck) * 20}%, 0)`);
+      set(el.away, 'opacity', f.away.opacity);
+      set(el.away, 'transform', `translate3d(${f.away.x}px, ${f.away.y}px, 0) rotate(-9deg) scale(${f.away.scale})`);
+      set(el.arrive, 'opacity', f.arrive);
+      set(el.arrive, 'visibility', f.arrive <= 0 ? 'hidden' : 'visible');
+      set(el.arrive, 'transform', `translate3d(0, ${(1 - f.arrive) * 24}px, 0)`);
+      // Tracker
+      setText(phase, f.trackerText);
+      setText(count, `${f.tasksDone}/${PANELS.length}`);
+      showDots(f.trackerDots);
+    }
+
+    /** Back to the static, lit frame: drop everything `apply` wrote. */
+    function reset() {
+      const written = [...Object.values(el), ...lamps, ...panels.flatMap((panel) => [panel.cover, panel.light])];
+      for (const target of written) {
+        for (const property of ['transform', 'opacity', 'visibility']) target?.removeProperty(property);
+      }
+      panels.forEach((_, index) => showDone(index, false));
+      setText(phase, 'Aircraft in');
+      setText(count, `0/${PANELS.length}`);
+      showDots(0);
+    }
+
+    playScene(track, stage, {
+      render: (progress) => apply(hangarFrame(progress, stage.offsetWidth, stage.offsetHeight, lamps.length)),
+      reset,
+      resize,
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-aviation-scene="hangar"]').forEach(initHangarScene);
+</script>
+
+<style>
+  /* Static frame: one stage, not pinned. */
+  .track {
+    position: relative;
+    /* Width of the artwork, and the height of the ground under it. */
+    --w: min(230vw, 1500px, 185vh);
+    --gh: calc(var(--w) * 0.10833);
+  }
+  .stage {
+    position: relative;
+    height: calc(100vh - var(--studio-demo-offset, 0px));
+    height: calc(100svh - var(--studio-demo-offset, 0px));
+    min-height: 480px;
+    overflow: hidden;
+    background: var(--night);
+    color: #fff;
+  }
+
+  /* Live: the track is the scroll distance and the stage pins inside it. */
+  .track.is-live {
+    height: 520vh;
+  }
+  .track.is-live .stage {
+    position: sticky;
+    top: var(--av-pin-top, var(--studio-demo-offset, 0px));
+    height: calc(100vh - var(--av-pin-top, var(--studio-demo-offset, 0px)));
+    height: calc(100svh - var(--av-pin-top, var(--studio-demo-offset, 0px)));
+    min-height: 0;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+  }
+  .sky.night {
+    background: linear-gradient(#060918 0%, #101a3e 55%, #2b2a55 78%, #5a3a55 100%);
+  }
+  .sky.dawn {
+    background: linear-gradient(#182a63 0%, #5672c4 42%, #f1b98a 74%, #ffe1b0 88%);
+    opacity: 0;
+  }
+  .sky.day {
+    background: linear-gradient(#0b3fb0 0%, #2c6fe6 50%, #9cc7ff 100%);
+    opacity: 0;
+  }
+  .stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+  }
+
+  /* The hangar and the apron outside it move as one. */
+  .world {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  .far {
+    position: absolute;
+    left: 0;
+    bottom: var(--gh);
+    width: calc(var(--w) * 2.4);
+    height: calc(var(--w) * 0.13);
+  }
+  .ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--gh);
+    background: linear-gradient(#11141f, #07080d 55%);
+    border-top: 1px solid rgba(255, 200, 130, 0.4);
+    overflow: hidden;
+  }
+  .apron-lights,
+  .apron-line {
+    position: absolute;
+    left: 0;
+    width: 400%;
+    will-change: transform;
+  }
+  .apron-lights {
+    top: 9px;
+    height: 8px;
+    background: radial-gradient(circle, #7fb2ff 0 2.2px, rgba(127, 178, 255, 0.3) 3px, transparent 4.5px) 0 0/120px 8px
+      repeat-x;
+  }
+  .apron-line {
+    top: 46%;
+    height: 4px;
+    opacity: 0.7;
+    background: repeating-linear-gradient(90deg, #f2c230 0 90px, transparent 90px 160px);
+  }
+  .fg {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: var(--w);
+    height: calc(var(--w) * 0.5);
+    transform: translateX(-44.6%);
+    overflow: visible;
+  }
+  .fg :global(g) {
+    will-change: transform;
+  }
+  /* Hidden until it arrives for the tow; its beacon flashes only while the scene plays. */
+  .tug {
+    opacity: 0;
+  }
+  .beacon {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .track.is-live .beacon {
+    animation: av-hangar-beacon 1.4s ease-in-out infinite;
+  }
+  @keyframes av-hangar-beacon {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.14);
+      opacity: 0.45;
+    }
+  }
+
+  /* The hangar before the lamps come on. Only the playing scene darkens it. */
+  .dark {
+    position: absolute;
+    inset: 0;
+    background: #03050e;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .deck {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    bottom: 0;
+    height: 40%;
+    opacity: 0;
+    will-change: transform;
+    background:
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 2% 34%/30% 44% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 30% 22%/34% 50% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 62% 36%/32% 44% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 96% 24%/34% 50% no-repeat,
+      linear-gradient(rgba(244, 246, 251, 0) 28%, var(--paper) 52%);
+  }
+  /* The aircraft climbing away at the end. */
+  .away {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: min(34vw, 220px);
+    opacity: 0;
+    will-change: transform;
+  }
+
+  /* The release stamp, signed with the person's name. */
+  .stamp {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    width: min(82vw, 520px);
+    margin-left: calc(min(82vw, 520px) / -2);
+    border: 5px solid #3ddc97;
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #3ddc97;
+    text-align: center;
+    background: rgba(6, 20, 22, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .stamp strong {
+    display: block;
+    font-family: var(--av-display);
+    font-stretch: 120%;
+    font-weight: 800;
+    font-size: clamp(22px, 6.4vw, 40px);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .stamp span {
+    display: block;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px max(16px, 4vw);
+    opacity: 0;
+    color: #fff;
+  }
+  .state {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .steps {
+    --step-gap: 22px;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .steps li {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    margin-right: var(--step-gap);
+  }
+  .steps li:last-child {
+    margin-right: 0;
+  }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 2px;
+    width: var(--step-gap);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .steps li.done {
+    background: #fff;
+    border-color: #fff;
+  }
+  .steps li.done::after {
+    background: #fff;
+  }
+  .steps li.now {
+    background: var(--accent-text);
+    border-color: var(--accent-text);
+    box-shadow: 0 0 0 4px rgba(255, 178, 62, 0.25);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-text) 25%, transparent);
+  }
+  .hud span {
+    white-space: nowrap;
+  }
+  .hud b {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-readout);
+  }
+  .count {
+    opacity: 0.85;
+  }
+  @media (max-width: 520px) {
+    .count-label {
+      display: none;
+    }
+  }
+  /* Narrow phones: tighten the tracker so it stays on one line. */
+  @media (max-width: 380px) {
+    .hud {
+      gap: 10px;
+      padding-inline: 12px;
+      letter-spacing: 0.06em;
+    }
+    .state {
+      gap: 10px;
+    }
+    .steps {
+      --step-gap: 14px;
+    }
+  }
+  @media (max-width: 340px) {
+    .hud {
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .steps {
+      --step-gap: 10px;
+    }
+  }
+
+  .pass {
+    position: absolute;
+    left: max(16px, 6vw);
+    top: 9%;
+    width: min(430px, calc(100% - 32px));
+    will-change: transform;
+  }
+
+  /* Closing words. In the scene the headline sits in the sky above the
+     departing aircraft and the line rests on the cloud deck below it, so
+     neither can run into the artwork however long the profile's text is. */
+  .arrive {
+    display: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .track.is-live .arrive {
+    display: block;
+  }
+  .arrive-head {
+    position: absolute;
+    left: max(16px, 6vw);
+    right: max(16px, 6vw);
+    top: 14%;
+    color: #fff;
+  }
+  .arrive-line {
+    position: absolute;
+    left: max(16px, 6vw);
+    right: max(16px, 6vw);
+    top: 68%;
+    margin: 0;
+    max-width: 58ch;
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+  /* Short stages have room for fewer lines above the bottom edge. */
+  @media (max-height: 560px) {
+    .arrive-line {
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
+    }
+  }
+  .headline {
+    font-family: var(--av-display);
+    font-stretch: 120%;
+    font-weight: 800;
+    font-size: clamp(34px, 9vw, 76px);
+    line-height: 0.98;
+    margin: 10px 0 0;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    max-width: 14ch;
+  }
+  .headline.medium {
+    font-size: clamp(28px, 7.4vw, 54px);
+    line-height: 1;
+    max-width: 20ch;
+  }
+  .headline.small {
+    font-size: clamp(22px, 5.6vw, 40px);
+    line-height: 1.04;
+    max-width: 26ch;
+  }
+
+  .hint {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    text-align: center;
+    color: #fff;
+    opacity: 0.9;
+  }
+  .track.is-live .hint {
+    display: block;
+  }
+
+  /* The same closing words as plain text, for when the scene does not play. */
+  .lead {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 44px max(16px, 6vw) 0;
+  }
+  .lead-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .lead .headline {
+    margin-top: 0;
+  }
+  .lead p {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+  /* While the scene plays, its closing words are painted on the stage, which
+     assistive technology skips. This plain copy is what a screen reader
+     reads; it shows on screen only when the line is too long for the stage. */
+  @media not print {
+    .track.is-live:not(.is-clipped) + .lead,
+    .track.is-live.is-clipped + .lead .headline {
+      /* Hidden in place. Taking it out of the flow instead would stop the
+         browser keeping a reader's place in the log when the scene starts. */
+      height: 1px;
+      margin: 0 0 -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  .track.is-live.is-clipped + .lead p {
+    margin-top: 0;
+  }
+
+  @media print {
+    .track,
+    .track.is-live {
+      display: none;
+    }
+    .lead,
+    .track.is-live + .lead,
+    .track.is-live.is-clipped + .lead .headline {
+      display: block;
+      padding: 0 0 24px;
+      background: none;
+    }
+    .lead .headline {
+      font-size: 26px;
+      max-width: none;
+    }
+    .track.is-live.is-clipped + .lead p {
+      margin-top: 14px;
+    }
+  }
+</style>

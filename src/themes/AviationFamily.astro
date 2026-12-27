@@ -4,6 +4,7 @@ import { buildIdentityCard } from '../packs/aviation/lib/identityCard';
 import { getHeadings, type AviationPreset } from '../packs/aviation/lib/headings';
 import PilotScene from '../packs/aviation/scenes/pilot/PilotScene.astro';
 import SupplyScene from '../packs/aviation/scenes/supply/SupplyScene.astro';
+import HangarScene from '../packs/aviation/scenes/hangar/HangarScene.astro';
 import CareerLog from '../packs/aviation/CareerLog.astro';
 
 interface Props {
@@ -47,6 +48,17 @@ const sampleLabel = availability?.show && availability.label ? availability.labe
       headline={data.profile.tagline}
       line={data.profile.summary[0] ?? ''}
       location={data.profile.location}
+      sampleLabel={sampleLabel}
+    />
+  )}
+
+  {preset === 'aviation-hangar' && (
+    <HangarScene
+      card={card}
+      headings={headings}
+      headline={data.profile.tagline}
+      line={data.profile.summary[0] ?? ''}
+      signer={data.profile.name}
       sampleLabel={sampleLabel}
     />
   )}

@@ -1,7 +1,7 @@
 import type { LogBlock } from './careerLog';
 
 /** Presets the aviation family renders. Each new scene adds its preset here. */
-export type AviationPreset = 'aviation-pilot' | 'aviation-supply';
+export type AviationPreset = 'aviation-pilot' | 'aviation-supply' | 'aviation-hangar';
 
 export interface AviationHeadings {
   eyebrow: Record<LogBlock, string>;
@@ -57,6 +57,28 @@ const HEADINGS: Record<AviationPreset, AviationHeadings> = {
     cardFrom: 'Origin',
     cardTo: 'Destination',
     legPrefix: 'LEG',
+  },
+  'aviation-hangar': {
+    eyebrow: {
+      metrics: 'Tech log',
+      experience: 'Work orders',
+      projects: 'Major checks',
+      competencies: 'Authorisations',
+      education: 'Training record',
+      contact: 'Duty contact',
+    },
+    title: {
+      metrics: 'The numbers that matter first',
+      experience: 'Experience, one task card at a time',
+      projects: 'Selected work',
+      competencies: 'Licences and type ratings',
+      education: 'Education and training',
+      contact: 'Get in touch',
+    },
+    cardTitle: 'Task card',
+    cardFrom: 'Started as',
+    cardTo: 'Now',
+    legPrefix: 'TASK',
   },
 };
 

@@ -85,6 +85,15 @@ export const SHOWCASE_DEMOS: DemoShowcaseItem[] = [
     blurb: 'A spare part travels the globe to a grounded aircraft, then a logistics-worded career record.',
   },
   {
+    slug: 'aviation-hangar',
+    clientSlug: '_demo-technician',
+    category: 'Aviation',
+    label: 'Aviation: Technician',
+    audience: 'Aircraft technicians and maintenance engineers',
+    themeName: 'Aviation Technician: Hangar check',
+    blurb: 'A hangar check from lights-on to release to service, then a maintenance-worded career record.',
+  },
+  {
     slug: 'engineer-dark',
     clientSlug: '_demo-engineer',
     category: 'Engineers',

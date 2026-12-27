@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technician portfolio prototype</title>
+<meta name="claude:search" content="A throwaway prototype of a portfolio website for an aircraft technician or maintenance engineer. Scrolling plays a hangar check: a task card with the person's name beside a dark aircraft, the hangar lights coming on, an inspection moving along the aircraft as open panels are checked and closed, a release to service stamp carrying the person's name, and the aircraft towed out into the dawn, followed by a short readable career record with dials, a list of roles and contact details. The profile shown is a made-up sample. Scroll-driven animation, aviation theme, digital CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world: floodlit apron at night to daylight sky. Pinned scene, then a plain readable record. */
+  --night:#070b1a; --amber:#ffb23e; --sky:#2c6fe6; --navy:#16224d; --paper:#f4f6fb; --ink:#0d1530; --muted:#5a6482;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"Archivo",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --w:min(230vw,1500px,185vh); --gh:calc(var(--w)*.10833);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.track{height:520vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night);color:#fff}
+.still .track{height:auto}.still .stage{position:relative}
+.layer{position:absolute;inset:0}
+.sky.night{background:linear-gradient(#060918 0%,#101a3e 55%,#2b2a55 78%,#5a3a55 100%)}
+.sky.dawn{background:linear-gradient(#182a63 0%,#5672c4 42%,#f1b98a 74%,#ffe1b0 88%);opacity:0}
+.sky.day{background:linear-gradient(#0b3fb0 0%,#2c6fe6 50%,#9cc7ff 100%);opacity:0}
+.stars{width:100%;height:70%;position:absolute;top:0;left:0}
+.world{position:absolute;inset:0;will-change:transform}
+.far{position:absolute;left:0;bottom:var(--gh);width:calc(var(--w)*2.4);height:calc(var(--w)*.13);will-change:transform}
+.ground{position:absolute;left:0;right:0;bottom:0;height:var(--gh);background:linear-gradient(#11141f,#07080d 55%);border-top:1px solid rgba(255,200,130,.4);overflow:hidden}
+.edge,.line{position:absolute;left:0;width:400%;will-change:transform}
+.edge{top:9px;height:8px;background:radial-gradient(circle,#7fb2ff 0 2.2px,rgba(127,178,255,.3) 3px,transparent 4.5px) 0 0/120px 8px repeat-x}
+.line{top:46%;height:4px;opacity:.7;background:repeating-linear-gradient(90deg,#f2c230 0 90px,transparent 90px 160px)}
+.fg{position:absolute;left:50%;bottom:0;width:var(--w);height:calc(var(--w)*.5);transform:translateX(-44.6%);overflow:visible}
+.fg g{will-change:transform}
+.beacon{animation:blink 1.2s steps(1) infinite}
+@keyframes blink{0%,18%{opacity:1}19%,100%{opacity:.15}}
+.deck{position:absolute;left:-10%;width:120%;bottom:0;height:40%;opacity:0;will-change:transform;
+  background:
+  radial-gradient(closest-side,var(--paper) 50%,rgba(244,246,251,0)) 2% 34%/30% 44% no-repeat,
+  radial-gradient(closest-side,var(--paper) 50%,rgba(244,246,251,0)) 30% 22%/34% 50% no-repeat,
+  radial-gradient(closest-side,var(--paper) 50%,rgba(244,246,251,0)) 62% 36%/32% 44% no-repeat,
+  radial-gradient(closest-side,var(--paper) 50%,rgba(244,246,251,0)) 96% 24%/34% 50% no-repeat,
+  linear-gradient(rgba(244,246,251,0) 28%,var(--paper) 52%)}
+.dark{position:absolute;inset:0;background:#03050e;opacity:.8;pointer-events:none}
+.stamp{position:absolute;left:50%;top:12%;width:min(82vw,520px);margin-left:calc(min(82vw,520px)/-2);border:5px solid #3ddc97;border-radius:10px;padding:14px 18px;color:#3ddc97;text-align:center;opacity:0;background:rgba(6,20,22,.55);will-change:transform}
+.stamp strong{display:block;font-family:var(--display);font-stretch:120%;font-weight:800;font-size:clamp(22px,6.4vw,40px);line-height:1.05;letter-spacing:.02em;text-transform:uppercase}
+.stamp span{display:block;margin-top:6px}
+.pulse{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.14);opacity:.45}}
+.away{position:absolute;left:0;top:0;width:min(34vw,220px);opacity:0;will-change:transform}
+</style>
+<section class="track" aria-label="A hangar inspection and release to service">
+<div class="stage" id="stage">
+  <div class="layer sky night"></div>
+  <div class="layer sky dawn" id="dawn"></div>
+  <div class="layer sky day" id="day"></div>
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+
+  <div class="world" id="world" aria-hidden="true">
+    <svg class="far" id="far" viewBox="0 0 2400 130" preserveAspectRatio="none">
+      <g fill="#0d1433">
+        <rect x="60" y="78" width="320" height="52"/><rect x="120" y="62" width="150" height="20"/>
+        <path d="M470 130V40h10V22h26v18h10v90z"/><rect x="462" y="14" width="62" height="12" rx="3"/>
+        <path d="M620 130V92q110-46 220 0v38z"/><path d="M860 130V96q90-38 180 0v34z"/>
+        <rect x="1120" y="84" width="420" height="46"/><rect x="1200" y="70" width="120" height="16"/>
+        <path d="M1640 130V88q120-50 240 0v42z"/><rect x="1960" y="80" width="300" height="50"/><rect x="2290" y="96" width="110" height="34"/>
+      </g>
+      <g fill="#ffcf7a" opacity=".7"><rect x="478" y="17" width="30" height="5"/><rect x="140" y="92" width="6" height="5"/><rect x="200" y="92" width="6" height="5"/><rect x="1180" y="98" width="6" height="5"/><rect x="1300" y="98" width="6" height="5"/><rect x="2010" y="94" width="6" height="5"/></g>
+    </svg>
+    <div class="ground"><div class="edge" id="edge"></div><div class="line" id="line"></div></div>
+
+    <svg class="fg" id="fg" viewBox="0 0 1200 600">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcff"/><stop offset=".6" stop-color="#dfe4ee"/><stop offset="1" stop-color="#aab2c6"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1330"/><stop offset=".55" stop-color="#1b2550"/><stop offset="1" stop-color="#141b3c"/></linearGradient>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c9" stop-opacity=".34"/><stop offset="1" stop-color="#fff1c9" stop-opacity="0"/></linearGradient>
+        <radialGradient id="torch"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff6dc" stop-opacity=".18"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g id="hangar">
+        <rect x="-2600" y="-900" width="4900" height="1370" fill="url(#wall)"/>
+        <path d="M-2600 150H2300M-2600 300H2300" stroke="#222c5c" stroke-width="2"/>
+        <rect x="-2500" y="-900" width="14" height="1370" fill="#27326a"/><rect x="-2200" y="-900" width="14" height="1370" fill="#27326a"/><rect x="-1900" y="-900" width="14" height="1370" fill="#27326a"/><rect x="-1600" y="-900" width="14" height="1370" fill="#27326a"/><rect x="-1300" y="-900" width="14" height="1370" fill="#27326a"/><rect x="-1000" y="-900" width="14" height="1370" fill="#27326a"/><rect x="-700" y="-900" width="14" height="1370" fill="#27326a"/><rect x="-400" y="-900" width="14" height="1370" fill="#27326a"/><rect x="-100" y="-900" width="14" height="1370" fill="#27326a"/><rect x="200" y="-900" width="14" height="1370" fill="#27326a"/><rect x="500" y="-900" width="14" height="1370" fill="#27326a"/><rect x="800" y="-900" width="14" height="1370" fill="#27326a"/><rect x="1100" y="-900" width="14" height="1370" fill="#27326a"/><rect x="1400" y="-900" width="14" height="1370" fill="#27326a"/><rect x="1700" y="-900" width="14" height="1370" fill="#27326a"/><rect x="2000" y="-900" width="14" height="1370" fill="#27326a"/>
+        <rect x="-2600" y="-900" width="4900" height="860" fill="#0a0f26"/>
+        <path d="M-2600 -40H2300M-2600 -6H2300M-2600 -40L-2540 -6L-2480 -40M-2480 -40L-2420 -6L-2360 -40M-2360 -40L-2300 -6L-2240 -40M-2240 -40L-2180 -6L-2120 -40M-2120 -40L-2060 -6L-2000 -40M-2000 -40L-1940 -6L-1880 -40M-1880 -40L-1820 -6L-1760 -40M-1760 -40L-1700 -6L-1640 -40M-1640 -40L-1580 -6L-1520 -40M-1520 -40L-1460 -6L-1400 -40M-1400 -40L-1340 -6L-1280 -40M-1280 -40L-1220 -6L-1160 -40M-1160 -40L-1100 -6L-1040 -40M-1040 -40L-980 -6L-920 -40M-920 -40L-860 -6L-800 -40M-800 -40L-740 -6L-680 -40M-680 -40L-620 -6L-560 -40M-560 -40L-500 -6L-440 -40M-440 -40L-380 -6L-320 -40M-320 -40L-260 -6L-200 -40M-200 -40L-140 -6L-80 -40M-80 -40L-20 -6L40 -40M40 -40L100 -6L160 -40M160 -40L220 -6L280 -40M280 -40L340 -6L400 -40M400 -40L460 -6L520 -40M520 -40L580 -6L640 -40M640 -40L700 -6L760 -40M760 -40L820 -6L880 -40M880 -40L940 -6L1000 -40M1000 -40L1060 -6L1120 -40M1120 -40L1180 -6L1240 -40M1240 -40L1300 -6L1360 -40M1360 -40L1420 -6L1480 -40M1480 -40L1540 -6L1600 -40M1600 -40L1660 -6L1720 -40M1720 -40L1780 -6L1840 -40M1840 -40L1900 -6L1960 -40M1960 -40L2020 -6L2080 -40M2080 -40L2140 -6L2200 -40M2200 -40L2260 -6L2320 -40" fill="none" stroke="#3a4686" stroke-width="3"/>
+        <rect x="-2600" y="470" width="4900" height="300" fill="#1a2140"/>
+        <path d="M-2600 470H2300" stroke="#3a4686" stroke-width="2"/>
+        <path d="M-2600 520H2300" stroke="#f2c230" stroke-width="4" stroke-dasharray="46 22" opacity=".55"/>
+        <path d="M-1950 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="-1970" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M-1966 34H-1934L-1760 470H-2140Z" fill="url(#cone)"/><rect x="-1970" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M-1595 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="-1615" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M-1611 34H-1579L-1405 470H-1785Z" fill="url(#cone)"/><rect x="-1615" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M-1240 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="-1260" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M-1256 34H-1224L-1050 470H-1430Z" fill="url(#cone)"/><rect x="-1260" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M-885 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="-905" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M-901 34H-869L-695 470H-1075Z" fill="url(#cone)"/><rect x="-905" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M-530 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="-550" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M-546 34H-514L-340 470H-720Z" fill="url(#cone)"/><rect x="-550" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M-175 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="-195" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M-191 34H-159L15 470H-365Z" fill="url(#cone)"/><rect x="-195" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M180 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="160" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M164 34H196L370 470H-10Z" fill="url(#cone)"/><rect x="160" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M535 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="515" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M519 34H551L725 470H345Z" fill="url(#cone)"/><rect x="515" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M890 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="870" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M874 34H906L1080 470H700Z" fill="url(#cone)"/><rect x="870" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M1245 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="1225" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M1229 34H1261L1435 470H1055Z" fill="url(#cone)"/><rect x="1225" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M1600 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="1580" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M1584 34H1616L1790 470H1410Z" fill="url(#cone)"/><rect x="1580" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g><path d="M1955 -6V22" stroke="#3a4686" stroke-width="3"/><rect x="1935" y="22" width="40" height="12" rx="3" fill="#39447a"/><g class="lamp" opacity="0"><path d="M1939 34H1971L2145 470H1765Z" fill="url(#cone)"/><rect x="1935" y="22" width="40" height="12" rx="3" fill="#fff1c9"/></g>
+        <rect x="2300" y="-900" width="60" height="1670" fill="#070a18"/>
+        <path d="M2300 -900V770" stroke="#f2c230" stroke-width="4" stroke-dasharray="26 26" opacity=".7"/>
+        <g fill="none" stroke="#f2c230" stroke-width="4" stroke-linecap="round"><path d="M366 410V470M424 410V470M360 407H430M360 407V380H430V407M360 410L318 470M346 430H360M332 450H360"/></g>
+        <rect x="452" y="456" width="30" height="14" rx="2" fill="#c8402f"/>
+        <g fill="#ff8a1f"><path d="M252 470L260 446L268 470Z"/><path d="M1012 470L1020 446L1028 470Z"/></g>
+      </g>
+      <g id="gPlane"><g transform="translate(505 0)">
+        <path d="M-560 372V448" stroke="#6b759c" stroke-width="9"/><circle cx="-576" cy="456" r="14" fill="#11141f"/><circle cx="-544" cy="456" r="14" fill="#11141f"/>
+        <path d="M800 372V446" stroke="#6b759c" stroke-width="7"/><circle cx="800" cy="457" r="12" fill="#11141f" stroke="#6b759c" stroke-width="2"/><circle cx="800" cy="457" r="4" fill="#aab2c6"/>
+        <path d="M-1400 200H820C900 200 972 240 1006 300C986 346 930 372 840 372H-1400Z" fill="url(#skin)"/>
+        <path d="M-1400 346H930C905 362 876 372 840 372H-1400Z" fill="#8e97ae"/>
+        <path d="M-1400 300H1004" stroke="#16224d" stroke-width="7"/><path d="M-1400 310H998" stroke="#ffb23e" stroke-width="4"/>
+        <path d="M880 236L930 240L952 262L886 262Z" fill="#1b2540"/>
+        <path d="M-330 322L170 322L120 344L-380 344Z" fill="#9aa3b8"/>
+        <path d="M-30 344H90L74 384H-10Z" fill="#7f889f"/>
+        <rect x="-70" y="380" width="200" height="66" rx="32" fill="#e3e7f0"/>
+        <ellipse cx="128" cy="413" rx="10" ry="31" fill="#1b2540"/><path d="M-40 396H96" stroke="#b9c1d4" stroke-width="3"/>
+        <g id="z0">
+          <rect x="6" y="398" width="48" height="34" rx="3" fill="#141a33"/><path d="M12 415.0H48" stroke="#ffb23e" stroke-width="2" stroke-dasharray="4 4"/>
+          <g class="cover"><rect x="6" y="398" width="48" height="34" rx="3" fill="#eef1f7" stroke="#8e97ae" stroke-width="2"/></g>
+          <circle class="torch" cx="30" cy="413" r="100" fill="url(#torch)" opacity="0"/>
+          <circle class="ring pulse" cx="30" cy="413" r="54" fill="none" stroke="#ffb23e" stroke-width="3.5"/>
+          <path class="tick" d="M18 413l9 9l17 -20" fill="none" stroke="#3ddc97" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+          <rect x="94" y="399" width="86" height="28" rx="4" fill="#0a0d16" opacity=".9"/>
+          <text class="lab" x="104" y="418" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="500" letter-spacing="1.5" fill="#ffb23e">ENGINE</text>
+        </g><g id="z1">
+          <rect x="322" y="341" width="66" height="24" rx="3" fill="#141a33"/><path d="M328 353.0H382" stroke="#ffb23e" stroke-width="2" stroke-dasharray="4 4"/>
+          <g class="cover"><rect x="322" y="341" width="66" height="24" rx="3" fill="#eef1f7" stroke="#8e97ae" stroke-width="2"/></g>
+          <circle class="torch" cx="355" cy="353" r="86" fill="url(#torch)" opacity="0"/>
+          <circle class="ring pulse" cx="355" cy="353" r="40" fill="none" stroke="#ffb23e" stroke-width="3.5"/>
+          <path class="tick" d="M343 353l9 9l17 -20" fill="none" stroke="#3ddc97" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+          <rect x="404" y="339" width="128" height="28" rx="4" fill="#0a0d16" opacity=".9"/>
+          <text class="lab" x="414" y="358" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="500" letter-spacing="1.5" fill="#ffb23e">HYDRAULICS</text>
+        </g><g id="z2">
+          <rect x="770" y="356" width="60" height="14" rx="3" fill="#141a33"/><path d="M776 363.0H824" stroke="#ffb23e" stroke-width="2" stroke-dasharray="4 4"/>
+          <g class="cover"><rect x="770" y="356" width="60" height="14" rx="3" fill="#eef1f7" stroke="#8e97ae" stroke-width="2"/></g>
+          <circle class="torch" cx="800" cy="440" r="90" fill="url(#torch)" opacity="0"/>
+          <circle class="ring pulse" cx="800" cy="440" r="44" fill="none" stroke="#ffb23e" stroke-width="3.5"/>
+          <path class="tick" d="M788 440l9 9l17 -20" fill="none" stroke="#3ddc97" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+          <rect x="852" y="426" width="117" height="28" rx="4" fill="#0a0d16" opacity=".9"/>
+          <text class="lab" x="862" y="445" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="500" letter-spacing="1.5" fill="#ffb23e">NOSE GEAR</text>
+        </g><g id="z3">
+          <rect x="852" y="310" width="52" height="24" rx="3" fill="#141a33"/><path d="M858 322.0H898" stroke="#ffb23e" stroke-width="2" stroke-dasharray="4 4"/>
+          <g class="cover"><rect x="852" y="310" width="52" height="24" rx="3" fill="#eef1f7" stroke="#8e97ae" stroke-width="2"/></g>
+          <circle class="torch" cx="878" cy="322" r="80" fill="url(#torch)" opacity="0"/>
+          <circle class="ring pulse" cx="878" cy="322" r="34" fill="none" stroke="#ffb23e" stroke-width="3.5"/>
+          <path class="tick" d="M866 322l9 9l17 -20" fill="none" stroke="#3ddc97" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+          <rect x="716" y="262" width="107" height="28" rx="4" fill="#0a0d16" opacity=".9"/>
+          <text class="lab" x="726" y="281" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="500" letter-spacing="1.5" fill="#ffb23e">AVIONICS</text>
+        </g>
+        <g id="tug">
+          <path d="M806 452H842" stroke="#56608f" stroke-width="5"/>
+          <g transform="translate(838 0)">
+            <path d="M4 452V392Q4 384 12 384H42Q48 384 51 390L62 414H106Q118 414 118 426V452Z" fill="#f2b033"/>
+            <path d="M12 392H40L50 414H12Z" fill="#16224d"/>
+            <rect x="0" y="444" width="122" height="8" rx="3" fill="#39447a"/>
+            <circle cx="26" cy="456" r="12" fill="#11141f"/><circle cx="96" cy="456" r="12" fill="#11141f"/>
+            <circle class="pulse" cx="26" cy="380" r="4.5" fill="#ff8a1f"/>
+          </g>
+        </g>
+      </g></g>
+    </svg>
+  </div>
+
+  <div class="dark" id="dark"></div>
+  <div class="deck" id="deck"></div>
+  <svg class="away" id="away" viewBox="0 0 600 152" aria-hidden="true"><g fill="#f4f6fb">
+    <path d="M36 80C36 67 66 60 108 60L468 60C518 60 560 70 588 85C560 97 520 101 468 101L120 101C80 101 46 93 36 80Z"/><path d="M58 64L26 8L66 8L138 60Z"/><path d="M52 79L12 70L30 67L100 77Z"/><path d="M318 93L226 129L254 129L382 97Z" fill="#c6cde0"/></g></svg>
+
+<style>
+.hud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(16px,4vw);opacity:0;color:#fff}
+.steps{display:flex;align-items:center;gap:0;list-style:none;margin:0;padding:0}
+.steps li{width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.6);position:relative;margin-right:22px}
+.steps li:last-child{margin-right:0}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:10px;top:2px;width:22px;height:2px;background:rgba(255,255,255,.35)}
+.steps li.done{background:#fff;border-color:#fff}.steps li.done::after{background:#fff}
+.steps li.now{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,178,62,.25)}
+.hud .state{display:flex;align-items:center;gap:14px}
+.hud b{font-weight:500;color:var(--amber)}
+.hud .uld{opacity:.85}
+.hud span{white-space:nowrap}
+.hud b{font-variant-numeric:tabular-nums}
+@media (max-width:520px){.hud .tl{display:none}}
+.pass{position:absolute;left:max(16px,6vw);top:9%;width:min(430px,calc(100% - 32px));background:#fbfcff;color:var(--ink);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden;will-change:transform;border-top:8px solid var(--amber)}
+.pass header{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1.5px solid var(--ink)}
+.pass header span:last-child{color:#b86a00}
+.pass .who{padding:14px 18px 6px}
+.pass h1{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.pass .role{margin:0;color:var(--muted)}
+.pass dl{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 0;border-top:1.5px solid var(--ink)}
+.pass dl div{padding:10px 18px;border-bottom:1px solid #c5cbdb}
+.pass dl div:nth-child(odd){border-right:1px solid #c5cbdb}
+.pass dt{color:var(--muted);font-size:11px}
+.pass dd{margin:2px 0 0;font-family:var(--display);font-stretch:110%;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.pass .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px}
+.pass .bars{flex:1;height:30px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 16px)}
+.pass .foot span{color:var(--muted);font-size:11px}
+.hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;opacity:.9}
+.arrive{position:absolute;left:max(16px,6vw);right:max(16px,6vw);top:14%;opacity:0;color:#fff}
+.arrive h2{font-family:var(--display);font-stretch:120%;font-weight:800;font-size:clamp(34px,9vw,76px);line-height:.98;margin:10px 0 12px;letter-spacing:-.015em;text-wrap:balance;max-width:15ch}
+.arrive p{margin:0;max-width:36ch;font-size:18px}
+</style>
+  <div class="stamp" id="stamp"><strong>Released to service</strong><span class="mono">Signed · Dawit Alemu</span></div>
+  <div class="hud mono" id="hud">
+    <span class="state"><ol class="steps" id="steps" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol><b id="phase">Aircraft in</b></span>
+    <span class="uld"><span class="tl">Tasks </span><b id="eta">0/4</b></span>
+  </div>
+
+  <div class="pass" id="pass">
+    <header class="mono"><span>Task card</span><span>Sample profile</span></header>
+    <div class="who">
+      <h1>Dawit Alemu</h1>
+      <p class="role">Licensed Aircraft Engineer, B1</p>
+    </div>
+    <dl>
+      <div><dt class="mono">Started as</dt><dd>Apprentice Technician, 2016</dd></div>
+      <div><dt class="mono">Now</dt><dd>Licensed Aircraft Engineer, 2021</dd></div>
+      <div><dt class="mono">Years licensed</dt><dd>6</dd></div>
+      <div><dt class="mono">Aircraft types</dt><dd>3</dd></div>
+    </dl>
+    <div class="foot"><div class="bars"></div><span class="mono" id="home">Addis Ababa</span></div>
+  </div>
+
+  <div class="arrive" id="arrive">
+    <span class="mono">Released to service</span>
+    <h2>Every aircraft leaves airworthy.</h2>
+    <p>Ten years in the hangar, six of them signing aircraft back into service. The full record is below.</p>
+  </div>
+
+  <div class="hint mono" id="hint">Scroll to start the check ↓</div>
+</div>
+</section>
+
+<style>
+.log{background:var(--paper);padding:8px max(16px,6vw) 72px}
+.log .wrap{max-width:980px;margin:0 auto;display:grid;gap:56px}
+.log h2{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.05;margin:6px 0 0;letter-spacing:-.01em}
+.eyebrow{color:var(--sky)}
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.gauge{text-align:center}
+.gauge svg{width:100%;max-width:150px;height:auto}
+.gauge .v{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:26px;fill:var(--ink)}
+.gauge p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.route{list-style:none;margin:26px 0 0;padding:0 0 0 30px;border-left:2px dashed #aab6d6;display:grid;gap:30px}
+.route li{position:relative}
+.route li::before{content:"";position:absolute;left:-39px;top:5px;width:14px;height:14px;background:var(--paper);border:3px solid var(--sky)}
+.route .wpt{color:var(--sky)}
+.route h3{font-family:var(--display);font-stretch:110%;font-weight:700;font-size:21px;margin:2px 0 4px}
+.route p{margin:0;max-width:62ch;color:#2a3352}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips span{border:1.5px solid var(--ink);border-radius:4px;padding:6px 14px;font-size:15px}
+.contact{background:var(--navy);color:#fff;border-radius:8px;padding:28px max(18px,4vw);border-top:8px solid var(--amber)}
+.contact h2{color:#fff}
+.contact ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.contact li span{display:block;color:var(--amber)}
+.note{color:var(--muted);font-size:14px;margin:0}
+@media (max-width:620px){.gauges{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main class="log">
+<div class="wrap">
+  <section>
+    <span class="mono eyebrow">Tech log</span>
+    <h2>The numbers that matter first</h2>
+    <div class="gauges"><div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#2c6fe6" stroke-width="8" stroke-dasharray="2 11.09"/><circle cx="60" cy="60" r="42" fill="none" stroke="#dbe1f0" stroke-width="2"/><text class="v" x="60" y="68" text-anchor="middle">6</text></svg><p>Years licensed</p></div><div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#2c6fe6" stroke-width="8" stroke-dasharray="2 11.09"/><circle cx="60" cy="60" r="42" fill="none" stroke="#dbe1f0" stroke-width="2"/><text class="v" x="60" y="68" text-anchor="middle">3</text></svg><p>Aircraft types</p></div><div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#ffb23e" stroke-width="8" stroke-dasharray="2 11.09"/><circle cx="60" cy="60" r="42" fill="none" stroke="#dbe1f0" stroke-width="2"/><text class="v" x="60" y="68" text-anchor="middle">14</text></svg><p>Heavy checks led</p></div><div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#ffb23e" stroke-width="8" stroke-dasharray="2 11.09"/><circle cx="60" cy="60" r="42" fill="none" stroke="#dbe1f0" stroke-width="2"/><text class="v" x="60" y="68" text-anchor="middle">6</text></svg><p>Technicians on shift</p></div></div>
+  </section>
+  <section>
+    <span class="mono eyebrow">Work orders</span>
+    <h2>Experience, one task card at a time</h2>
+    <ol class="route">
+      <li><span class="mono wpt">Task 03 · 2021 to now</span><h3>Licensed Aircraft Engineer, base maintenance</h3><p>Certifying staff on narrow-body heavy checks. Leads a six-person shift and has signed 14 aircraft back into service after C-checks.</p></li>
+      <li><span class="mono wpt">Task 02 · 2018 to 2021</span><h3>Aircraft Technician, line maintenance</h3><p>Turnaround and overnight checks, defect rectification and engine borescope inspections.</p></li>
+      <li><span class="mono wpt">Task 01 · 2016 to 2018</span><h3>Apprentice Technician</h3><p>Structured apprenticeship across airframe, engines and avionics workshops.</p></li>
+    </ol>
+  </section>
+  <section>
+    <span class="mono eyebrow">Authorisations</span>
+    <h2>Licences and type ratings</h2>
+    <div class="chips"><span>B1 maintenance licence</span><span>Boeing 737 type rating</span><span>Dash 8-400 type rating</span><span>Borescope inspection</span><span>Engine ground runs</span><span>Human factors</span></div>
+  </section>
+  <section class="contact">
+    <span class="mono" style="color:var(--amber)">Duty contact</span>
+    <h2>Reach Dawit directly</h2>
+    <ul>
+      <li><span class="mono">LinkedIn</span>linkedin.com/in/sample-profile</li>
+      <li><span class="mono">Email</span>dawit@example.com</li>
+      <li><span class="mono">Phone</span>+000 000 000 000</li>
+    </ul>
+  </section>
+  <p class="note">Prototype to judge the hangar scene. Dawit Alemu is a made-up sample profile, and every figure on this page is invented.</p>
+</div>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still)document.documentElement.classList.add('still');
+  var track=document.querySelector('.track'),stage=$('stage'),fg=$('fg');
+  var el={dawn:$('dawn'),day:$('day'),stars:$('stars'),world:$('world'),plane:$('gPlane'),hangar:$('hangar'),tug:$('tug'),dark:$('dark'),stamp:$('stamp'),edge:$('edge'),line:$('line'),deck:$('deck'),away:$('away'),pass:$('pass'),hud:$('hud'),hint:$('hint'),arrive:$('arrive'),phase:$('phase'),eta:$('eta'),steps:$('steps').children};
+  var lamps=[].slice.call(document.querySelectorAll('.lamp'));
+  var Z=[{n:'Engine',t:.24,w:48},{n:'Hydraulics',t:.36,w:66},{n:'Nose gear',t:.50,w:60},{n:'Avionics',t:.58,w:52}].map(function(z,i){var g=$('z'+i);z.cover=g.querySelector('.cover');z.torch=g.querySelector('.torch');z.ring=g.querySelector('.ring');z.tick=g.querySelector('.tick');z.lab=g.querySelector('.lab');z.done=null;return z});
+  var KEYS=[[0,30],[.30,30],[.36,355],[.42,355],[.50,840],[1,840]],lastTxt='',lastN=-1;
+
+  (function(){
+    var c=el.stars,w=c.width=c.offsetWidth,h=c.height=c.offsetHeight,x=c.getContext('2d'),s=11;
+    function r(){s=(s*16807)%2147483647;return s/2147483647}
+    for(var i=0;i<140;i++){var y=r()*h;x.globalAlpha=(1-y/h)*(.3+r()*.7);x.fillStyle='#fff';x.fillRect(r()*w,y,r()<.15?2:1,r()<.15?2:1)}
+  })();
+
+  function cl(v){return v<0?0:v>1?1:v}
+  function m(p,a,b){return cl((p-a)/(b-a))}
+  function ss(t){return t*t*(3-2*t)}
+  function camAt(p){for(var i=0;i<KEYS.length-1;i++){var a=KEYS[i],b=KEYS[i+1];if(p<=b[0])return a[1]+(b[1]-a[1])*ss(m(p,a[0],b[0]))}return KEYS[KEYS.length-1][1]}
+
+  function render(p){
+    var vh=stage.offsetHeight,vw=stage.offsetWidth,ppu=fg.getBoundingClientRect().width/1200;
+    var out=ss(m(p,.03,.13));
+    el.pass.style.transform='translate('+(-60*out)+'px,'+(-90*out)+'px) rotate('+(-5*out)+'deg)';
+    el.pass.style.opacity=1-out; el.pass.style.visibility=out>=1?'hidden':'visible';
+    el.hint.style.opacity=.9*(1-m(p,0,.04));
+    el.hud.style.opacity=m(p,.08,.14);
+    // lights on
+    el.dark.style.opacity=.8*(1-ss(m(p,.10,.21)));
+    for(var i=0;i<lamps.length;i++)lamps[i].setAttribute('opacity',m(p,.10+i*.008,.115+i*.008));
+    // walk the aircraft, then follow it out of the hangar
+    var cam=camAt(p),H=3300*ss(m(p,.80,.91)),roll=m(p,.89,.96);
+    el.plane.style.transform='translate('+(30-cam+1700*roll*roll)+'px,0)';
+    el.hangar.style.transform='translate('+(30-cam-H)+'px,0)';
+    el.edge.style.transform='translate3d('+(-((H*ppu)%120))+'px,0,0)';
+    el.line.style.transform='translate3d('+(-((H*ppu)%160))+'px,0,0)';
+    // checks
+    var n=0;
+    for(i=0;i<Z.length;i++){var z=Z[i],k=m(p,z.t,z.t+.05),d=k>=1;if(d)n++;
+      z.cover.style.transform='translate('+(-(z.w+8)*(1-ss(k)))+'px,0)';
+      z.torch.setAttribute('opacity',k>0&&k<1?Math.sin(Math.PI*k):0);
+      if(d!==z.done){z.done=d;z.ring.setAttribute('class',d?'ring':'ring pulse');z.ring.setAttribute('stroke',d?'#3ddc97':'#ffb23e');z.lab.setAttribute('fill',d?'#3ddc97':'#ffb23e');z.tick.setAttribute('opacity',d?1:0)}
+    }
+    // sign-off
+    var st=m(p,.66,.70),se=1-Math.pow(1-st,3);
+    el.stamp.style.opacity=st*(1-m(p,.78,.82));
+    el.stamp.style.transform='rotate(-7deg) scale('+(2.4-1.4*se)+')';
+    el.tug.style.transform='translate('+(700*(1-ss(m(p,.72,.79))))+'px,0)';
+    el.tug.style.opacity=m(p,.72,.74);
+    // light and departure
+    el.dawn.style.opacity=ss(m(p,.60,.80)); el.day.style.opacity=ss(m(p,.84,.94));
+    el.stars.style.opacity=1-m(p,.60,.76);
+    el.world.style.transform='translate3d(0,'+(vh*1.05*ss(m(p,.88,.97)))+'px,0)';
+    var dk=ss(m(p,.90,.97));
+    el.deck.style.opacity=dk; el.deck.style.transform='translate3d(0,'+((1-dk)*20)+'%,0)';
+    var fly=ss(m(p,.89,1));
+    el.away.style.opacity=m(p,.89,.93);
+    el.away.style.transform='translate3d('+(vw*(.22+.42*fly))+'px,'+(vh*(.66-.14*fly))+'px,0) rotate(-9deg) scale('+(1-.25*fly)+')';
+    el.arrive.style.opacity=dk;
+    el.arrive.style.transform='translate3d(0,'+((1-dk)*24)+'px,0)';
+    // tracker
+    var rel=p>=.70,txt=p<.12?'Aircraft in':p<.24?'Lights on':n<4?Z[n].n:rel?'Released':'Sign-off',dots=n+(rel?1:0);
+    if(txt!==lastTxt){lastTxt=txt;el.phase.textContent=txt}
+    if(dots!==lastN){lastN=dots;for(var q=0;q<5;q++)el.steps[q].className=q<dots?'done':q===dots?'now':'';el.eta.textContent=n+'/4'}
+  }
+
+  var queued=false;
+  function tick(){queued=false;
+    var r=track.getBoundingClientRect(),span=track.offsetHeight-stage.offsetHeight;
+    render(still||span<=0?0:cl(-r.top/span));
+  }
+  function ask(){if(!queued){queued=true;requestAnimationFrame(tick)}}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+  tick();
+})();
+</script>
+</body>
+</html>

@@ -7,6 +7,9 @@
  * With `marker`, the engine has an open bay and a ring with a label pointing
  * at it. The ring is amber and reads `PART REQUIRED` until a script adds
  * `is-fitted` to `[data-el="mark"]`, when it turns green.
+ *
+ * Anything in the default slot is drawn over the airframe in the aircraft's
+ * own coordinates, and so moves with it.
  */
 interface Props {
   marker: boolean;
@@ -56,6 +59,8 @@ const { marker } = Astro.props;
         </g>
       </>
     )}
+
+    <slot />
   </g>
 </g>
 
