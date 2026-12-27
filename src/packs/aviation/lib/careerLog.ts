@@ -10,13 +10,14 @@ function isLogBlock(name: string): name is LogBlock {
 }
 
 /**
- * Pairs each experience entry with a generated waypoint code. Input and output
- * are newest first; the oldest role is `WPT 01` and the codes count up from there.
+ * Pairs each experience entry with a generated code. Input and output are
+ * newest first; the oldest role is `WPT 01` and the codes count up from there.
+ * Each preset sets its own prefix (`WPT` for pilots, `LEG` for supply chain).
  */
-export function buildWaypoints<T>(experience: T[]): { code: string; entry: T }[] {
+export function buildWaypoints<T>(experience: T[], prefix = 'WPT'): { code: string; entry: T }[] {
   const total = experience.length;
   return experience.map((entry, index) => ({
-    code: `WPT ${String(total - index).padStart(2, '0')}`,
+    code: `${prefix} ${String(total - index).padStart(2, '0')}`,
     entry,
   }));
 }

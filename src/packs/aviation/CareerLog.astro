@@ -14,7 +14,7 @@ const { data, headings } = Astro.props;
 
 const blocks = logBlocks(data.theme.sectionOrder, data);
 const { dials, rest } = splitMetrics(data.metrics);
-const waypoints = buildWaypoints(data.experience);
+const waypoints = buildWaypoints(data.experience, headings.legPrefix);
 
 const isWeb = (url: string) => /^https?:\/\//i.test(url);
 const href = (url: string) => (url.startsWith('/') ? withBase(url) : url);

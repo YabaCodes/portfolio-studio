@@ -3,6 +3,7 @@ import type { PortfolioProfile } from '../schema/profile.schema';
 import { buildIdentityCard } from '../packs/aviation/lib/identityCard';
 import { getHeadings, type AviationPreset } from '../packs/aviation/lib/headings';
 import PilotScene from '../packs/aviation/scenes/pilot/PilotScene.astro';
+import IdentityCard from '../packs/aviation/IdentityCard.astro';
 import CareerLog from '../packs/aviation/CareerLog.astro';
 
 interface Props {
@@ -37,6 +38,12 @@ const sampleLabel = availability?.show && availability.label ? availability.labe
       line={data.profile.summary[0] ?? ''}
       sampleLabel={sampleLabel}
     />
+  )}
+
+  {preset !== 'aviation-pilot' && (
+    <div class="av-card-only">
+      <IdentityCard card={card} headings={headings} sampleLabel={sampleLabel} />
+    </div>
   )}
 
   <CareerLog data={data} headings={headings} />
@@ -82,6 +89,12 @@ const sampleLabel = availability?.show && availability.label ? availability.labe
   }
   [data-aviation-root] .av-print-header {
     display: none;
+  }
+  /* A preset whose scene is not built yet shows its identity card on its own. */
+  [data-aviation-root] .av-card-only {
+    max-width: 462px;
+    padding: 32px 16px 8px;
+    margin: 0 auto;
   }
 
   @media print {

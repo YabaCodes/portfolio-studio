@@ -9,6 +9,9 @@ describe('buildWaypoints', () => {
     expect(w[0].entry).toBe('new');
   });
   it('handles none', () => expect(buildWaypoints([])).toEqual([]));
+  it('accepts a prefix', () => {
+    expect(buildWaypoints(['new', 'old'], 'LEG').map((x) => x.code)).toEqual(['LEG 02', 'LEG 01']);
+  });
 });
 
 describe('splitMetrics', () => {
@@ -40,6 +43,33 @@ describe('getHeadings', () => {
     expect(h.eyebrow.experience).toBe('Route flown');
     expect(h.title.contact).toBe('Get in touch');
     expect(h.cardTitle).toBe('Boarding pass');
+    expect(h.legPrefix).toBe('WPT');
+  });
+  it('returns supply wording', () => {
+    const h = getHeadings('aviation-supply');
+    expect(h.eyebrow.contact).toBe('Notify party');
+    expect(h.cardTitle).toBe('Parts order');
+    expect(h.legPrefix).toBe('LEG');
+  });
+  it('gives every supply block an eyebrow and a title', () => {
+    const h = getHeadings('aviation-supply');
+    expect(h.eyebrow).toEqual({
+      metrics: 'Load sheet',
+      experience: 'Routing',
+      projects: 'Special handling',
+      competencies: 'Manifest',
+      education: 'Training record',
+      contact: 'Notify party',
+    });
+    expect(h.title).toEqual({
+      metrics: 'The numbers that matter first',
+      experience: 'Experience, one leg at a time',
+      projects: 'Selected work',
+      competencies: 'Skills and certificates',
+      education: 'Education and training',
+      contact: 'Get in touch',
+    });
+    expect([h.cardFrom, h.cardTo]).toEqual(['Origin', 'Destination']);
   });
 });
 
