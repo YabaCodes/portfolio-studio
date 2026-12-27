@@ -3,13 +3,14 @@
 Multi-theme static portfolio engine built with **Astro 5 + Tailwind CSS v4 + TypeScript + Zod**.  
 One universal `profile.json` schema powers distinct, audience-tailored portfolio designs for **Engineers**, **Managers**, and **Students**—deployed statically at $0 hosting cost.
 
-## 10 Themes Included (11 Live Demos)
+## 11 Themes Included (12 Live Demos)
 
 | Theme Preset | Target Audience | Modes & Aesthetic |
 | :--- | :--- | :--- |
 | `medical-clinical` | Physicians, Residents & Medical Researchers | Light/Dark clinical grid, 4 medical palettes, sticky 8-phase Care Pathway stepper, clickable bold Anatomical Systems SVG map |
 | `aviation-pilot` | Pilots and flight crew | Scroll-driven take-off scene from gate to cruise, then a flight-log career record with instrument dials and numbered waypoints. `theme.mode` is ignored and there is no contact form |
 | `aviation-supply` | Supply chain, logistics and procurement staff | Scroll-driven scene that follows one spare part from a grounded aircraft's hangar, across a dotted globe, and back, then a logistics-worded career record. `theme.mode` is ignored and there is no contact form |
+| `aviation-hangar` | Aircraft technicians and maintenance engineers | Scroll-driven hangar check: the lights come on, four panels are inspected and closed, a release stamp is signed with the person's name, and the aircraft is towed out at dawn, then a maintenance-worded career record. `theme.mode` is ignored and there is no contact form |
 | `cad-blueprint` | Hardware, Process, Robotics & Systems Engineers | **Dark Navy** (`dark`) or **Graph Paper** (`light`) technical spec layout |
 | `obsidian-systems` | Software, AI/ML & Infrastructure Engineers | Quiet-luxury obsidian dark mode, spotlight glow, monospace tech tags |
 | `dev-terminal` | Full-Stack, DevOps & CLI Developers | Tokyo Night Neovim / tiling-WM aesthetic, `const` bio, collapsible TUI panels, Vim `j`/`k` scroll |
@@ -32,11 +33,13 @@ npm run dev:manager
 npm run dev:student
 npm run dev:pilot
 npm run dev:supply
+npm run dev:technician
 
 # Unit tests, and a check of a built aviation page
 npm test
 CLIENT=_demo-pilot npm run build && npm run check:aviation
 CLIENT=_demo-supply npm run build && npm run check:aviation -- _demo-supply
+CLIENT=_demo-technician npm run build && npm run check:aviation -- _demo-technician
 ```
 
 ## Managing Clients
