@@ -4,8 +4,8 @@ import { buildIdentityCard } from '../packs/aviation/lib/identityCard';
 import { getHeadings, type AviationPreset } from '../packs/aviation/lib/headings';
 import PilotScene from '../packs/aviation/scenes/pilot/PilotScene.astro';
 import SupplyScene from '../packs/aviation/scenes/supply/SupplyScene.astro';
+import HangarScene from '../packs/aviation/scenes/hangar/HangarScene.astro';
 import CareerLog from '../packs/aviation/CareerLog.astro';
-import IdentityCard from '../packs/aviation/IdentityCard.astro';
 
 interface Props {
   data: PortfolioProfile;
@@ -53,9 +53,14 @@ const sampleLabel = availability?.show && availability.label ? availability.labe
   )}
 
   {preset === 'aviation-hangar' && (
-    <div class="av-card-only">
-      <IdentityCard card={card} headings={headings} sampleLabel={sampleLabel} />
-    </div>
+    <HangarScene
+      card={card}
+      headings={headings}
+      headline={data.profile.tagline}
+      line={data.profile.summary[0] ?? ''}
+      signer={data.profile.name}
+      sampleLabel={sampleLabel}
+    />
   )}
 
   <CareerLog data={data} headings={headings} />
@@ -92,12 +97,6 @@ const sampleLabel = availability?.show && availability.label ? availability.labe
       --accent-text: oklch(from var(--theme-accent) max(l, 0.8) c h);
       --accent-readout: color-mix(in oklab, var(--accent-text) 65%, white);
     }
-  }
-  /* A preset whose scene is not built yet shows its identity card on its own. */
-  [data-aviation-root] .av-card-only {
-    max-width: 462px;
-    padding: 32px 16px 8px;
-    margin: 0 auto;
   }
   [data-aviation-root] .av-mono {
     font-family: var(--av-mono);

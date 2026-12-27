@@ -38,6 +38,8 @@ const EXPECTATIONS = {
       'data-aviation-root', 'data-aviation-card', 'data-aviation-log', 'data-aviation-print-header',
       'Dawit Alemu', 'Task card', 'Apprentice Technician, 2016', 'Licensed Aircraft Engineer, 2021',
       'TASK 01', 'TASK 03', 'Work orders', 'Duty contact', 'dawit@example.com',
+      'data-aviation-scene="hangar"', 'data-stage', 'data-stamp', 'data-panel="3"', 'Released to service',
+      'Every aircraft leaves airworthy.', 'data-el="arrive" aria-hidden="true"',
     ],
     mustNot: ['WPT 01', 'LEG 01', 'Boarding pass', 'Parts order', '<form', 'undefined', 'NaN'],
   },

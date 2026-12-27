@@ -1,0 +1,88 @@
+---
+/**
+ * One inspection point on the parked aircraft: an opening with a cover slid
+ * aside, an inspection light, a ring round it and a name label. Drawn in the
+ * aircraft's own coordinates, for `ParkedAircraft`'s slot.
+ *
+ * Left alone it is open with an amber ring. A scene slides
+ * `[data-el="cover"]` shut and flares `[data-el="light"]`, then adds
+ * `is-done` to the root, which turns the ring and label green and shows the
+ * tick.
+ */
+import type { Panel } from '../../lib/hangarScene';
+
+interface Props {
+  panel: Panel;
+  index: number;
+}
+
+const { panel, index } = Astro.props;
+const { hole, label, cx, cy, r } = panel;
+const text = panel.name.toUpperCase();
+// The label box fits its text: 15px mono capitals with 1.5 of letter spacing.
+const labelWidth = Math.floor(23 + 10.5 * text.length);
+---
+
+<g class="panel" data-panel={index}>
+  <rect x={hole.x} y={hole.y} width={hole.w} height={hole.h} rx="3" fill="#141a33"></rect>
+  <path class="dash" d={`M${hole.x + 6} ${hole.y + hole.h / 2}H${hole.x + hole.w - 6}`} stroke-width="2" stroke-dasharray="4 4"></path>
+  <g data-el="cover" transform={`translate(${-(hole.w + 8)} 0)`}>
+    <rect x={hole.x} y={hole.y} width={hole.w} height={hole.h} rx="3" fill="#eef1f7" stroke="#8e97ae" stroke-width="2"></rect>
+  </g>
+  <circle data-el="light" cx={cx} cy={cy} r={r + 46} fill="url(#av-hangar-torch)" opacity="0"></circle>
+  <circle class="ring" data-el="ring" cx={cx} cy={cy} r={r} fill="none" stroke-width="3.5"></circle>
+  <path
+    class="tick"
+    data-el="tick"
+    d={`M${cx - 12} ${cy}l9 9l17 -20`}
+    fill="none"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+  <rect x={label.x} y={label.y} width={labelWidth} height="28" rx="4" fill="#0a0d16" opacity=".9"></rect>
+  <text class="name" data-el="label" x={label.x + 10} y={label.y + 19} font-size="15" font-weight="500" letter-spacing="1.5">{text}</text>
+</g>
+
+<style>
+  .dash,
+  .ring {
+    stroke: var(--accent-text);
+  }
+  .name {
+    fill: var(--accent-text);
+    font-family: var(--av-mono);
+  }
+  .ring {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .tick {
+    stroke: #3ddc97;
+    opacity: 0;
+  }
+  /* Checked: the same green for every accent, so it always reads as "done". */
+  .panel.is-done .ring {
+    stroke: #3ddc97;
+  }
+  .panel.is-done .name {
+    fill: #3ddc97;
+  }
+  .panel.is-done .tick {
+    opacity: 1;
+  }
+  /* The ring pulses only while the scene plays, so the static frame stays still. */
+  :global(.is-live) .panel:not(.is-done) .ring {
+    animation: av-panel-pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes av-panel-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.14);
+      opacity: 0.45;
+    }
+  }
+</style>

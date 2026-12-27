@@ -4,19 +4,32 @@
  * floor and the door frame on the right. Drawn in the scene's `0 0 1200 600`
  * view box as one group, to sit inside a parent `<svg>`. The floor line is at
  * y = 470. A scene slides the whole group with `[data-el="hangar"]`.
+ *
+ * Each lamp's light is a `<g data-lamp>` over an unlit fixture, so a scene can
+ * switch lamps on one at a time by fading those groups in. Left alone, every
+ * lamp is lit.
  */
-const LEFT = -1700;
-const RIGHT = 1250;
+interface Props {
+  /** x of the left end of the hangar. */
+  left?: number;
+  /** x of the door frame, at the right end. */
+  right?: number;
+  /** x of the first lamp, and the furthest x a lamp may hang at. Lamps are 355 apart. */
+  lampFrom?: number;
+  lampTo?: number;
+}
+
+const { left: LEFT = -1700, right: RIGHT = 1250, lampFrom = -530, lampTo = 890 } = Astro.props;
 const WIDTH = RIGHT - LEFT;
 
 const range = (from: number, to: number, step: number) =>
-  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
+  Array.from({ length: Math.max(0, Math.floor((to - from) / step) + 1) }, (_, i) => from + i * step);
 
-const pillars = range(-1600, 1100, 300);
-const lamps = range(-530, 890, 355);
+const pillars = range(LEFT + 100, RIGHT - 150, 300);
+const lamps = range(lampFrom, lampTo, 355);
 const truss =
   `M${LEFT} -40H${RIGHT}M${LEFT} -6H${RIGHT}` +
-  range(LEFT, 1180, 120)
+  range(LEFT, RIGHT - 70, 120)
     .map((x) => `M${x} -40L${x + 60} -6L${x + 120} -40`)
     .join('');
 ---
@@ -48,11 +61,14 @@ const truss =
   <path d={`M${LEFT} 470H${RIGHT}`} stroke="#3a4686" stroke-width="2"></path>
   <path d={`M${LEFT} 520H${RIGHT}`} stroke="#f2c230" stroke-width="4" stroke-dasharray="46 22" opacity=".55"></path>
 
-  <!-- Lamps and their pools of light -->
+  <!-- Lamps: an unlit fixture, over it the light and its pool on the floor, and the drop it hangs from -->
   {lamps.map((x) => (
     <>
-      <path d={`M${x - 16} 34H${x + 16}L${x + 190} 470H${x - 190}Z`} fill="url(#av-hangar-cone)" />
-      <rect x={x - 20} y="22" width="40" height="12" rx="3" fill="#fff1c9" />
+      <rect x={x - 20} y="22" width="40" height="12" rx="3" fill="#39447a" />
+      <g data-lamp>
+        <path d={`M${x - 16} 34H${x + 16}L${x + 190} 470H${x - 190}Z`} fill="url(#av-hangar-cone)" />
+        <rect x={x - 20} y="22" width="40" height="12" rx="3" fill="#fff1c9" />
+      </g>
       <path d={`M${x} -6V22`} stroke="#3a4686" stroke-width="3" />
     </>
   ))}

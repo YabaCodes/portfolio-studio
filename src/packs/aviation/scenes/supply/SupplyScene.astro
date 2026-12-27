@@ -596,7 +596,8 @@ const size = headlineSize(headline);
     transform: translateX(-44.6%);
     overflow: visible;
   }
-  .fg :global(g) {
+  /* The lamps stay part of the hangar's layer: nothing here moves or fades them. */
+  .fg :global(g:not([data-lamp])) {
     will-change: transform;
   }
   .crate-label {
