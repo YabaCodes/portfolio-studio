@@ -16,6 +16,7 @@
     "dev:researcher": "CLIENT=_demo-researcher astro dev",
     "dev:medical": "CLIENT=tinsae-mekdim astro dev",
     "dev:pilot": "CLIENT=_demo-pilot astro dev",
+    "dev:supply": "CLIENT=_demo-supply astro dev",
     "build": "node scripts/validate-client.mjs && astro build",
     "build:showcase": "CLIENT=_showcase astro build",
     "preview": "astro preview",

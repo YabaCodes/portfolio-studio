@@ -10,6 +10,7 @@ export const ThemePresetSchema = z.enum([
   'academic-notebook',
   'medical-clinical',
   'aviation-pilot',
+  'aviation-supply',
 ]);
 
 export const ThemePaletteSchema = z.enum([

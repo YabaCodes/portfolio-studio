@@ -1,0 +1,102 @@
+---
+/**
+ * A parked aircraft seen from the side, nose to the right, in the scene's
+ * `0 0 1200 600` view box. One group, to sit inside a parent `<svg>`; a scene
+ * moves it with `[data-el="plane"]`.
+ *
+ * With `marker`, the engine has an open bay and a ring with a label pointing
+ * at it. The ring is amber and reads `PART REQUIRED` until a script adds
+ * `is-fitted` to `[data-el="mark"]`, when it turns green.
+ */
+interface Props {
+  marker: boolean;
+}
+
+const { marker } = Astro.props;
+---
+
+<g data-el="plane">
+  <defs>
+    <linearGradient id="av-parked-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfcff"></stop>
+      <stop offset=".6" stop-color="#dfe4ee"></stop>
+      <stop offset="1" stop-color="#aab2c6"></stop>
+    </linearGradient>
+  </defs>
+  <g transform="translate(505 0)">
+    <!-- Landing gear -->
+    <path d="M-560 372V448" stroke="#20253a" stroke-width="9"></path>
+    <circle cx="-576" cy="456" r="14" fill="#11141f"></circle>
+    <circle cx="-544" cy="456" r="14" fill="#11141f"></circle>
+    <path d="M800 372V446" stroke="#20253a" stroke-width="7"></path>
+    <circle cx="800" cy="457" r="12" fill="#11141f"></circle>
+
+    <!-- Fuselage, belly, cheat line and windscreen -->
+    <path d="M-1400 200H820C900 200 972 240 1006 300C986 346 930 372 840 372H-1400Z" fill="url(#av-parked-skin)"></path>
+    <path d="M-1400 346H930C905 362 876 372 840 372H-1400Z" fill="#8e97ae"></path>
+    <path d="M-1400 300H1004" stroke="#16224d" stroke-width="7"></path>
+    <path class="stripe" d="M-1400 310H998" stroke-width="4"></path>
+    <path d="M880 236L930 240L952 262L886 262Z" fill="#1b2540"></path>
+
+    <!-- Wing, pylon and engine -->
+    <path d="M-330 322L170 322L120 344L-380 344Z" fill="#9aa3b8"></path>
+    <path d="M-30 344H90L74 384H-10Z" fill="#7f889f"></path>
+    <rect x="-70" y="380" width="200" height="66" rx="32" fill="#e3e7f0"></rect>
+    <ellipse cx="128" cy="413" rx="10" ry="31" fill="#1b2540"></ellipse>
+    <path d="M-40 396H96" stroke="#b9c1d4" stroke-width="3"></path>
+
+    {marker && (
+      <>
+        <rect class="gap" data-el="gap" x="6" y="398" width="48" height="34" rx="4" fill="#141a33" stroke-width="2" stroke-dasharray="5 4" />
+        <g class="mark" data-el="mark">
+          <circle class="ring" cx="30" cy="413" r="54" fill="none" stroke-width="3.5" />
+          <path class="pointer" d="M84 413H138" stroke-width="2" />
+          <rect x="138" y="399" width="168" height="28" rx="4" fill="#0a0d16" opacity=".9" />
+          <text class="tag" data-el="tag" x="148" y="418" font-size="15" font-weight="500" letter-spacing="1.5">PART REQUIRED</text>
+        </g>
+      </>
+    )}
+  </g>
+</g>
+
+<style>
+  .stripe {
+    stroke: var(--theme-accent);
+  }
+  .gap,
+  .ring,
+  .pointer {
+    stroke: var(--accent-text);
+  }
+  .tag {
+    fill: var(--accent-text);
+    font-family: var(--av-mono);
+  }
+  .ring {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  /* Fitted: the same green for every accent, so it always reads as "done". */
+  .mark.is-fitted .ring,
+  .mark.is-fitted .pointer {
+    stroke: #3ddc97;
+  }
+  .mark.is-fitted .tag {
+    fill: #3ddc97;
+  }
+  /* The ring pulses only while the scene plays, so the static frame stays still. */
+  :global(.is-live) .mark:not(.is-fitted) .ring {
+    animation: av-parked-pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes av-parked-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.14);
+      opacity: 0.45;
+    }
+  }
+</style>

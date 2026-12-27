@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "aviation-supply",
+    "mode": "light",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "experience",
+      "competencies",
+      "education",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Hana Tesfaye, Supply Chain Specialist, aircraft spares (sample profile)",
+    "description": "Sample supply chain portfolio: a made-up aircraft spares specialist, shown as a spare part's journey to a grounded aircraft and a logistics-worded career record.",
+    "domain": "",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Hana Tesfaye",
+    "monogram": "HT",
+    "role": "Supply Chain Specialist, aircraft spares",
+    "tagline": "Keeping aircraft parts moving.",
+    "location": "Addis Ababa",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Sample profile",
+      "tone": "amber"
+    },
+    "summary": [
+      "Nine years of getting the right part to the right aircraft, from the supplier's dock to the hangar floor.",
+      "Plans and expedites spares for line and base maintenance, with a background in cargo operations and customs clearance."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "9",
+      "label": "Years in aviation",
+      "sublabel": "Since 2017"
+    },
+    {
+      "value": "120",
+      "label": "Suppliers managed",
+      "sublabel": "Across three regions"
+    },
+    {
+      "value": "1,400",
+      "label": "Shipments a month",
+      "sublabel": "Inbound and outbound"
+    },
+    {
+      "value": "3",
+      "label": "Stations supported",
+      "sublabel": "One base, two line stations"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Supply Chain Specialist",
+      "organization": "Meskel Air Technical (sample company)",
+      "location": "Addis Ababa",
+      "period": "2022 – Present",
+      "summary": "Plans and expedites spare parts for line and base maintenance.",
+      "highlights": [
+        "Cut the average wait for grounded-aircraft parts from 31 hours to 19.",
+        "Manages 120 suppliers across three regions."
+      ],
+      "tags": [
+        "Aircraft-on-ground expediting",
+        "Inventory planning",
+        "Supplier negotiation"
+      ]
+    },
+    {
+      "role": "Cargo Operations Officer",
+      "organization": "Highland Cargo Services (sample company)",
+      "location": "Addis Ababa",
+      "period": "2019 – 2022",
+      "summary": "Ran export build-up shifts, including dangerous goods acceptance and load planning for wide-body flights.",
+      "highlights": [
+        "Led a shift of 14 across export acceptance and build-up."
+      ],
+      "tags": [
+        "Dangerous goods",
+        "Load planning"
+      ]
+    },
+    {
+      "role": "Logistics Trainee",
+      "organization": "Rift Valley Freight (sample company)",
+      "location": "Addis Ababa",
+      "period": "2017 – 2019",
+      "summary": "Rotated through warehousing, customs clearance and import delivery.",
+      "highlights": [],
+      "tags": [
+        "Warehousing",
+        "Customs clearance"
+      ]
+    }
+  ],
+  "projects": [],
+  "competencies": [
+    {
+      "group": "Operations",
+      "items": [
+        "Aircraft-on-ground expediting",
+        "Inventory planning",
+        "Supplier negotiation",
+        "Customs clearance"
+      ]
+    },
+    {
+      "group": "Certificates and systems",
+      "items": [
+        "Dangerous goods, category 6",
+        "SAP"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Diploma in Logistics and Supply Chain Management",
+      "institution": "Rift Valley College of Commerce (sample school)",
+      "period": "2014 – 2017",
+      "gpa": null,
+      "focus": "Warehousing, customs procedures and air cargo operations.",
+      "coursework": []
+    }
+  ],
+  "contact": {
+    "heading": "Get in touch",
+    "note": "Sample profile. Hana Tesfaye is made up, and every figure on this page is invented.",
+    "email": "hana@example.com",
+    "calendarUrl": null,
+    "formEndpoint": null,
+    "links": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://example.com/in/sample-profile"
+      },
+      {
+        "platform": "phone",
+        "label": "Phone",
+        "url": "https://example.com/call"
+      }
+    ]
+  }
+}

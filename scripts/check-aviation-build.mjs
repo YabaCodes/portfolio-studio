@@ -1,16 +1,50 @@
 #!/usr/bin/env node
 /**
- * Asserts on the built aviation sample page (dist/index.html).
+ * Asserts on a built aviation sample page (dist/index.html).
  *
  * Usage:
  *   CLIENT=_demo-pilot npm run build && npm run check:aviation
+ *   CLIENT=_demo-supply npm run build && npm run check:aviation -- _demo-supply
+ *
+ * The argument names the sample that was built (default: _demo-pilot) and
+ * picks the expectations for it.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
+const EXPECTATIONS = {
+  '_demo-pilot': {
+    must: [
+      'data-aviation-root', 'data-aviation-card', 'data-aviation-log', 'data-aviation-print-header',
+      'Liya Bekele', 'Boarding pass', 'Cadet, 2016', 'First Officer, 2021',
+      'WPT 01', 'WPT 03', 'Route flown', 'Cleared to contact', 'liya@example.com',
+      'data-aviation-scene="pilot"', 'data-stage', 'At gate', 'Calm hands, clear calls, on time.',
+      'data-el="arrive" aria-hidden="true"',
+    ],
+    mustNot: ['Ten years in the air', 'JETFO', 'TURBO', 'LEG 01', 'Parts order', '<form', 'undefined', 'NaN'],
+  },
+  '_demo-supply': {
+    must: [
+      'data-aviation-root', 'data-aviation-card', 'data-aviation-log', 'data-aviation-print-header',
+      'Hana Tesfaye', 'Parts order', 'Logistics Trainee, 2017', 'Supply Chain Specialist, 2022',
+      'LEG 01', 'LEG 03', 'Routing', 'Notify party', 'hana@example.com',
+      'data-aviation-scene="supply"', 'data-stage', 'data-globe', 'data-home="ADDIS ABABA"',
+      'Part required', 'Keeping aircraft parts moving.', 'data-el="arrive" aria-hidden="true"',
+    ],
+    mustNot: ['WPT 01', 'Boarding pass', '<form', 'undefined', 'NaN'],
+  },
+};
+
+const slug = process.argv[2] || '_demo-pilot';
+const expected = EXPECTATIONS[slug];
+if (!expected) {
+  console.error(`[ERROR] No expectations for "${slug}". Known samples: ${Object.keys(EXPECTATIONS).join(', ')}.`);
+  process.exit(1);
+}
+
 const file = path.join(process.cwd(), 'dist', 'index.html');
 if (!fs.existsSync(file)) {
-  console.error(`[ERROR] ${file} not found. Run "CLIENT=_demo-pilot npm run build" first.`);
+  console.error(`[ERROR] ${file} not found. Run "CLIENT=${slug} npm run build" first.`);
   process.exit(1);
 }
 
@@ -18,16 +52,8 @@ const html = fs.readFileSync(file, 'utf-8');
 // Bundled code and styles are not page content, so they cannot trip the forbidden list.
 const content = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
 
-const must = [
-  'data-aviation-root', 'data-aviation-card', 'data-aviation-log', 'data-aviation-print-header',
-  'Liya Bekele', 'Boarding pass', 'Cadet, 2016', 'First Officer, 2021',
-  'WPT 01', 'WPT 03', 'Route flown', 'Cleared to contact', 'liya@example.com',
-  'data-aviation-scene="pilot"', 'data-stage', 'At gate', 'Calm hands, clear calls, on time.',
-];
-const mustNot = ['Ten years in the air', 'JETFO', 'TURBO', '<form', 'undefined', 'NaN'];
-
-const missing = must.filter((text) => !html.includes(text));
-const forbidden = mustNot.filter((text) => content.includes(text));
+const missing = expected.must.filter((text) => !html.includes(text));
+const forbidden = expected.mustNot.filter((text) => content.includes(text));
 
 missing.forEach((text) => console.error(`[MISSING] ${text}`));
 forbidden.forEach((text) => console.error(`[FORBIDDEN] ${text}`));

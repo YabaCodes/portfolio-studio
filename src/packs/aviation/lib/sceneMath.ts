@@ -126,6 +126,16 @@ export function canPlayScene(reducedMotion: boolean, viewportHeight: number): bo
 }
 
 /**
+ * Whether this page load brings back a scroll position saved on an earlier
+ * visit (a reload, or back/forward). That position was measured with the
+ * scene playing, so it must be kept as a number when the scene starts.
+ * `navigationType` is the browser's navigation timing type.
+ */
+export function restoresScroll(navigationType: string | undefined): boolean {
+  return navigationType === 'reload' || navigationType === 'back_forward';
+}
+
+/**
  * Whether a scene's closing line is cut short: either its line clamp dropped
  * text, or it runs past the bottom of the stage. `lineBottom` is measured from
  * the top of the stage.

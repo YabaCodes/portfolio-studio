@@ -1,0 +1,889 @@
+---
+import type { IdentityCardData } from '../../lib/identityCard';
+import type { AviationHeadings } from '../../lib/headings';
+import { homeLabel } from '../../lib/globe';
+import { SUPPLY_STEPS } from '../../lib/supplyScene';
+import { headlineSize } from '../../lib/sceneText';
+import IdentityCard from '../../IdentityCard.astro';
+import Hangar from './Hangar.astro';
+import ParkedAircraft from './ParkedAircraft.astro';
+
+interface Props {
+  card: IdentityCardData;
+  headings: AviationHeadings;
+  /** Closing headline of the scene: the profile's tagline. */
+  headline: string;
+  /** Closing line of the scene: the first summary paragraph. May be empty. */
+  line: string;
+  /** The person's location, shown in capitals as the globe's home label. */
+  location: string;
+  sampleLabel?: string;
+}
+
+const { card, headings, headline, line, location, sampleLabel } = Astro.props;
+const size = headlineSize(headline);
+---
+
+<!--
+  One spare part's journey: a grounded aircraft in a hangar at night, the part
+  crossing a dotted globe, its fitting, and the aircraft flying again at dawn.
+
+  Static by default: one stage showing the hangar, the identity card and the
+  amber "part required" ring, with the closing words as plain text underneath.
+  The client script adds `is-live` (see scenePlayer.ts), which pins the stage
+  and plays the journey against scroll position.
+-->
+<section data-aviation-scene="supply" class="track" aria-label="A spare part travelling to a grounded aircraft">
+  <div data-stage class="stage">
+    <div class="layer sky night"></div>
+    <div class="layer sky dawn" data-el="dawn"></div>
+    <div class="layer sky day" data-el="day"></div>
+    <canvas class="stars" data-el="stars" aria-hidden="true"></canvas>
+
+    <div class="world" data-el="world" aria-hidden="true">
+      <!-- Airport buildings on the horizon, seen once the hangar is left behind. -->
+      <svg class="far" viewBox="0 0 2400 130" preserveAspectRatio="none">
+        <g fill="#0d1433">
+          <rect x="60" y="78" width="320" height="52"></rect>
+          <rect x="120" y="62" width="150" height="20"></rect>
+          <path d="M470 130V40h10V22h26v18h10v90z"></path>
+          <rect x="462" y="14" width="62" height="12" rx="3"></rect>
+          <path d="M620 130V92q110-46 220 0v38z"></path>
+          <path d="M860 130V96q90-38 180 0v34z"></path>
+          <rect x="1120" y="84" width="420" height="46"></rect>
+          <rect x="1200" y="70" width="120" height="16"></rect>
+          <path d="M1640 130V88q120-50 240 0v42z"></path>
+          <rect x="1960" y="80" width="300" height="50"></rect>
+          <rect x="2290" y="96" width="110" height="34"></rect>
+        </g>
+        <g fill="#ffcf7a" opacity=".7">
+          <rect x="478" y="17" width="30" height="5"></rect>
+          <rect x="140" y="92" width="6" height="5"></rect>
+          <rect x="200" y="92" width="6" height="5"></rect>
+          <rect x="1180" y="98" width="6" height="5"></rect>
+          <rect x="1300" y="98" width="6" height="5"></rect>
+          <rect x="2010" y="94" width="6" height="5"></rect>
+        </g>
+      </svg>
+      <div class="ground">
+        <div class="apron-lights" data-el="apronLights"></div>
+        <div class="apron-line" data-el="apronLine"></div>
+      </div>
+
+      <svg class="fg" data-el="fg" viewBox="0 0 1200 600">
+        <defs>
+          <radialGradient id="av-supply-glow">
+            <stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"></stop>
+            <stop offset="1" stop-color="#ffcf7a" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <Hangar />
+        <ParkedAircraft marker={true} />
+        <!-- In front of the aircraft: cones, a work stand and the parts cart. -->
+        <g data-el="front">
+          <g fill="#ff8a1f">
+            <path d="M712 470L720 446L728 470Z"></path>
+            <path d="M772 470L780 446L788 470Z"></path>
+            <path d="M252 470L260 446L268 470Z"></path>
+          </g>
+          <path
+            d="M366 410V470M424 410V470M360 407H430M360 407V380H430V407M360 410L318 470M346 430H360M332 450H360"
+            fill="none"
+            stroke="#f2c230"
+            stroke-width="4"
+            stroke-linecap="round"></path>
+          <g data-el="crate" transform="translate(-760 0)">
+            <rect x="440" y="462" width="56" height="4" rx="2" fill="#56608f"></rect>
+            <circle cx="450" cy="468" r="4" fill="#11141f"></circle>
+            <circle cx="486" cy="468" r="4" fill="#11141f"></circle>
+            <rect x="448" y="434" width="40" height="28" fill="#c9a26b" stroke="#7a5a2c" stroke-width="2"></rect>
+            <path d="M448 448H488M468 434V462" stroke="#7a5a2c" stroke-width="2"></path>
+            <rect class="crate-label" x="474" y="438" width="10" height="7"></rect>
+          </g>
+        </g>
+        <!-- The part itself, lifted from the cart into the engine. -->
+        <g data-el="part" transform="translate(468 438)" opacity="0">
+          <circle r="26" fill="url(#av-supply-glow)"></circle>
+          <circle r="6" fill="#ffd58a"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <canvas class="globe" data-globe data-el="globe" data-home={homeLabel(location)} aria-hidden="true"></canvas>
+    <div class="deck" data-el="deck"></div>
+    <svg class="away" data-el="away" viewBox="0 0 600 152" aria-hidden="true">
+      <g fill="#f4f6fb">
+        <path d="M36 80C36 67 66 60 108 60L468 60C518 60 560 70 588 85C560 97 520 101 468 101L120 101C80 101 46 93 36 80Z"></path>
+        <path d="M58 64L26 8L66 8L138 60Z"></path>
+        <path d="M52 79L12 70L30 67L100 77Z"></path>
+        <path d="M318 93L226 129L254 129L382 97Z" fill="#c6cde0"></path>
+      </g>
+    </svg>
+
+    <div class="hud av-mono" data-el="hud" aria-hidden="true">
+      <span class="state">
+        <ol class="steps" data-el="steps">
+          {SUPPLY_STEPS.map((_, index) => <li class:list={[index === 0 && 'now']} />)}
+        </ol>
+        <b data-el="phase">{SUPPLY_STEPS[0]}</b>
+      </span>
+      <span class="clock">
+        <span class="clock-label">Time left </span><b data-el="clock">19:00</b>
+      </span>
+      <i class="accent-probe" data-el="accent" hidden></i>
+    </div>
+
+    <div class="pass" data-el="pass">
+      <IdentityCard card={card} headings={headings} sampleLabel={sampleLabel} />
+    </div>
+
+    <div class="arrive" data-el="arrive" aria-hidden="true">
+      <div class="arrive-head">
+        <span class="av-mono">Back in service, on time</span>
+        <h2 class:list={['headline', size]}>{headline}</h2>
+      </div>
+      {line && <p class="arrive-line" data-el="line">{line}</p>}
+    </div>
+
+    <div class="hint av-mono" data-el="hint" aria-hidden="true">Scroll to track the part ↓</div>
+  </div>
+</section>
+
+<div class="lead" data-aviation-lead>
+  <div class="lead-wrap">
+    <h2 class:list={['headline', size]}>{headline}</h2>
+    {line && <p>{line}</p>}
+  </div>
+</div>
+
+<script>
+  import { mapRange } from '../../lib/sceneMath';
+  import { SUPPLY_STEPS, supplyFrame, type SupplyFrame } from '../../lib/supplyScene';
+  import { NETWORK, ROUTE, fibonacciSphere, isBrightDot, project, routeAt, slerp, viewFor } from '../../lib/globe';
+  import type { Vec3, View } from '../../lib/globe';
+  import { canvasContext, drawStars, playScene } from '../../lib/scenePlayer';
+
+  const AMBER = '#ffb23e';
+  const PALE_AMBER = '#ffd58a';
+  const TURN = Math.PI * 2;
+
+  function setText(el: Element | null, text: string) {
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+
+  interface Globe {
+    resize(): void;
+    setColours(route: string, homeText: string): void;
+    draw(routeProgress: number, zoom: number): void;
+  }
+
+  /**
+   * The dotted globe, redrawn on a canvas each frame it is visible. Returns
+   * null, with the canvas hidden, when the browser gives no drawing context:
+   * the rest of the scene plays without it.
+   */
+  function createGlobe(canvas: HTMLCanvasElement, stage: HTMLElement, home: string): Globe | null {
+    const context = canvasContext(canvas);
+    if (!context) {
+      canvas.style.display = 'none';
+      return null;
+    }
+    const ctx = context;
+
+    const dots = fibonacciSphere(2600);
+    const dim = dots.filter((v) => !isBrightDot(v));
+    const bright = dots.filter(isBrightDot);
+
+    let width = 0;
+    let height = 0;
+    let ratio = 1;
+    let routeColour = AMBER;
+    let homeColour = PALE_AMBER;
+
+    /** Sets a fill or stroke colour, keeping `fallback` if the canvas does not understand `colour`. */
+    const fill = (colour: string, fallback: string) => {
+      ctx.fillStyle = fallback;
+      ctx.fillStyle = colour;
+    };
+    const stroke = (colour: string, fallback: string) => {
+      ctx.strokeStyle = fallback;
+      ctx.strokeStyle = colour;
+    };
+
+    function disc(x: number, y: number, radius: number) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, TURN);
+      ctx.fill();
+    }
+
+    function scatter(points: Vec3[], view: View, sizePx: number) {
+      const half = sizePx / 2;
+      for (const v of points) {
+        const q = project(v, view);
+        if (q.z > 0.05) ctx.fillRect(q.x - half, q.y - half, sizePx, sizePx);
+      }
+    }
+
+    /** A great-circle arc from `a` towards `b`, drawn as far as `upto` (0 to 1) and raised off the surface. */
+    function arc(a: Vec3, b: Vec3, upto: number, view: View, lineWidth: number) {
+      ctx.beginPath();
+      let drawing = false;
+      for (let step = 0; step <= 24; step++) {
+        const t = Math.min(step / 24, upto);
+        const q = project(slerp(a, b, t), view, 1 + 0.1 * Math.sin(Math.PI * t));
+        if (q.z > 0) {
+          if (drawing) ctx.lineTo(q.x, q.y);
+          else ctx.moveTo(q.x, q.y);
+          drawing = true;
+        } else {
+          drawing = false;
+        }
+        if (t >= upto) break;
+      }
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+
+    return {
+      resize() {
+        ratio = Math.min(2, window.devicePixelRatio || 1);
+        width = stage.offsetWidth;
+        height = stage.offsetHeight;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+      },
+
+      setColours(route, homeText) {
+        routeColour = route || AMBER;
+        homeColour = homeText || PALE_AMBER;
+      },
+
+      draw(routeProgress, zoom) {
+        if (width <= 0 || height <= 0) return;
+        const at = routeAt(routeProgress);
+        const view = viewFor(at.v, width, height, zoom);
+        const { cx, cy, r } = view;
+
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        // The ball and its rim.
+        const shade = ctx.createRadialGradient(cx, cy - r * 0.3, r * 0.1, cx, cy, r);
+        shade.addColorStop(0, '#13224f');
+        shade.addColorStop(1, '#060a1c');
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, TURN);
+        ctx.fillStyle = shade;
+        ctx.fill();
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = 'rgba(80, 140, 255, 0.12)';
+        ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(130, 180, 255, 0.6)';
+        ctx.stroke();
+
+        // Dots on the near side.
+        ctx.fillStyle = 'rgba(150, 175, 235, 0.28)';
+        scatter(dim, view, 1.6);
+        ctx.fillStyle = 'rgba(205, 222, 255, 0.8)';
+        scatter(bright, view, 2.2);
+
+        // The wider network lights up as the part travels.
+        NETWORK.forEach((link, index) => {
+          const lit = mapRange(routeProgress, index * 0.24, index * 0.24 + 0.5);
+          if (lit <= 0) return;
+          ctx.strokeStyle = `rgba(140, 185, 255, ${0.45 * lit})`;
+          arc(link.v, ROUTE[link.to].v, lit, view, 1.2);
+          const q = project(link.v, view);
+          if (q.z > 0) {
+            ctx.fillStyle = `rgba(170, 205, 255, ${lit})`;
+            disc(q.x, q.y, 2.6);
+          }
+        });
+
+        // The route: faint all the way, then the accent as far as the part has come.
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        for (let leg = 0; leg < 3; leg++) arc(ROUTE[leg].v, ROUTE[leg + 1].v, 1, view, 1.2);
+        stroke(routeColour, AMBER);
+        for (let leg = 0; leg < 3; leg++) {
+          if (routeProgress > leg) arc(ROUTE[leg].v, ROUTE[leg + 1].v, Math.min(1, routeProgress - leg), view, 2.6);
+        }
+
+        // Stops and their labels.
+        ctx.font = '500 11px "IBM Plex Mono", ui-monospace, Menlo, monospace';
+        ROUTE.forEach((stop, index) => {
+          const q = project(stop.v, view);
+          if (q.z <= 0) return;
+          const reached = routeProgress >= index - 0.001;
+          if (reached) fill(routeColour, AMBER);
+          else ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          disc(q.x, q.y, reached ? 5 : 4);
+
+          // A stop outside the stage gets no label, so no stray letters show at the edge.
+          if (q.x < 0 || q.x > width) return;
+          const isHome = stop.name === 'HOME';
+          const text = isHome ? home : stop.name;
+          if (isHome) fill(homeColour, PALE_AMBER);
+          else ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          // Beside the stop, on whichever side keeps the words on the stage.
+          const textWidth = ctx.measureText(text).width;
+          let x = q.x + 10;
+          if (x + textWidth > width - 8) x = q.x - 10 - textWidth;
+          ctx.fillText(text, Math.max(8, x), q.y - 9);
+        });
+
+        // The part.
+        const q = project(at.v, view, 1 + 0.1 * Math.sin(Math.PI * at.t));
+        ctx.fillStyle = 'rgba(255, 200, 110, 0.28)';
+        disc(q.x, q.y, 15);
+        ctx.fillStyle = '#fff3cf';
+        disc(q.x, q.y, 5);
+      },
+    };
+  }
+
+  function initSupplyScene(track: HTMLElement) {
+    const stage = track.querySelector<HTMLElement>('[data-stage]');
+    if (!stage) return;
+    const part = <T extends Element = HTMLElement>(name: string) => track.querySelector<T>(`[data-el="${name}"]`);
+    const style = (name: string) => part<HTMLElement | SVGElement>(name)?.style;
+
+    const stars = part<HTMLCanvasElement>('stars');
+    if (stars) drawStars(stars, 11);
+
+    const el = {
+      dawn: style('dawn'),
+      day: style('day'),
+      stars: style('stars'),
+      world: style('world'),
+      hangar: style('hangar'),
+      front: style('front'),
+      crate: style('crate'),
+      part: style('part'),
+      plane: style('plane'),
+      gap: style('gap'),
+      mark: style('mark'),
+      apronLights: style('apronLights'),
+      apronLine: style('apronLine'),
+      globe: style('globe'),
+      deck: style('deck'),
+      away: style('away'),
+      pass: style('pass'),
+      hud: style('hud'),
+      hint: style('hint'),
+      arrive: style('arrive'),
+    };
+    const mark = part<SVGElement>('mark');
+    const tag = part<SVGElement>('tag');
+    const phase = part('phase');
+    const clock = part('clock');
+    const accentProbe = part('accent');
+    const steps = Array.from(part('steps')?.children ?? []);
+    const artwork = part<SVGElement>('fg');
+    const canvas = part<HTMLCanvasElement>('globe');
+    const globe = canvas ? createGlobe(canvas, stage, canvas.dataset.home || 'HOME BASE') : null;
+
+    /** The globe's route follows the theme accent, read from the page so a changed accent carries over. */
+    function readColours() {
+      if (!globe) return;
+      globe.setColours(
+        accentProbe ? getComputedStyle(accentProbe).color : AMBER,
+        clock ? getComputedStyle(clock).color : PALE_AMBER,
+      );
+    }
+
+    // Pixels per unit of the artwork's 1200-wide view box.
+    let unitPx = 1;
+    function resize() {
+      unitPx = artwork ? artwork.getBoundingClientRect().width / 1200 || 1 : 1;
+      globe?.resize();
+      readColours();
+    }
+
+    // Tracker and marker: the DOM is only touched when the state changes.
+    let shownStep = -1;
+    function showStep(step: number) {
+      if (step === shownStep) return;
+      shownStep = step;
+      setText(phase, SUPPLY_STEPS[step]);
+      steps.forEach((dot, index) => {
+        dot.classList.toggle('done', index < step);
+        dot.classList.toggle('now', index === step);
+      });
+    }
+    let shownFitted: boolean | null = null;
+    function showFitted(fitted: boolean) {
+      if (fitted === shownFitted) return;
+      shownFitted = fitted;
+      mark?.classList.toggle('is-fitted', fitted);
+      setText(tag, fitted ? 'FITTED' : 'PART REQUIRED');
+    }
+
+    function apply(f: SupplyFrame) {
+      const set = (target: CSSStyleDeclaration | undefined, property: string, value: string | number) => {
+        target?.setProperty(property, String(value));
+      };
+      // Hangar at night
+      set(el.pass, 'transform', `translate(${-60 * f.cardOut}px, ${-90 * f.cardOut}px) rotate(${-5 * f.cardOut}deg)`);
+      set(el.pass, 'opacity', 1 - f.cardOut);
+      set(el.hint, 'opacity', f.hintOpacity);
+      set(el.hud, 'opacity', f.hudOpacity);
+      // The view leaves the hangar for the globe, comes back, then drops away
+      set(el.world, 'transform', `translate3d(0, ${f.worldY}px, 0)`);
+      set(el.globe, 'opacity', f.globeOpacity);
+      if (f.globeOpacity > 0) globe?.draw(f.routeProgress, f.globeZoom);
+      // Light
+      set(el.dawn, 'opacity', f.dawn);
+      set(el.day, 'opacity', f.day);
+      set(el.stars, 'opacity', f.stars);
+      // The part arrives by cart and is fitted
+      set(el.crate, 'transform', `translate(${f.crateX}px, 0)`);
+      set(el.part, 'transform', `translate(${f.part.x}px, ${f.part.y}px)`);
+      set(el.part, 'opacity', f.part.opacity);
+      set(el.gap, 'opacity', f.gapOpacity);
+      showFitted(f.fitted);
+      set(el.mark, 'opacity', f.markOpacity);
+      // Roll-out: the view follows the aircraft, so the hangar slides away behind it
+      set(el.hangar, 'transform', `translate(${f.hangarX}px, 0)`);
+      set(el.front, 'transform', `translate(${f.hangarX}px, 0)`);
+      const travelled = -f.hangarX * unitPx;
+      set(el.apronLights, 'transform', `translate3d(${-(travelled % 120)}px, 0, 0)`);
+      set(el.apronLine, 'transform', `translate3d(${-(travelled % 160)}px, 0, 0)`);
+      set(el.plane, 'transform', `translate(${f.planeX}px, 0)`);
+      // Departure
+      set(el.deck, 'opacity', f.deck);
+      set(el.deck, 'transform', `translate3d(0, ${(1 - f.deck) * 20}%, 0)`);
+      set(el.away, 'opacity', f.away.opacity);
+      set(el.away, 'transform', `translate3d(${f.away.x}px, ${f.away.y}px, 0) rotate(-9deg) scale(${f.away.scale})`);
+      set(el.arrive, 'opacity', f.arrive);
+      set(el.arrive, 'visibility', f.arrive <= 0 ? 'hidden' : 'visible');
+      set(el.arrive, 'transform', `translate3d(0, ${(1 - f.arrive) * 24}px, 0)`);
+      // Tracker and countdown
+      showStep(f.step);
+      setText(clock, f.clock);
+    }
+
+    /** Back to the static hangar frame: drop everything `apply` wrote. */
+    function reset() {
+      for (const target of Object.values(el)) {
+        for (const property of ['transform', 'opacity', 'visibility']) target?.removeProperty(property);
+      }
+      showStep(0);
+      showFitted(false);
+      setText(clock, '19:00');
+    }
+
+    const player = playScene(track, stage, {
+      render: (progress) => apply(supplyFrame(progress, stage.offsetWidth, stage.offsetHeight)),
+      reset,
+      resize,
+    });
+
+    // Demo pages let a visitor try other accent colours: pick the change up.
+    const root = track.closest('[data-theme-root]');
+    if (root && globe && 'MutationObserver' in window) {
+      new MutationObserver(() => {
+        readColours();
+        player.redraw();
+      }).observe(root, { attributes: true, attributeFilter: ['style'] });
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-aviation-scene="supply"]').forEach(initSupplyScene);
+</script>
+
+<style>
+  /* Static frame: one stage, not pinned. */
+  .track {
+    position: relative;
+    /* Width of the artwork, and the height of the ground under it. */
+    --w: min(230vw, 1500px, 185vh);
+    --gh: calc(var(--w) * 0.10833);
+  }
+  .stage {
+    position: relative;
+    height: calc(100vh - var(--studio-demo-offset, 0px));
+    height: calc(100svh - var(--studio-demo-offset, 0px));
+    min-height: 480px;
+    overflow: hidden;
+    background: var(--night);
+    color: #fff;
+  }
+
+  /* Live: the track is the scroll distance and the stage pins inside it. */
+  .track.is-live {
+    height: 520vh;
+  }
+  .track.is-live .stage {
+    position: sticky;
+    top: var(--av-pin-top, var(--studio-demo-offset, 0px));
+    height: calc(100vh - var(--av-pin-top, var(--studio-demo-offset, 0px)));
+    height: calc(100svh - var(--av-pin-top, var(--studio-demo-offset, 0px)));
+    min-height: 0;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+  }
+  .sky.night {
+    background: linear-gradient(#060918 0%, #101a3e 55%, #2b2a55 78%, #5a3a55 100%);
+  }
+  .sky.dawn {
+    background: linear-gradient(#182a63 0%, #5672c4 42%, #f1b98a 74%, #ffe1b0 88%);
+    opacity: 0;
+  }
+  .sky.day {
+    background: linear-gradient(#0b3fb0 0%, #2c6fe6 50%, #9cc7ff 100%);
+    opacity: 0;
+  }
+  .stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+  }
+
+  /* The hangar and the apron outside it move as one. */
+  .world {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  .far {
+    position: absolute;
+    left: 0;
+    bottom: var(--gh);
+    width: calc(var(--w) * 2.4);
+    height: calc(var(--w) * 0.13);
+  }
+  .ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--gh);
+    background: linear-gradient(#11141f, #07080d 55%);
+    border-top: 1px solid rgba(255, 200, 130, 0.4);
+    overflow: hidden;
+  }
+  .apron-lights,
+  .apron-line {
+    position: absolute;
+    left: 0;
+    width: 400%;
+    will-change: transform;
+  }
+  .apron-lights {
+    top: 9px;
+    height: 8px;
+    background: radial-gradient(circle, #7fb2ff 0 2.2px, rgba(127, 178, 255, 0.3) 3px, transparent 4.5px) 0 0/120px 8px
+      repeat-x;
+  }
+  .apron-line {
+    top: 46%;
+    height: 4px;
+    opacity: 0.7;
+    background: repeating-linear-gradient(90deg, #f2c230 0 90px, transparent 90px 160px);
+  }
+  .fg {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: var(--w);
+    height: calc(var(--w) * 0.5);
+    transform: translateX(-44.6%);
+    overflow: visible;
+  }
+  .fg :global(g) {
+    will-change: transform;
+  }
+  .crate-label {
+    fill: var(--theme-accent);
+  }
+
+  .globe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .deck {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    bottom: 0;
+    height: 40%;
+    opacity: 0;
+    will-change: transform;
+    background:
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 2% 34%/30% 44% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 30% 22%/34% 50% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 62% 36%/32% 44% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 96% 24%/34% 50% no-repeat,
+      linear-gradient(rgba(244, 246, 251, 0) 28%, var(--paper) 52%);
+  }
+  /* The aircraft climbing away at the end. */
+  .away {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: min(34vw, 220px);
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px max(16px, 4vw);
+    opacity: 0;
+    color: #fff;
+  }
+  .state {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .steps {
+    --step-gap: 22px;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .steps li {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    margin-right: var(--step-gap);
+  }
+  .steps li:last-child {
+    margin-right: 0;
+  }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 2px;
+    width: var(--step-gap);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .steps li.done {
+    background: #fff;
+    border-color: #fff;
+  }
+  .steps li.done::after {
+    background: #fff;
+  }
+  .steps li.now {
+    background: var(--accent-text);
+    border-color: var(--accent-text);
+    box-shadow: 0 0 0 4px rgba(255, 178, 62, 0.25);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-text) 25%, transparent);
+  }
+  .hud span {
+    white-space: nowrap;
+  }
+  .hud b {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-readout);
+  }
+  .clock {
+    opacity: 0.85;
+  }
+  .accent-probe {
+    color: var(--accent-text);
+  }
+  @media (max-width: 520px) {
+    .clock-label {
+      display: none;
+    }
+  }
+  /* Narrow phones: tighten the tracker so it stays on one line. */
+  @media (max-width: 380px) {
+    .hud {
+      gap: 10px;
+      padding-inline: 12px;
+      letter-spacing: 0.06em;
+    }
+    .state {
+      gap: 10px;
+    }
+    .steps {
+      --step-gap: 14px;
+    }
+  }
+  @media (max-width: 340px) {
+    .hud {
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .steps {
+      --step-gap: 10px;
+    }
+  }
+
+  .pass {
+    position: absolute;
+    left: max(16px, 6vw);
+    top: 9%;
+    width: min(430px, calc(100% - 32px));
+    will-change: transform;
+  }
+
+  /* Closing words. In the scene the headline sits in the sky above the
+     departing aircraft and the line rests on the cloud deck below it, so
+     neither can run into the artwork however long the profile's text is. */
+  .arrive {
+    display: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .track.is-live .arrive {
+    display: block;
+  }
+  .arrive-head {
+    position: absolute;
+    left: max(16px, 6vw);
+    right: max(16px, 6vw);
+    top: 14%;
+    color: #fff;
+  }
+  .arrive-line {
+    position: absolute;
+    left: max(16px, 6vw);
+    right: max(16px, 6vw);
+    top: 68%;
+    margin: 0;
+    max-width: 58ch;
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+  /* Short stages have room for fewer lines above the bottom edge. */
+  @media (max-height: 560px) {
+    .arrive-line {
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
+    }
+  }
+  .headline {
+    font-family: var(--av-display);
+    font-stretch: 120%;
+    font-weight: 800;
+    font-size: clamp(34px, 9vw, 76px);
+    line-height: 0.98;
+    margin: 10px 0 0;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    max-width: 14ch;
+  }
+  .headline.medium {
+    font-size: clamp(28px, 7.4vw, 54px);
+    line-height: 1;
+    max-width: 20ch;
+  }
+  .headline.small {
+    font-size: clamp(22px, 5.6vw, 40px);
+    line-height: 1.04;
+    max-width: 26ch;
+  }
+
+  .hint {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    text-align: center;
+    color: #fff;
+    opacity: 0.9;
+  }
+  .track.is-live .hint {
+    display: block;
+  }
+
+  /* The same closing words as plain text, for when the scene does not play. */
+  .lead {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 44px max(16px, 6vw) 0;
+  }
+  .lead-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .lead .headline {
+    margin-top: 0;
+  }
+  .lead p {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+  /* While the scene plays, its closing words are painted on the stage, which
+     assistive technology skips. This plain copy is what a screen reader
+     reads; it shows on screen only when the line is too long for the stage. */
+  @media not print {
+    .track.is-live:not(.is-clipped) + .lead,
+    .track.is-live.is-clipped + .lead .headline {
+      /* Hidden in place. Taking it out of the flow instead would stop the
+         browser keeping a reader's place in the log when the scene starts. */
+      height: 1px;
+      margin: 0 0 -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  .track.is-live.is-clipped + .lead p {
+    margin-top: 0;
+  }
+
+  @media print {
+    .track,
+    .track.is-live {
+      display: none;
+    }
+    .lead,
+    .track.is-live + .lead,
+    .track.is-live.is-clipped + .lead .headline {
+      display: block;
+      padding: 0 0 24px;
+      background: none;
+    }
+    .lead .headline {
+      font-size: 26px;
+      max-width: none;
+    }
+    .track.is-live.is-clipped + .lead p {
+      margin-top: 14px;
+    }
+  }
+</style>

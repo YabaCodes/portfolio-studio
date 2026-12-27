@@ -76,6 +76,15 @@ export const SHOWCASE_DEMOS: DemoShowcaseItem[] = [
     blurb: 'Scroll-driven take-off from gate to cruise, then a flight-log career record.',
   },
   {
+    slug: 'aviation-supply',
+    clientSlug: '_demo-supply',
+    category: 'Aviation',
+    label: 'Aviation: Supply chain',
+    audience: 'Supply chain, logistics and procurement staff',
+    themeName: 'Aviation Supply Chain: Part journey',
+    blurb: 'A spare part travels the globe to a grounded aircraft, then a logistics-worded career record.',
+  },
+  {
     slug: 'engineer-dark',
     clientSlug: '_demo-engineer',
     category: 'Engineers',
