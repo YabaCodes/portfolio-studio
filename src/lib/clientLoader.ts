@@ -48,7 +48,7 @@ export function loadClientProfile(slug: string): PortfolioProfile {
 export interface DemoShowcaseItem {
   slug: string;
   clientSlug: string;
-  category: 'Medical & Healthcare' | 'Engineers' | 'Managers' | 'Students & Researchers';
+  category: 'Medical & Healthcare' | 'Aviation' | 'Engineers' | 'Managers' | 'Students & Researchers';
   label: string;
   audience: string;
   themeName: string;
@@ -65,6 +65,15 @@ export const SHOWCASE_DEMOS: DemoShowcaseItem[] = [
     audience: 'Physicians, Residents & Medical Researchers',
     themeName: 'Medical Clinical — Interactive Anatomy',
     blurb: 'Light/Dark clinical grid, sticky 8-phase Care & Research Pathway stepper, and clickable bold Anatomical Systems SVG map.',
+  },
+  {
+    slug: 'aviation-pilot',
+    clientSlug: '_demo-pilot',
+    category: 'Aviation',
+    label: 'Aviation: Pilot',
+    audience: 'Pilots and flight crew',
+    themeName: 'Aviation Pilot: Take-off',
+    blurb: 'Scroll-driven take-off from gate to cruise, then a flight-log career record.',
   },
   {
     slug: 'engineer-dark',

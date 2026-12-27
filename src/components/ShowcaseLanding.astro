@@ -5,6 +5,7 @@ import { withBase } from '../lib/paths';
 
 const CATEGORIES: DemoShowcaseItem['category'][] = [
   'Medical & Healthcare',
+  'Aviation',
   'Engineers',
   'Managers',
   'Students & Researchers',
@@ -88,7 +89,7 @@ const getOrderHref = (tierId: string) =>
           class="px-5 py-3 rounded-xl text-slate-950 hover:opacity-90"
           style="background:#38BDF8;"
         >
-          Explore 9 Live Previews ↓
+          Explore {SHOWCASE_DEMOS.length} Live Previews ↓
         </a>
         <a
           href="#pricing"
