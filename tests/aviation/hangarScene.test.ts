@@ -158,3 +158,126 @@ describe('hangarFrame', () => {
     expect(Number.isFinite(f.away.x)).toBe(true);
   });
 });
+
+// The approved sequence: which beat owns which part of the scroll. These pin
+// the windows themselves, so a moved or stretched beat fails here.
+describe('hangarFrame timings', () => {
+  const at = (p: number) => hangarFrame(p, 390, 780, 12);
+
+  it('gives each check 0.05 of the scroll', () => {
+    PANELS.forEach((panel, index) => {
+      expect(at(panel.start).panels[index].check).toBe(0);
+      expect(at(panel.start + 0.025).panels[index].check).toBeCloseTo(0.5);
+      expect(at(panel.start + 0.049).panels[index].done).toBe(false);
+      expect(at(panel.start + 0.05).panels[index].done).toBe(true);
+    });
+  });
+  it('keeps the view still on a panel for the whole of its check', () => {
+    const stops = [30, 355, 840, 840];
+    PANELS.forEach((panel, index) => {
+      expect(cameraAt(panel.start)).toBe(stops[index]);
+      expect(cameraAt(panel.start + 0.025)).toBe(stops[index]);
+      expect(cameraAt(panel.start + 0.05)).toBe(stops[index]);
+    });
+  });
+  it('walks between the stops at the set moments', () => {
+    expect(cameraAt(0.3)).toBe(30);
+    expect(cameraAt(0.33)).toBeCloseTo(192.5);
+    expect(cameraAt(0.36)).toBe(355);
+    expect(cameraAt(0.42)).toBe(355);
+    expect(cameraAt(0.46)).toBeCloseTo(597.5);
+    expect(cameraAt(0.5)).toBe(840);
+  });
+  it('changes the tracker text at 0.12, 0.24 and 0.70', () => {
+    expect(at(0.119).trackerText).toBe('Aircraft in');
+    expect(at(0.12).trackerText).toBe('Lights on');
+    expect(at(0.239).trackerText).toBe('Lights on');
+    expect(at(0.24).trackerText).toBe('Engine');
+    expect(at(0.699).trackerText).toBe('Sign-off');
+    expect(at(0.699).trackerDots).toBe(4);
+    expect(at(0.7).trackerText).toBe('Released');
+    expect(at(0.7).trackerDots).toBe(5);
+  });
+  it('takes the card and the hint away, and brings the tracker in, before the lights', () => {
+    expect(at(0.03).cardOut).toBe(0);
+    expect(at(0.08).cardOut).toBeCloseTo(0.5);
+    expect(at(0.13).cardOut).toBe(1);
+    expect(at(0.02).hintOpacity).toBeCloseTo(0.45);
+    expect(at(0.04).hintOpacity).toBe(0);
+    expect(at(0.08).hudOpacity).toBe(0);
+    expect(at(0.11).hudOpacity).toBeCloseTo(0.5);
+    expect(at(0.14).hudOpacity).toBe(1);
+  });
+  it('turns the lights on between 0.10 and 0.21', () => {
+    expect(at(0.1).darkness).toBeCloseTo(0.8);
+    expect(at(0.155).darkness).toBeCloseTo(0.4);
+    expect(at(0.21).darkness).toBeCloseTo(0);
+    expect(at(0.1).lamps[0]).toBe(0);
+    expect(at(0.115).lamps[0]).toBe(1);
+    expect(at(0.188).lamps[11]).toBe(0);
+    expect(at(0.1955).lamps[11]).toBeCloseTo(0.5);
+    expect(at(0.203).lamps[11]).toBe(1);
+  });
+  it('keeps the ending out of the inspection', () => {
+    const f = at(0.6);
+    expect(f.dawn).toBe(0);
+    expect(f.day).toBe(0);
+    expect(f.stars).toBe(1);
+    expect(f.worldY).toBe(0);
+    expect(f.deck).toBe(0);
+    expect(f.arrive).toBe(0);
+    expect(f.hangarX).toBe(0);
+    expect(f.planeX).toBe(0);
+    expect(f.tug.opacity).toBe(0);
+    expect(f.tug.x).toBe(700);
+    expect(f.away.opacity).toBe(0);
+    expect(f.stamp.opacity).toBe(0);
+  });
+  it('holds the stamp from 0.70 to 0.78 and clears it by 0.82', () => {
+    expect(at(0.66).stamp.opacity).toBe(0);
+    expect(at(0.68).stamp.opacity).toBeCloseTo(0.5);
+    expect(at(0.7).stamp.opacity).toBe(1);
+    expect(at(0.7).stamp.scale).toBeCloseTo(1);
+    expect(at(0.78).stamp.opacity).toBe(1);
+    expect(at(0.8).stamp.opacity).toBeCloseTo(0.5);
+    expect(at(0.82).stamp.opacity).toBe(0);
+  });
+  it('brings the tug in only after the sign-off', () => {
+    expect(at(0.72).tug.opacity).toBe(0);
+    expect(at(0.72).tug.x).toBe(700);
+    expect(at(0.73).tug.opacity).toBeCloseTo(0.5);
+    expect(at(0.74).tug.opacity).toBe(1);
+    expect(at(0.755).tug.x).toBeCloseTo(350);
+    expect(at(0.79).tug.x).toBeCloseTo(0);
+  });
+  it('tows out from 0.80 and lets the aircraft roll from 0.89', () => {
+    expect(at(0.8).hangarX).toBe(0);
+    expect(at(0.855).hangarX).toBeCloseTo(-1650);
+    expect(at(0.91).hangarX).toBe(-3300);
+    expect(at(0.89).planeX).toBe(0);
+    expect(at(0.925).planeX).toBeCloseTo(425);
+    expect(at(0.96).planeX).toBe(1700);
+  });
+  it('moves from night to dawn to day in order', () => {
+    expect(at(0.7).dawn).toBeCloseTo(0.5);
+    expect(at(0.8).dawn).toBe(1);
+    expect(at(0.68).stars).toBeCloseTo(0.5);
+    expect(at(0.76).stars).toBe(0);
+    expect(at(0.84).day).toBe(0);
+    expect(at(0.89).day).toBeCloseTo(0.5);
+    expect(at(0.94).day).toBe(1);
+  });
+  it('drops the ground and brings the closing frame in at the end', () => {
+    expect(at(0.88).worldY).toBe(0);
+    expect(at(0.925).worldY).toBeCloseTo(780 * 1.05 * 0.5);
+    expect(at(0.97).worldY).toBeCloseTo(780 * 1.05);
+    expect(at(0.9).deck).toBe(0);
+    expect(at(0.935).deck).toBeCloseTo(0.5);
+    expect(at(0.97).deck).toBe(1);
+    expect(at(0.89).away.opacity).toBe(0);
+    expect(at(0.91).away.opacity).toBeCloseTo(0.5);
+    expect(at(0.93).away.opacity).toBe(1);
+    expect(at(0.945).away.x).toBeCloseTo(390 * (0.22 + 0.42 * 0.5));
+    expect(at(0.945).away.scale).toBeCloseTo(0.875);
+  });
+});

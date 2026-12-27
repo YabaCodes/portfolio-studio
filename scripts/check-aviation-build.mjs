@@ -7,7 +7,8 @@
  *   CLIENT=_demo-supply npm run build && npm run check:aviation -- _demo-supply
  *
  * The argument names the sample that was built (default: _demo-pilot) and
- * picks the expectations for it.
+ * picks the expectations for it: text the page must have, text it must not
+ * have, and how many times a marker must appear in the page's markup.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,6 +33,8 @@ const EXPECTATIONS = {
       'Part required', 'Keeping aircraft parts moving.', 'data-el="arrive" aria-hidden="true"',
     ],
     mustNot: ['WPT 01', 'TASK 01', 'Boarding pass', 'Task card', '<form', 'undefined', 'NaN'],
+    // The hangar is shared with the technician's scene: here it keeps its five lamps.
+    count: { '<g data-lamp': 5 },
   },
   '_demo-technician': {
     must: [
@@ -40,8 +43,11 @@ const EXPECTATIONS = {
       'TASK 01', 'TASK 03', 'Work orders', 'Duty contact', 'dawit@example.com',
       'data-aviation-scene="hangar"', 'data-stage', 'data-stamp', 'data-panel="3"', 'Released to service',
       'Every aircraft leaves airworthy.', 'data-el="arrive" aria-hidden="true"',
+      // The release stamp is signed with the person's name.
+      'Signed · Dawit Alemu',
     ],
     mustNot: ['WPT 01', 'LEG 01', 'Boarding pass', 'Parts order', '<form', 'undefined', 'NaN'],
+    count: { '<g data-lamp': 12, 'data-panel="': 4 },
   },
 };
 
@@ -65,8 +71,13 @@ const content = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<styl
 const missing = expected.must.filter((text) => !html.includes(text));
 const forbidden = expected.mustNot.filter((text) => content.includes(text));
 
+const miscounted = Object.entries(expected.count ?? {})
+  .map(([text, wanted]) => ({ text, wanted, found: content.split(text).length - 1 }))
+  .filter(({ wanted, found }) => wanted !== found);
+
 missing.forEach((text) => console.error(`[MISSING] ${text}`));
 forbidden.forEach((text) => console.error(`[FORBIDDEN] ${text}`));
+miscounted.forEach(({ text, wanted, found }) => console.error(`[COUNT] ${text}: expected ${wanted}, found ${found}`));
 
-if (missing.length > 0 || forbidden.length > 0) process.exit(1);
+if (missing.length > 0 || forbidden.length > 0 || miscounted.length > 0) process.exit(1);
 console.log('aviation build OK');
