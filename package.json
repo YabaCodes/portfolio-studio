@@ -21,7 +21,8 @@
     "check": "astro check",
     "new-client": "node scripts/new-client.mjs",
     "validate": "node scripts/validate-client.mjs",
-    "export-client": "node scripts/export-client.mjs"
+    "export-client": "node scripts/export-client.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.6",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
   }
 }
