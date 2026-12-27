@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { canPlayScene, clamp01, isLineClipped, mapRange, phaseAt, pilotFrame, scrollProgress, smoothstep } from '../../src/packs/aviation/lib/sceneMath';
+import { canPlayScene, clamp01, isLineClipped, mapRange, phaseAt, pilotFrame, scrollProgress, smoothstep,
+  restoresScroll,
+} from '../../src/packs/aviation/lib/sceneMath';
 
 describe('helpers', () => {
   it('clamps and maps', () => {
@@ -99,5 +101,18 @@ describe('isLineClipped', () => {
   });
   it('is true when the text runs past the bottom of the stage', () => {
     expect(isLineClipped(172, 172, 499, 480)).toBe(true);
+  });
+});
+
+describe('restoresScroll', () => {
+  it('is true when the browser brings back a saved scroll position', () => {
+    expect(restoresScroll('reload')).toBe(true);
+    expect(restoresScroll('back_forward')).toBe(true);
+  });
+
+  it('is false for a first visit, a prerender, or an unknown navigation', () => {
+    expect(restoresScroll('navigate')).toBe(false);
+    expect(restoresScroll('prerender')).toBe(false);
+    expect(restoresScroll(undefined)).toBe(false);
   });
 });

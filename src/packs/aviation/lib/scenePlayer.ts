@@ -7,7 +7,7 @@
  * stage and plays the scene against scroll position. Reduced motion, a phone
  * turned on its side, no JavaScript and print all keep the static frame.
  */
-import { canPlayScene, isLineClipped, scrollProgress } from './sceneMath';
+import { canPlayScene, isLineClipped, restoresScroll, scrollProgress } from './sceneMath';
 
 /** A canvas's 2D drawing context, or null when the browser cannot give one. Never throws. */
 export function canvasContext(canvas: HTMLCanvasElement): CanvasRenderingContext2D | null {
@@ -89,16 +89,27 @@ export function playScene(track: HTMLElement, stage: HTMLElement, hooks: SceneHo
   }
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Going live makes the track several screens taller. A visitor who scrolled
+  // down the static page before this script ran is kept on what they were
+  // reading by the browser. On a reload the browser has instead put back a
+  // position saved while the scene was playing, so that number is kept.
+  let keepScroll = restoresScroll(
+    (performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined)?.type,
+  );
   function sync() {
     const play = canPlayScene(reducedMotion.matches, window.innerHeight);
     if (play !== live) {
       live = play;
+      const saved = window.scrollY;
       track.classList.toggle('is-live', live);
       if (!live) {
         hooks.reset();
         track.classList.remove('is-clipped');
+      } else if (keepScroll && window.scrollY !== saved) {
+        window.scrollTo({ top: saved, behavior: 'instant' });
       }
     }
+    keepScroll = false;
     if (live) {
       measure();
       tick();

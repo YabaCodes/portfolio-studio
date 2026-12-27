@@ -137,7 +137,7 @@ const size = headlineSize(headline);
       <IdentityCard card={card} headings={headings} sampleLabel={sampleLabel} />
     </div>
 
-    <div class="arrive" data-el="arrive">
+    <div class="arrive" data-el="arrive" aria-hidden="true">
       <div class="arrive-head">
         <span class="av-mono">Back in service, on time</span>
         <h2 class:list={['headline', size]}>{headline}</h2>
@@ -426,7 +426,6 @@ const size = headlineSize(headline);
       // Hangar at night
       set(el.pass, 'transform', `translate(${-60 * f.cardOut}px, ${-90 * f.cardOut}px) rotate(${-5 * f.cardOut}deg)`);
       set(el.pass, 'opacity', 1 - f.cardOut);
-      set(el.pass, 'visibility', f.cardOut >= 1 ? 'hidden' : 'visible');
       set(el.hint, 'opacity', f.hintOpacity);
       set(el.hud, 'opacity', f.hudOpacity);
       // The view leaves the hangar for the globe, comes back, then drops away
@@ -848,12 +847,20 @@ const size = headlineSize(headline);
     font-size: 18px;
     overflow-wrap: anywhere;
   }
-  .track.is-live + .lead,
-  .track.is-live.is-clipped + .lead .headline {
-    display: none;
-  }
-  .track.is-live.is-clipped + .lead {
-    display: block;
+  /* While the scene plays, its closing words are painted on the stage, which
+     assistive technology skips. This plain copy is what a screen reader
+     reads; it shows on screen only when the line is too long for the stage. */
+  @media not print {
+    .track.is-live:not(.is-clipped) + .lead,
+    .track.is-live.is-clipped + .lead .headline {
+      /* Hidden in place. Taking it out of the flow instead would stop the
+         browser keeping a reader's place in the log when the scene starts. */
+      height: 1px;
+      margin: 0 0 -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
   .track.is-live.is-clipped + .lead p {
     margin-top: 0;
