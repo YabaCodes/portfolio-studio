@@ -83,6 +83,14 @@ jobs:
       - name: Check the built Aviation Pilot page
         run: npm run check:aviation
 
+      - name: Build Supply Chain Demo (Aviation Supply Chain)
+        env:
+          CLIENT: _demo-supply
+        run: npm run build
+
+      - name: Check the built Aviation Supply Chain page
+        run: npm run check:aviation -- _demo-supply
+
       - name: Build Showcase Catalog (GitHub Pages subpath)
         env:
           CLIENT: _showcase
