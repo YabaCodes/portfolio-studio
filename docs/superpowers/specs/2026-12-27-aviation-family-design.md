@@ -1,8 +1,8 @@
 # Aviation theme family: design
 
-Date: 2026-12-27 (revised twice the same day after Yaba's reviews; the cargo loading scene was replaced by the supply chain scene)
+Date: 2026-12-27 (revised three times the same day after Yaba's reviews; the cargo loading scene was replaced by the supply chain scene, and the technician scene was specified from its prototype)
 Status: approved to build by Yaba on 2026-12-27. Build plan for step 1: `docs/superpowers/plans/2026-12-27-aviation-foundation-pilot.md`
-Prototypes: `docs/superpowers/prototypes/aviation-pilot-liftoff.html` (pilot scene) and `docs/superpowers/prototypes/aviation-supply-part-journey.html` (supply chain scene), both approved as directions
+Prototypes: `docs/superpowers/prototypes/aviation-pilot-liftoff.html` (pilot scene) and `docs/superpowers/prototypes/aviation-supply-part-journey.html` (supply chain scene) and `docs/superpowers/prototypes/aviation-hangar-check.html` (technician scene), all approved as directions
 
 ## 1. Intent
 
@@ -87,7 +87,7 @@ Kept as **one repo**. Doctors and aviation share the engine (profile format, che
 |---|---|---|---|---|
 | `aviation-pilot` | Pilots | Boarding pass | Gate before dawn, take-off roll, rotation, climb through cloud, cruise | Cloud deck |
 | `aviation-supply` | Supply chain, logistics, procurement | Parts order | Aircraft grounded in a hangar at night with a "part required" marker on its engine; the view lifts to a dotted globe where the part travels from a supplier through two hubs to the home airport while a wider network of routes lights up and a clock counts down; the part arrives by cart and is fitted; the aircraft rolls out of the hangar at dawn and flies | Cloud deck |
-| `aviation-hangar` | Technicians, maintenance engineers | Task card on a clipboard | Dark hangar, doors slide open, inspection light travels along an aircraft with panels open, panels close one by one, "released to service" stamp, aircraft towed into daylight | Daylight through the doors |
+| `aviation-hangar` | Technicians, maintenance engineers | Task card | Dark hangar at the start of a shift, lamps come on one by one, the view walks along the aircraft while four open panels are inspected and closed, a "released to service" stamp lands signed with the person's name, a tug tows the aircraft out into the dawn | Cloud deck |
 | `aviation-cabin` | Cabin crew | Crew ID badge | Dim cabin looking down the aisle, cabin lighting comes up, window shades rise row by row onto dawn, the view moves to a window and out into the sky | Sky |
 
 The pilot scene is specified by the approved prototype, frame by frame:
@@ -116,7 +116,19 @@ Yaba has asked for this scene's animation to be refined later, with more context
 
 A cargo loading scene (a container towed to an aircraft and lifted into the hold) was prototyped first and dropped on 2026-12-27 in favour of this one.
 
-The hangar and cabin scenes are specified here only as concepts. **Each one gets its own throwaway prototype, and Yaba approves it, before it is built into the repo.** The technician's hangar scene can reuse the hangar and parked-aircraft artwork from the supply chain scene, and must tell a different story (inspection and release, not a part's journey). The cabin interior is the hardest to draw well in code, so its prototype carries the most risk.
+The technician scene is specified by its approved prototype. It reuses the hangar and parked-aircraft artwork from the supply chain scene, with a longer hangar:
+
+| Scroll | Tracker text | What happens |
+|---|---|---|
+| 0 to 12% | Aircraft in | Dark hangar, aircraft dimly visible, task card, hint to scroll |
+| 12 to 24% | Lights on | The lamps come on one after another and the darkness lifts |
+| 24 to 64% | Engine, Hydraulics, Nose gear, Avionics | The view moves from the engine to the nose. At each of four open panels an inspection light flares, the panel cover slides shut, and the amber ring becomes a green tick. A counter runs from 0/4 to 4/4 |
+| 64 to 70% | Sign-off | A green "Released to service" stamp lands, with "Signed" and the person's name |
+| 70 to 100% | Released | A tug arrives at the nose gear. The view follows the aircraft out, the hangar slides away, the dawn apron appears, the ground drops and the tagline is the headline above a cloud deck |
+
+The four inspection areas, the stamp wording and the task card layout are plausible but generic. They should be checked with a working technician before this theme is sold.
+
+The cabin scene is specified here only as a concept. **It gets its own throwaway prototype, and Yaba approves it, before it is built into the repo.** The cabin interior is the hardest to draw well in code, so its prototype carries the most risk.
 
 ### 7.3 Career log (shared)
 
@@ -140,8 +152,9 @@ Blocks follow `theme.sectionOrder`; a block left out of that list is not shown. 
 | Card corner label | `profile.location` |
 | Closing headline and line of each scene | `profile.tagline`, first paragraph of `profile.summary` |
 | Readouts and phase labels inside a scene | Fixed by the theme. They are scenery and identical for everyone |
-| Waypoint labels | Generated: a prefix per preset (`WPT` for pilots, `LEG` for supply chain) and `01` for the oldest role, counting up |
+| Waypoint labels | Generated: a prefix per preset (`WPT` for pilots, `LEG` for supply chain, `TASK` for technicians) and `01` for the oldest role, counting up |
 | Home airport label on the supply chain globe | `profile.location` |
+| Signature on the technician scene's release stamp | `profile.name` |
 
 The prototype's hand-written waypoint names and its "Ten years in the air" headline are dropped, because nothing in a profile file could produce them.
 
@@ -169,7 +182,7 @@ Each step is its own pull request and ends with Yaba looking at it on his phone.
 
 1. Shared foundation and `aviation-pilot` (already prototyped).
 2. `aviation-supply` (prototype approved). Sister's site follows when her details arrive.
-3. `aviation-hangar` prototype, approval, build.
+3. `aviation-hangar` (prototype approved).
 4. `aviation-cabin` prototype, approval, build.
 5. Pitch kit: the aviation showcase live on a link, with all four demos.
 
