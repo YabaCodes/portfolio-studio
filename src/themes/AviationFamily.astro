@@ -1,0 +1,11 @@
+---
+import type { PortfolioProfile } from '../schema/profile.schema';
+
+interface Props {
+  data: PortfolioProfile;
+}
+
+const { data } = Astro.props;
+---
+
+<div data-aviation-root>{data.profile.name}</div>

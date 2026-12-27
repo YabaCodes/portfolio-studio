@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "aviation-pilot",
+    "mode": "light",
+    "accentColor": null,
+    "sectionOrder": ["hero", "metrics", "experience", "competencies", "education", "contact"]
+  },
+  "seo": {
+    "title": "Liya Bekele, First Officer, Boeing 737 (sample profile)",
+    "description": "Sample pilot portfolio: a made-up First Officer with 4,200 hours, shown as a take-off scene and a flight-log career record.",
+    "domain": "",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Liya Bekele",
+    "monogram": "LB",
+    "role": "First Officer, Boeing 737",
+    "tagline": "Calm hands, clear calls, on time.",
+    "location": "Addis Ababa, Ethiopia",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Sample profile",
+      "tone": "amber"
+    },
+    "summary": [
+      "Ten years from cadet to the right seat of a 737, flying short and medium-haul routes across 38 destinations.",
+      "Line training support for new first officers since 2024, with a clean record on every proficiency check."
+    ]
+  },
+  "metrics": [
+    { "value": "4,200 h", "label": "Total time", "sublabel": "All aircraft types" },
+    { "value": "3,100 h", "label": "On the 737", "sublabel": "Since 2021" },
+    { "value": "2,450", "label": "Sectors flown", "sublabel": "Short and medium haul" },
+    { "value": "2", "label": "Type ratings", "sublabel": "B737 and Dash 8-400" }
+  ],
+  "experience": [
+    {
+      "role": "First Officer",
+      "organization": "Meskel Air (sample airline)",
+      "location": "Addis Ababa, Ethiopia",
+      "period": "2021 – Present",
+      "summary": "Boeing 737-800 and 737 MAX 8. Short and medium-haul line flying across 38 destinations.",
+      "highlights": [
+        "Line training support for new first officers since 2024.",
+        "3,100 hours on type with no failed proficiency checks."
+      ],
+      "tags": ["Boeing 737-800", "737 MAX 8", "Line training"]
+    },
+    {
+      "role": "First Officer",
+      "organization": "Highland Connect (sample airline)",
+      "location": "Addis Ababa, Ethiopia",
+      "period": "2018 – 2021",
+      "summary": "Dash 8-400. Regional operations into short and high-altitude airfields, with 1,100 hours on type.",
+      "highlights": ["Flew 14 regional airfields, nine of them above 2,000 metres."],
+      "tags": ["Dash 8-400", "High-altitude operations"]
+    },
+    {
+      "role": "Cadet",
+      "organization": "Rift Valley Aviation Academy (sample school)",
+      "location": "Hawassa, Ethiopia",
+      "period": "2016 – 2018",
+      "summary": "Commercial licence with instrument and multi-engine ratings on the Diamond DA40 and DA42. Graduated second in a class of 24.",
+      "highlights": [],
+      "tags": ["Diamond DA40", "Diamond DA42"]
+    }
+  ],
+  "projects": [],
+  "competencies": [
+    {
+      "group": "Licences and ratings",
+      "items": [
+        "Commercial Pilot Licence",
+        "Instrument rating",
+        "Multi-engine rating",
+        "B737 type rating",
+        "Dash 8-400 type rating",
+        "ICAO English, level 6"
+      ]
+    },
+    {
+      "group": "On the line",
+      "items": ["Crew resource management", "High-altitude airfield operations", "Line training support"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Commercial Pilot Licence programme",
+      "institution": "Rift Valley Aviation Academy (sample school)",
+      "period": "2016 – 2018",
+      "gpa": null,
+      "focus": "Instrument and multi-engine ratings. Graduated second in a class of 24.",
+      "coursework": []
+    }
+  ],
+  "contact": {
+    "heading": "Get in touch",
+    "note": "Sample profile. Liya Bekele is made up, and every figure on this page is invented.",
+    "email": "liya@example.com",
+    "calendarUrl": null,
+    "formEndpoint": null,
+    "links": [
+      { "platform": "linkedin", "label": "LinkedIn", "url": "https://example.com/in/sample-profile" },
+      { "platform": "phone", "label": "Phone", "url": "https://example.com/call" }
+    ]
+  }
+}

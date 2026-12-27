@@ -8,6 +8,7 @@ import SplitDossier from './SplitDossier.astro';
 import CampusBento from './CampusBento.astro';
 import AcademicNotebook from './AcademicNotebook.astro';
 import MedicalClinical from './MedicalClinical.astro';
+import AviationFamily from './AviationFamily.astro';
 
 interface Props {
   data: PortfolioProfile;
@@ -25,3 +26,4 @@ const preset = data.theme.preset;
 {preset === 'campus-bento' && <CampusBento data={data} />}
 {preset === 'academic-notebook' && <AcademicNotebook data={data} />}
 {preset === 'medical-clinical' && <MedicalClinical data={data} />}
+{preset.startsWith('aviation-') && <AviationFamily data={data} />}
