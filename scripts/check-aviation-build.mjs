@@ -56,10 +56,20 @@ const EXPECTATIONS = {
       'DUTY 01', 'DUTY 03', 'Duty roster', 'Call bell', 'selam@example.com',
       'data-aviation-scene="cabin"', 'data-stage', 'data-row="16"', 'DISARMED', 'Pre-flight',
       'Calm cabins, happy passengers.', 'data-el="arrive" aria-hidden="true"',
+      // The door's moving parts, and the wall cut so each window is a real opening.
+      'data-el="lever"', 'data-el="arm"', 'fill-rule="evenodd"',
     ],
     mustNot: ['WPT 01', 'LEG 01', 'TASK 01', 'Boarding pass', 'Parts order', 'Task card', '<form', 'undefined', 'NaN'],
-    // One seat row per window, and the wall has an opening for each.
-    count: { 'data-row="': 17 },
+    // One seat row per window, each with every part the scene moves, and each shade clipped to its window.
+    count: {
+      'data-row="': 17,
+      'data-el="shade"': 17,
+      'data-el="bin"': 17,
+      'data-el="strip"': 17,
+      'data-el="belt"': 17,
+      'data-el="passenger"': 17,
+      'clip-path="url(#av-cabin-window-': 17,
+    },
   },
 };
 

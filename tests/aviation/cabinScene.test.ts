@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CABIN_BOUNDS,
   CABIN_STEPS,
   EXIT_WINDOW,
   ROW_COUNT,
@@ -146,6 +147,30 @@ describe('cabinFrame', () => {
       }
     }
   });
+  it('never shows where the cabin stops, on any screen shape', () => {
+    // Phones, desktops, an ultrawide, and monitors turned on their side.
+    const sizes = [[390, 844], [1280, 720], [2560, 700], [3440, 1440], [5120, 1440], [1080, 1920], [1440, 2560], [2160, 3840]];
+    for (const [w, h] of sizes) {
+      const unit = sceneWidth(w, h) / 1200;
+      // Before the walk, after it, and tilted nose-up just before the push.
+      for (const p of [0, 0.6, 0.72]) {
+        const f = cabinFrame(p, w, h);
+        const angle = (-f.tilt * Math.PI) / 180;
+        for (const [sx, sy] of [[0, 0], [w, 0], [0, h], [w, h]]) {
+          // The stage corner in the cabin's own units, undoing the tilt about the window.
+          const dx = (sx - f.zoom.originX) / unit;
+          const dy = (sy - f.zoom.originY) / unit;
+          const x = EXIT_WINDOW.x + dx * Math.cos(angle) - dy * Math.sin(angle);
+          const y = EXIT_WINDOW.y + dx * Math.sin(angle) + dy * Math.cos(angle);
+          const where = `${w}x${h} at ${p}, corner ${sx},${sy}`;
+          expect(x, where).toBeGreaterThanOrEqual(CABIN_BOUNDS.left);
+          expect(x, where).toBeLessThanOrEqual(CABIN_BOUNDS.right);
+          expect(y, where).toBeGreaterThanOrEqual(CABIN_BOUNDS.top);
+          expect(y, where).toBeLessThanOrEqual(CABIN_BOUNDS.bottom);
+        }
+      }
+    }
+  });
   it('is correct at the end without earlier frames', () => {
     const f = cabinFrame(1, 390, 780);
     expect(f.rowsBoarded).toBe(17);
@@ -266,12 +291,13 @@ describe('cabinFrame timings', () => {
   it('zooms no further than the window needs to fill the view', () => {
     // The approved scale: the window 1.4 times the size of the stage. It grows
     // only where the window sits off-centre and its rounded corners would show.
-    for (const [w, h] of [[390, 780], [1280, 720], [2560, 700]]) {
+    for (const [w, h] of [[390, 780], [390, 664], [360, 640], [320, 568], [768, 1024], [1280, 720], [2560, 700]]) {
       const unit = sceneWidth(w, h) / 1200;
       const approved = 1.4 * Math.max(w / (46 * unit), h / (80 * unit));
       const full = cabinFrame(0.86, w, h).zoom.scale;
-      expect(full).toBeGreaterThanOrEqual(approved);
-      expect(full).toBeLessThan(approved * 1.25);
+      expect(full, `${w}x${h}`).toBeGreaterThanOrEqual(approved);
+      // Phones need up to 28% more than the approved scale.
+      expect(full, `${w}x${h}`).toBeLessThan(approved * 1.3);
     }
     // A wide desktop window needs no more than the approved scale.
     const unit = sceneWidth(2560, 700) / 1200;

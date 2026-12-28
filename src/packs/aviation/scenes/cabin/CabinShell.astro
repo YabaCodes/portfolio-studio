@@ -10,11 +10,10 @@
  * A scene turns `[data-el="lever"]` and rewrites `[data-el="arm"]`, adding
  * `is-armed` to it.
  */
-import { ROW_COUNT, windowPath } from '../../lib/cabinScene';
+import { CABIN_BOUNDS, ROW_COUNT, windowPath } from '../../lib/cabinScene';
 
-// The cabin runs well past both ends of the seats, so no screen shows where it stops.
-const LEFT = -3000;
-const RIGHT = 4400;
+// The cabin runs well past the seats in every direction, so no screen shows where it stops.
+const { left: LEFT, right: RIGHT, top: TOP, bottom: BOTTOM } = CABIN_BOUNDS;
 const WIDTH = RIGHT - LEFT;
 
 const wall =
@@ -31,12 +30,12 @@ const lockers = range(GALLEY + 20, RIGHT - 120, 126);
 ---
 
 <path d={wall} fill="#e3e6ef" fill-rule="evenodd"></path>
-<rect x={LEFT} y="-900" width={WIDTH} height="1022" fill="#cfd4e0"></rect>
+<rect x={LEFT} y={TOP} width={WIDTH} height={122 - TOP} fill="#cfd4e0"></rect>
 <rect x={LEFT} y="40" width={WIDTH} height="82" fill="#dde1eb"></rect>
 <path d={`M${LEFT} 40H${RIGHT}M${LEFT} -70H${RIGHT}M${LEFT} -200H${RIGHT}`} stroke="#b9c1d4" stroke-width="2"></path>
 {ceilingLights.map((cx) => <ellipse cx={cx} cy="-12" rx="46" ry="9" fill="#f4f6fb" />)}
 <rect x={LEFT} y="400" width={WIDTH} height="70" fill="#c5cad8" opacity=".55"></rect>
-<rect x={LEFT} y="470" width={WIDTH} height="300" fill="#2a3358"></rect>
+<rect x={LEFT} y="470" width={WIDTH} height={BOTTOM - 470} fill="#2a3358"></rect>
 <path d={`M${LEFT} 492H${RIGHT}`} stroke="#39447a" stroke-width="3" stroke-dasharray="18 14"></path>
 <path d={`M${LEFT} 470H${RIGHT}`} stroke="#8e97ae" stroke-width="2"></path>
 

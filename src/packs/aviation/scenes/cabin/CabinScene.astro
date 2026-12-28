@@ -440,9 +440,6 @@ const rows = Array.from({ length: ROW_COUNT }, (_, index) => index);
     font-variant-numeric: tabular-nums;
     color: var(--accent-readout);
   }
-  .count {
-    opacity: 0.85;
-  }
   @media (max-width: 520px) {
     .count-label {
       display: none;
@@ -473,10 +470,11 @@ const rows = Array.from({ length: ROW_COUNT }, (_, index) => index);
     }
   }
 
-  /* The lit cabin wall is pale, so the tracker gets a dark band behind it. */
+  /* The lit cabin is pale, so the tracker gets a dark band behind it: solid
+     behind the line of text, then fading out below it. */
   .hud {
     padding-bottom: 30px;
-    background: linear-gradient(rgba(7, 11, 26, 0.82), rgba(7, 11, 26, 0));
+    background: linear-gradient(rgba(7, 11, 26, 0.94) 0 60%, rgba(7, 11, 26, 0));
   }
 
   .pass {

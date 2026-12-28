@@ -27,11 +27,18 @@ const PASSENGERS = [
   ['#6a5a48', '#5a4a63'],
 ];
 const [coat, head] = PASSENGERS[index % PASSENGERS.length];
+const outline = windowPath(index);
 ---
 
 <g data-row={index}>
-  <rect class="shade" data-el="shade" x={x - 3} y="250" width="46" height="80" rx="18" fill="#c9cfdd"></rect>
-  <path d={windowPath(index)} fill="none" stroke="#f7f8fb" stroke-width="5"></path>
+  <!-- The shade keeps to its window: folded up, its corners are squarer than the opening's. -->
+  <clipPath id={`av-cabin-window-${index}`}>
+    <path d={outline}></path>
+  </clipPath>
+  <g clip-path={`url(#av-cabin-window-${index})`}>
+    <rect class="shade" data-el="shade" x={x - 3} y="250" width="46" height="80" rx="18" fill="#c9cfdd"></rect>
+  </g>
+  <path d={outline} fill="none" stroke="#f7f8fb" stroke-width="5"></path>
   <!-- Inside the overhead bin, seen while its door is up. -->
   <rect x={x - 58} y="128" width="124" height="66" rx="8" fill="#1a2140"></rect>
   <rect x={x - 44} y="156" width="40" height="34" rx="5" fill="#56608f"></rect>

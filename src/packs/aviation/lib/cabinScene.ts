@@ -19,6 +19,13 @@ export function rowX(i: number): number {
   return FIRST_ROW_X + ROW_PITCH * i;
 }
 
+/**
+ * How far the cabin is drawn, in scene units: past both ends of the seats,
+ * above the ceiling line and below the floor line, so no screen shows where
+ * it stops.
+ */
+export const CABIN_BOUNDS = { left: -3000, right: 4400, top: -3000, bottom: 770 };
+
 /** A row's window: where its opening starts relative to the row, and its size and corner radius. */
 const WINDOW = { dx: -3, top: 250, w: 46, h: 80, r: 18 };
 
