@@ -22,6 +22,7 @@ const VALID_PRESETS = new Set([
   'aviation-pilot',
   'aviation-supply',
   'aviation-hangar',
+  'aviation-cabin',
 ]);
 const VALID_SECTIONS = new Set([
   'hero',
@@ -52,6 +53,7 @@ const slugsToCheck =
         '_demo-pilot',
         '_demo-supply',
         '_demo-technician',
+        '_demo-cabin',
       ]
     : [targetSlug];
 

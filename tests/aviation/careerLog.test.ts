@@ -57,6 +57,33 @@ describe('getHeadings', () => {
     expect(h.cardTitle).toBe('Task card');
     expect(h.legPrefix).toBe('TASK');
   });
+  it('returns cabin crew wording', () => {
+    const h = getHeadings('aviation-cabin');
+    expect(h.eyebrow.contact).toBe('Call bell');
+    expect(h.cardTitle).toBe('Crew ID');
+    expect(h.legPrefix).toBe('DUTY');
+  });
+  it('gives every cabin crew block an eyebrow and a title', () => {
+    const h = getHeadings('aviation-cabin');
+    expect(h.eyebrow).toEqual({
+      metrics: 'Flight record',
+      experience: 'Duty roster',
+      projects: 'Special flights',
+      competencies: 'Safety and service',
+      education: 'Training record',
+      contact: 'Call bell',
+    });
+    expect(h.title).toEqual({
+      metrics: 'The numbers that matter first',
+      experience: 'Experience, one posting at a time',
+      projects: 'Selected work',
+      competencies: 'Training and languages',
+      education: 'Education and training',
+      contact: 'Get in touch',
+    });
+    expect(h.cardFrom).toBe('Joined as');
+    expect(h.cardTo).toBe('Now');
+  });
   it('gives every technician block an eyebrow and a title', () => {
     const h = getHeadings('aviation-hangar');
     expect(h.eyebrow).toEqual({

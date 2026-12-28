@@ -94,6 +94,15 @@ export const SHOWCASE_DEMOS: DemoShowcaseItem[] = [
     blurb: 'A hangar check from lights-on to release to service, then a maintenance-worded career record.',
   },
   {
+    slug: 'aviation-cabin',
+    clientSlug: '_demo-cabin',
+    category: 'Aviation',
+    label: 'Aviation: Cabin crew',
+    audience: 'Cabin crew and pursers',
+    themeName: 'Aviation Cabin Crew: Departure',
+    blurb: 'A cabin prepared for departure, from lights-up to airborne, then a crew-worded career record.',
+  },
+  {
     slug: 'engineer-dark',
     clientSlug: '_demo-engineer',
     category: 'Engineers',

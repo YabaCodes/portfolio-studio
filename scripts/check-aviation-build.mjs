@@ -22,7 +22,7 @@ const EXPECTATIONS = {
       'data-aviation-scene="pilot"', 'data-stage', 'At gate', 'Calm hands, clear calls, on time.',
       'data-el="arrive" aria-hidden="true"',
     ],
-    mustNot: ['Ten years in the air', 'JETFO', 'TURBO', 'LEG 01', 'TASK 01', 'Parts order', 'Task card', '<form', 'undefined', 'NaN'],
+    mustNot: ['Ten years in the air', 'JETFO', 'TURBO', 'LEG 01', 'TASK 01', 'DUTY 01', 'Parts order', 'Task card', 'Crew ID', '<form', 'undefined', 'NaN'],
   },
   '_demo-supply': {
     must: [
@@ -32,7 +32,7 @@ const EXPECTATIONS = {
       'data-aviation-scene="supply"', 'data-stage', 'data-globe', 'data-home="ADDIS ABABA"',
       'Part required', 'Keeping aircraft parts moving.', 'data-el="arrive" aria-hidden="true"',
     ],
-    mustNot: ['WPT 01', 'TASK 01', 'Boarding pass', 'Task card', '<form', 'undefined', 'NaN'],
+    mustNot: ['WPT 01', 'TASK 01', 'DUTY 01', 'Boarding pass', 'Task card', 'Crew ID', '<form', 'undefined', 'NaN'],
     // The hangar is shared with the technician's scene: here it keeps its five lamps.
     count: { '<g data-lamp': 5 },
   },
@@ -46,8 +46,30 @@ const EXPECTATIONS = {
       // The release stamp is signed with the person's name.
       'Signed · Dawit Alemu',
     ],
-    mustNot: ['WPT 01', 'LEG 01', 'Boarding pass', 'Parts order', '<form', 'undefined', 'NaN'],
+    mustNot: ['WPT 01', 'LEG 01', 'DUTY 01', 'Boarding pass', 'Parts order', 'Crew ID', '<form', 'undefined', 'NaN'],
     count: { '<g data-lamp': 12, 'data-panel="': 4 },
+  },
+  '_demo-cabin': {
+    must: [
+      'data-aviation-root', 'data-aviation-card', 'data-aviation-log', 'data-aviation-print-header',
+      'Selam Girma', 'Crew ID', 'Cabin Crew, 2017', 'Senior Cabin Crew, 2022',
+      'DUTY 01', 'DUTY 03', 'Duty roster', 'Call bell', 'selam@example.com',
+      'data-aviation-scene="cabin"', 'data-stage', 'data-row="16"', 'DISARMED', 'Pre-flight',
+      'Calm cabins, happy passengers.', 'data-el="arrive" aria-hidden="true"',
+      // The door's moving parts, and the wall cut so each window is a real opening.
+      'data-el="lever"', 'data-el="arm"', 'fill-rule="evenodd"',
+    ],
+    mustNot: ['WPT 01', 'LEG 01', 'TASK 01', 'Boarding pass', 'Parts order', 'Task card', '<form', 'undefined', 'NaN'],
+    // One seat row per window, each with every part the scene moves, and each shade clipped to its window.
+    count: {
+      'data-row="': 17,
+      'data-el="shade"': 17,
+      'data-el="bin"': 17,
+      'data-el="strip"': 17,
+      'data-el="belt"': 17,
+      'data-el="passenger"': 17,
+      'clip-path="url(#av-cabin-window-': 17,
+    },
   },
 };
 

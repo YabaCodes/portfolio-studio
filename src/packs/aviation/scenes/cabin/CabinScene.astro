@@ -1,0 +1,627 @@
+---
+import type { IdentityCardData } from '../../lib/identityCard';
+import type { AviationHeadings } from '../../lib/headings';
+import { CABIN_STEPS, ROW_COUNT, rowX } from '../../lib/cabinScene';
+import { headlineSize } from '../../lib/sceneText';
+import IdentityCard from '../../IdentityCard.astro';
+import CabinShell from './CabinShell.astro';
+import SeatRow from './SeatRow.astro';
+
+interface Props {
+  card: IdentityCardData;
+  headings: AviationHeadings;
+  /** Closing headline of the scene: the profile's tagline. */
+  headline: string;
+  /** Closing line of the scene: the first summary paragraph. May be empty. */
+  line: string;
+  sampleLabel?: string;
+}
+
+const { card, headings, headline, line, sampleLabel } = Astro.props;
+const size = headlineSize(headline);
+const rows = Array.from({ length: ROW_COUNT }, (_, index) => index);
+---
+
+<!--
+  Preparing a cabin for departure: the lights come up in a dark, empty cabin,
+  the view walks up the aisle while passengers board, bins close and shades
+  rise onto the dawn, the door is armed, and after take-off the view pushes
+  through the last window into the sky.
+
+  Static by default: one stage showing the lit, empty cabin and the identity
+  card, with the closing words as plain text underneath. The darkness at the
+  start belongs to the playing scene only, so a page that does not play never
+  opens on a near-black picture. The client script adds `is-live` (see
+  scenePlayer.ts), which pins the stage and plays the scene against scroll
+  position.
+
+  The sky and clouds are layers behind the artwork, seen through real openings
+  in the cabin wall. The push through the window scales the whole `world`
+  layer about that window, and the stage clips it.
+-->
+<section data-aviation-scene="cabin" class="track" aria-label="Preparing a cabin for departure">
+  <div data-stage class="stage">
+    <div class="layer sky night"></div>
+    <div class="layer sky dawn" data-el="dawn"></div>
+    <div class="layer sky day" data-el="day"></div>
+    <canvas class="stars" data-el="stars" aria-hidden="true"></canvas>
+    <div class="cloud" data-el="cloudFar" aria-hidden="true"></div>
+    <div class="cloud near" data-el="cloudNear" aria-hidden="true"></div>
+
+    <div class="world" data-el="world" aria-hidden="true">
+      <svg class="fg" viewBox="0 0 1200 600">
+        <g data-el="cabin">
+          <CabinShell>
+            {rows.map((index) => <SeatRow index={index} x={rowX(index)} />)}
+          </CabinShell>
+        </g>
+      </svg>
+    </div>
+
+    <div class="dark" data-el="dark"></div>
+    <div class="deck" data-el="deck"></div>
+
+    <div class="hud av-mono" data-el="hud" aria-hidden="true">
+      <span class="state">
+        <ol class="steps" data-el="steps">
+          {CABIN_STEPS.map((_, index) => <li class:list={[index === 0 && 'now']} />)}
+        </ol>
+        <b data-el="phase">{CABIN_STEPS[0]}</b>
+      </span>
+      <span class="count">
+        <span class="count-label">Rows boarded </span><b data-el="count">0/{ROW_COUNT}</b>
+      </span>
+    </div>
+
+    <div class="pass" data-el="pass">
+      <IdentityCard card={card} headings={headings} sampleLabel={sampleLabel} />
+    </div>
+
+    <div class="arrive" data-el="arrive" aria-hidden="true">
+      <div class="arrive-head">
+        <span class="av-mono">Airborne, cabin secure</span>
+        <h2 class:list={['headline', size]}>{headline}</h2>
+      </div>
+      {line && <p class="arrive-line" data-el="line">{line}</p>}
+    </div>
+
+    <div class="hint av-mono" data-el="hint" aria-hidden="true">Scroll to prepare the cabin ↓</div>
+  </div>
+</section>
+
+<div class="lead" data-aviation-lead>
+  <div class="lead-wrap">
+    <h2 class:list={['headline', size]}>{headline}</h2>
+    {line && <p>{line}</p>}
+  </div>
+</div>
+
+<script>
+  import { CABIN_STEPS, ROW_COUNT, cabinFrame, sceneWidth, type CabinFrame } from '../../lib/cabinScene';
+  import { drawStars, playScene } from '../../lib/scenePlayer';
+
+  function setText(el: Element | null, text: string) {
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+
+  type Styled = HTMLElement | SVGElement;
+
+  function initCabinScene(track: HTMLElement) {
+    const stage = track.querySelector<HTMLElement>('[data-stage]');
+    if (!stage) return;
+    const part = <T extends Element = HTMLElement>(name: string) => track.querySelector<T>(`[data-el="${name}"]`);
+    const style = (name: string) => part<Styled>(name)?.style;
+
+    const stars = part<HTMLCanvasElement>('stars');
+    if (stars) drawStars(stars, 11);
+
+    const el = {
+      dawn: style('dawn'),
+      day: style('day'),
+      stars: style('stars'),
+      cloudFar: style('cloudFar'),
+      cloudNear: style('cloudNear'),
+      world: style('world'),
+      cabin: style('cabin'),
+      lever: style('lever'),
+      dark: style('dark'),
+      deck: style('deck'),
+      pass: style('pass'),
+      hud: style('hud'),
+      hint: style('hint'),
+      arrive: style('arrive'),
+    };
+    const rows = Array.from(track.querySelectorAll<SVGElement>('[data-row]'), (root) => {
+      const child = (name: string) => root.querySelector<SVGElement>(`[data-el="${name}"]`);
+      return {
+        shade: child('shade')?.style,
+        bin: child('bin')?.style,
+        strip: child('strip')?.style,
+        passenger: child('passenger')?.style,
+        belt: child('belt'),
+      };
+    });
+    const arm = part<SVGElement>('arm');
+    const phase = part('phase');
+    const count = part('count');
+    const steps = Array.from(part('steps')?.children ?? []);
+
+    // Every style the scene writes goes through `set`, which remembers it:
+    // a value that has not changed is not written again (most seat rows sit
+    // still on any one frame), and `reset` can take back exactly what was written.
+    const written = new Map<CSSStyleDeclaration, Map<string, string>>();
+    function set(target: CSSStyleDeclaration | undefined, property: string, value: string | number) {
+      if (!target) return;
+      const text = String(value);
+      let properties = written.get(target);
+      if (!properties) written.set(target, (properties = new Map()));
+      if (properties.get(property) === text) return;
+      properties.set(property, text);
+      target.setProperty(property, text);
+    }
+
+    // The artwork's width is set here from the same function the frame maths
+    // uses, so the zoom is aimed at the window exactly, whatever the browser
+    // makes of viewport units, scrollbars or a bar pinned above the stage.
+    function resize() {
+      track.style.setProperty('--w', `${sceneWidth(stage!.offsetWidth, stage!.offsetHeight)}px`);
+    }
+
+    // Door, seatbelt signs and tracker: the DOM is only touched when a state flips.
+    let shownArmed: boolean | null = null;
+    function showArmed(armed: boolean) {
+      if (armed === shownArmed) return;
+      shownArmed = armed;
+      arm?.classList.toggle('is-armed', armed);
+      setText(arm, armed ? 'ARMED' : 'DISARMED');
+    }
+    let shownBelts: boolean | null = null;
+    function showBelts(on: boolean) {
+      if (on === shownBelts) return;
+      shownBelts = on;
+      rows.forEach((row) => row.belt?.classList.toggle('is-on', on));
+    }
+    let shownStep = -1;
+    function showStep(step: number) {
+      if (step === shownStep) return;
+      shownStep = step;
+      setText(phase, CABIN_STEPS[step]);
+      steps.forEach((dot, index) => {
+        dot.classList.toggle('done', index < step);
+        dot.classList.toggle('now', index === step);
+      });
+    }
+
+    function apply(f: CabinFrame) {
+      // Pre-flight: the crew ID leaves
+      set(el.pass, 'transform', `translate(${-60 * f.cardOut}px, ${-90 * f.cardOut}px) rotate(${-5 * f.cardOut}deg)`);
+      set(el.pass, 'opacity', 1 - f.cardOut);
+      set(el.hint, 'opacity', f.hintOpacity);
+      set(el.hud, 'opacity', f.hudOpacity);
+      // Cabin ready: the lights come up
+      set(el.dark, 'opacity', f.darkness);
+      // Boarding: the view walks up the aisle behind a wave of passengers, bins and shades
+      set(el.cabin, 'transform', `translate(${f.cabinX}px, 0)`);
+      rows.forEach((row, index) => {
+        const state = f.rows[index];
+        if (!state) return;
+        set(row.strip, 'opacity', state.strip);
+        set(row.passenger, 'opacity', state.boarded);
+        set(row.bin, 'transform', `scaleY(${state.binScale})`);
+        set(row.shade, 'transform', `scaleY(${state.shadeScale})`);
+      });
+      // Doors armed
+      set(el.lever, 'transform', `rotate(${f.lever}deg)`);
+      showArmed(f.armed);
+      showBelts(f.beltsOn);
+      // The light outside
+      set(el.dawn, 'opacity', f.dawn);
+      set(el.day, 'opacity', f.day);
+      set(el.stars, 'opacity', f.stars);
+      const [far, near] = f.clouds;
+      set(el.cloudFar, 'opacity', far.opacity);
+      set(el.cloudFar, 'transform', `translate3d(${far.x}%, ${far.y}%, 0)`);
+      set(el.cloudNear, 'opacity', near.opacity);
+      set(el.cloudNear, 'transform', `translate3d(${near.x}%, ${near.y}%, 0)`);
+      // Airborne: nose up, then through the window
+      set(el.world, 'transform-origin', `${f.zoom.originX}px ${f.zoom.originY}px`);
+      set(el.world, 'transform', `scale(${f.zoom.scale}) rotate(${f.tilt}deg)`);
+      set(el.world, 'opacity', f.worldOpacity);
+      set(el.world, 'visibility', f.worldOpacity <= 0 ? 'hidden' : 'visible');
+      set(el.deck, 'opacity', f.deck);
+      set(el.deck, 'transform', `translate3d(0, ${(1 - f.deck) * 20}%, 0)`);
+      set(el.arrive, 'opacity', f.arrive);
+      set(el.arrive, 'visibility', f.arrive <= 0 ? 'hidden' : 'visible');
+      set(el.arrive, 'transform', `translate3d(0, ${(1 - f.arrive) * 24}px, 0)`);
+      // Tracker
+      showStep(f.step);
+      setText(count, `${f.rowsBoarded}/${ROW_COUNT}`);
+    }
+
+    /** Back to the static, lit frame: drop everything `apply` and `resize` wrote. */
+    function reset() {
+      written.forEach((properties, target) => properties.forEach((_, property) => target.removeProperty(property)));
+      written.clear();
+      track.style.removeProperty('--w');
+      showArmed(false);
+      showBelts(false);
+      showStep(0);
+      setText(count, `0/${ROW_COUNT}`);
+    }
+
+    playScene(track, stage, {
+      render: (progress) => apply(cabinFrame(progress, stage.offsetWidth, stage.offsetHeight)),
+      reset,
+      resize,
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-aviation-scene="cabin"]').forEach(initCabinScene);
+</script>
+
+<style>
+  /* Static frame: one stage, not pinned. */
+  .track {
+    position: relative;
+    /* Width of the artwork. Wider than the other aviation scenes, so a phone
+       shows about two and a half seat rows. The playing scene sets it in pixels. */
+    --w: min(354vw, 1500px, 185vh);
+  }
+  .stage {
+    position: relative;
+    height: calc(100vh - var(--studio-demo-offset, 0px));
+    height: calc(100svh - var(--studio-demo-offset, 0px));
+    min-height: 480px;
+    overflow: hidden;
+    background: var(--night);
+    color: #fff;
+  }
+
+  /* Live: the track is the scroll distance and the stage pins inside it. */
+  .track.is-live {
+    height: 520vh;
+  }
+  .track.is-live .stage {
+    position: sticky;
+    top: var(--av-pin-top, var(--studio-demo-offset, 0px));
+    height: calc(100vh - var(--av-pin-top, var(--studio-demo-offset, 0px)));
+    height: calc(100svh - var(--av-pin-top, var(--studio-demo-offset, 0px)));
+    min-height: 0;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+  }
+  .sky.night {
+    background: linear-gradient(#060918 0%, #101a3e 55%, #2b2a55 78%, #5a3a55 100%);
+  }
+  .sky.dawn {
+    background: linear-gradient(#182a63 0%, #5672c4 42%, #f1b98a 74%, #ffe1b0 88%);
+    opacity: 0;
+  }
+  .sky.day {
+    background: linear-gradient(#0b3fb0 0%, #2c6fe6 50%, #9cc7ff 100%);
+    opacity: 0;
+  }
+  .stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+  }
+
+
+  /* Clouds outside, seen through the windows once airborne. */
+  .cloud {
+    position: absolute;
+    left: -30%;
+    width: 160%;
+    top: 10%;
+    height: 70%;
+    opacity: 0;
+    will-change: transform;
+    background:
+      radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)) 4% 30%/40% 55% no-repeat,
+      radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)) 50% 75%/46% 60% no-repeat,
+      radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)) 98% 35%/42% 56% no-repeat;
+  }
+  .cloud.near {
+    left: -60%;
+    width: 220%;
+    top: 25%;
+  }
+
+  /* The cabin. The whole layer is scaled about the last window for the push through it. */
+  .world {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  .fg {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: var(--w);
+    height: calc(var(--w) * 0.5);
+    transform: translateX(-44.6%);
+    overflow: visible;
+  }
+
+  /* The cabin before its lights come up. Only the playing scene darkens it. */
+  .dark {
+    position: absolute;
+    inset: 0;
+    background: #03050e;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .deck {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    bottom: 0;
+    height: 40%;
+    opacity: 0;
+    will-change: transform;
+    background:
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 2% 34%/30% 44% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 30% 22%/34% 50% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 62% 36%/32% 44% no-repeat,
+      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 96% 24%/34% 50% no-repeat,
+      linear-gradient(rgba(244, 246, 251, 0) 28%, var(--paper) 52%);
+  }
+
+  .hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px max(16px, 4vw);
+    opacity: 0;
+    color: #fff;
+  }
+  .state {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .steps {
+    --step-gap: 22px;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .steps li {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    margin-right: var(--step-gap);
+  }
+  .steps li:last-child {
+    margin-right: 0;
+  }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 2px;
+    width: var(--step-gap);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .steps li.done {
+    background: #fff;
+    border-color: #fff;
+  }
+  .steps li.done::after {
+    background: #fff;
+  }
+  .steps li.now {
+    background: var(--accent-text);
+    border-color: var(--accent-text);
+    box-shadow: 0 0 0 4px rgba(255, 178, 62, 0.25);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-text) 25%, transparent);
+  }
+  .hud span {
+    white-space: nowrap;
+  }
+  .hud b {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-readout);
+  }
+  @media (max-width: 520px) {
+    .count-label {
+      display: none;
+    }
+  }
+  /* Narrow phones: tighten the tracker so it stays on one line. */
+  @media (max-width: 380px) {
+    .hud {
+      gap: 10px;
+      padding-inline: 12px;
+      letter-spacing: 0.06em;
+    }
+    .state {
+      gap: 10px;
+    }
+    .steps {
+      --step-gap: 14px;
+    }
+  }
+  @media (max-width: 340px) {
+    .hud {
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .steps {
+      --step-gap: 10px;
+    }
+  }
+
+  /* The lit cabin is pale, so the tracker gets a dark band behind it: solid
+     behind the line of text, then fading out below it. */
+  .hud {
+    padding-bottom: 30px;
+    background: linear-gradient(rgba(7, 11, 26, 0.94) 0 60%, rgba(7, 11, 26, 0));
+  }
+
+  .pass {
+    position: absolute;
+    left: max(16px, 6vw);
+    top: 9%;
+    width: min(430px, calc(100% - 32px));
+    will-change: transform;
+  }
+
+  /* Closing words. In the scene the headline sits in the open sky and the
+     line rests on the cloud deck below it, so neither runs off the stage
+     however long the profile's text is. */
+  .arrive {
+    display: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .track.is-live .arrive {
+    display: block;
+  }
+  .arrive-head {
+    position: absolute;
+    left: max(16px, 6vw);
+    right: max(16px, 6vw);
+    top: 14%;
+    color: #fff;
+  }
+  .arrive-line {
+    position: absolute;
+    left: max(16px, 6vw);
+    right: max(16px, 6vw);
+    top: 68%;
+    margin: 0;
+    max-width: 58ch;
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+  /* Short stages have room for fewer lines above the bottom edge. */
+  @media (max-height: 560px) {
+    .arrive-line {
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
+    }
+  }
+  .headline {
+    font-family: var(--av-display);
+    font-stretch: 120%;
+    font-weight: 800;
+    font-size: clamp(34px, 9vw, 76px);
+    line-height: 0.98;
+    margin: 10px 0 0;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    max-width: 14ch;
+  }
+  .headline.medium {
+    font-size: clamp(28px, 7.4vw, 54px);
+    line-height: 1;
+    max-width: 20ch;
+  }
+  .headline.small {
+    font-size: clamp(22px, 5.6vw, 40px);
+    line-height: 1.04;
+    max-width: 26ch;
+  }
+
+  .hint {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    text-align: center;
+    color: #fff;
+    opacity: 0.9;
+  }
+  .track.is-live .hint {
+    display: block;
+  }
+
+  /* The same closing words as plain text, for when the scene does not play. */
+  .lead {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 44px max(16px, 6vw) 0;
+  }
+  .lead-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .lead .headline {
+    margin-top: 0;
+  }
+  .lead p {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+  /* While the scene plays, its closing words are painted on the stage, which
+     assistive technology skips. This plain copy is what a screen reader
+     reads; it shows on screen only when the line is too long for the stage. */
+  @media not print {
+    .track.is-live:not(.is-clipped) + .lead,
+    .track.is-live.is-clipped + .lead .headline {
+      /* Hidden in place. Taking it out of the flow instead would stop the
+         browser keeping a reader's place in the log when the scene starts. */
+      height: 1px;
+      margin: 0 0 -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  .track.is-live.is-clipped + .lead p {
+    margin-top: 0;
+  }
+
+  @media print {
+    .track,
+    .track.is-live {
+      display: none;
+    }
+    .lead,
+    .track.is-live + .lead,
+    .track.is-live.is-clipped + .lead .headline {
+      display: block;
+      padding: 0 0 24px;
+      background: none;
+    }
+    .lead .headline {
+      font-size: 26px;
+      max-width: none;
+    }
+    .track.is-live.is-clipped + .lead p {
+      margin-top: 14px;
+    }
+  }
+</style>
