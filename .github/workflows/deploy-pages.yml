@@ -99,6 +99,14 @@ jobs:
       - name: Check the built Aviation Technician page
         run: npm run check:aviation -- _demo-technician
 
+      - name: Build Cabin Crew Demo (Aviation Cabin Crew)
+        env:
+          CLIENT: _demo-cabin
+        run: npm run build
+
+      - name: Check the built Aviation Cabin Crew page
+        run: npm run check:aviation -- _demo-cabin
+
       - name: Build Showcase Catalog (GitHub Pages subpath)
         env:
           CLIENT: _showcase
