@@ -1,0 +1,82 @@
+---
+/**
+ * One seat row of the cabin, drawn from the side in the scene's view box: the
+ * window shade and frame, the overhead bin with bags inside, the light strip,
+ * the seatbelt sign, a passenger and the seat.
+ *
+ * Left alone the row is lit and empty, with its shade closed and its bin
+ * open. A scene scales `[data-el="shade"]` and `[data-el="bin"]`, fades
+ * `[data-el="strip"]` and `[data-el="passenger"]`, and adds `is-on` to
+ * `[data-el="belt"]`.
+ */
+import { windowPath } from '../../lib/cabinScene';
+
+interface Props {
+  index: number;
+  /** Where the row is drawn: the front edge of its seat back. */
+  x: number;
+}
+
+const { index, x } = Astro.props;
+
+// Four passengers take turns, so neighbours never match. Coat, then head.
+const PASSENGERS = [
+  ['#3b466e', '#2f5560'],
+  ['#5a4a63', '#6a5a48'],
+  ['#2f5560', '#3b466e'],
+  ['#6a5a48', '#5a4a63'],
+];
+const [coat, head] = PASSENGERS[index % PASSENGERS.length];
+---
+
+<g data-row={index}>
+  <rect class="shade" data-el="shade" x={x - 3} y="250" width="46" height="80" rx="18" fill="#c9cfdd"></rect>
+  <path d={windowPath(index)} fill="none" stroke="#f7f8fb" stroke-width="5"></path>
+  <!-- Inside the overhead bin, seen while its door is up. -->
+  <rect x={x - 58} y="128" width="124" height="66" rx="8" fill="#1a2140"></rect>
+  <rect x={x - 44} y="156" width="40" height="34" rx="5" fill="#56608f"></rect>
+  <rect x={x + 6} y="150" width="46" height="40" rx="5" fill="#7a5a48"></rect>
+  <g class="bin" data-el="bin">
+    <rect x={x - 60} y="126" width="128" height="70" rx="9" fill="#f1f3f8" stroke="#b9c1d4" stroke-width="2"></rect>
+    <rect x={x - 8} y="182" width="24" height="5" rx="2" fill="#aab2c6"></rect>
+  </g>
+  <rect data-el="strip" x={x - 62} y="200" width="130" height="6" fill="#fff1c9"></rect>
+  <rect x={x - 62} y="206" width="130" height="14" fill="#c9cfdd"></rect>
+  <rect class="belt" data-el="belt" x={x + 24} y="209" width="24" height="8" rx="2"></rect>
+  <g class="passenger" data-el="passenger">
+    <path
+      d={`M${x + 22} 440L${x + 26} 372Q${x + 30} 352 ${x + 44} 352Q${x + 56} 354 ${x + 56} 380L${x + 60} 432Z`}
+      fill={coat}></path>
+    <circle cx={x + 40} cy="334" r="13" fill={head}></circle>
+  </g>
+  <path d={`M${x} 330L${x + 16} 326L${x + 26} 440L${x + 4} 440Z`} fill="#1d2c5e"></path>
+  <rect class="headrest" x={x - 1} y="324" width="19" height="24" rx="6"></rect>
+  <rect x={x + 4} y="432" width="62" height="14" rx="6" fill="#16224d"></rect>
+  <rect x={x + 18} y="408" width="40" height="6" rx="3" fill="#39447a"></rect>
+  <path d={`M${x + 14} 446V470M${x + 58} 446V470`} stroke="#39447a" stroke-width="5"></path>
+</g>
+
+<style>
+  /* Shades and bin doors fold up from their top edge. */
+  .shade,
+  .bin {
+    transform-box: fill-box;
+    transform-origin: top;
+  }
+  /* The bin stands open until the scene shuts it. */
+  .bin {
+    transform: scaleY(0.12);
+  }
+  .passenger {
+    opacity: 0;
+  }
+  .headrest {
+    fill: var(--theme-accent);
+  }
+  .belt {
+    fill: #56608f;
+  }
+  .belt.is-on {
+    fill: var(--theme-accent);
+  }
+</style>

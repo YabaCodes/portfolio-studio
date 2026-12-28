@@ -1,0 +1,83 @@
+---
+/**
+ * The cabin itself, drawn from the side in the scene's `0 0 1200 600` view
+ * box: wall, ceiling, floor, the galley and the door at the front. The seat
+ * rows go in the default slot, between the wall and the galley.
+ *
+ * The wall is one path with a real opening per row, so whatever sits behind
+ * the artwork (sky, clouds) shows through the windows.
+ *
+ * A scene turns `[data-el="lever"]` and rewrites `[data-el="arm"]`, adding
+ * `is-armed` to it.
+ */
+import { ROW_COUNT, windowPath } from '../../lib/cabinScene';
+
+// The cabin runs well past both ends of the seats, so no screen shows where it stops.
+const LEFT = -3000;
+const RIGHT = 4400;
+const WIDTH = RIGHT - LEFT;
+
+const wall =
+  `M${LEFT} 120H${RIGHT}V470H${LEFT}Z` + Array.from({ length: ROW_COUNT }, (_, index) => windowPath(index)).join('');
+
+const range = (from: number, to: number, step: number) =>
+  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + step * i);
+
+const ceilingLights = range(LEFT + 100, RIGHT - 100, 260);
+// The galley starts ahead of the door: a row of trolleys with lockers above.
+const GALLEY = 2030;
+const trolleys = range(GALLEY + 20, RIGHT - 80, 84);
+const lockers = range(GALLEY + 20, RIGHT - 120, 126);
+---
+
+<path d={wall} fill="#e3e6ef" fill-rule="evenodd"></path>
+<rect x={LEFT} y="-900" width={WIDTH} height="1022" fill="#cfd4e0"></rect>
+<rect x={LEFT} y="40" width={WIDTH} height="82" fill="#dde1eb"></rect>
+<path d={`M${LEFT} 40H${RIGHT}M${LEFT} -70H${RIGHT}M${LEFT} -200H${RIGHT}`} stroke="#b9c1d4" stroke-width="2"></path>
+{ceilingLights.map((cx) => <ellipse cx={cx} cy="-12" rx="46" ry="9" fill="#f4f6fb" />)}
+<rect x={LEFT} y="400" width={WIDTH} height="70" fill="#c5cad8" opacity=".55"></rect>
+<rect x={LEFT} y="470" width={WIDTH} height="300" fill="#2a3358"></rect>
+<path d={`M${LEFT} 492H${RIGHT}`} stroke="#39447a" stroke-width="3" stroke-dasharray="18 14"></path>
+<path d={`M${LEFT} 470H${RIGHT}`} stroke="#8e97ae" stroke-width="2"></path>
+
+<slot />
+
+<rect x={GALLEY} y="120" width={RIGHT - GALLEY} height="350" fill="#b9c1d4"></rect>
+{
+  trolleys.map((x) => (
+    <>
+      <rect x={x} y="290" width="74" height="170" rx="4" fill="#d5dae6" stroke="#8e97ae" stroke-width="2" />
+      <rect x={x + 26} y="304" width="22" height="6" rx="3" fill="#8e97ae" />
+    </>
+  ))
+}
+{lockers.map((x) => <rect x={x} y="140" width="116" height="130" rx="4" fill="#e3e7f0" stroke="#8e97ae" stroke-width="2" />)}
+
+<!-- The door, with its arming lever and the indicator under it. -->
+<rect x="1892" y="212" width="116" height="258" rx="14" fill="#eef1f7" stroke="#8e97ae" stroke-width="3"></rect>
+<circle cx="1950" cy="296" r="17" fill="#1b2540" stroke="#8e97ae" stroke-width="3"></circle>
+<rect x="1915" y="168" width="70" height="26" rx="4" fill="#14734a"></rect>
+<text class="sign" x="1950" y="187" text-anchor="middle" font-size="15" letter-spacing="2" fill="#fff">EXIT</text>
+<g class="lever" data-el="lever">
+  <rect x="1942" y="350" width="16" height="56" rx="7" fill="#c8402f"></rect>
+</g>
+<rect x="1898" y="426" width="104" height="26" rx="4" fill="#0a0d16" opacity=".92"></rect>
+<text class="sign arm" data-el="arm" x="1950" y="444" text-anchor="middle" font-size="14" letter-spacing="1">DISARMED</text>
+
+<style>
+  .sign {
+    font-family: var(--av-mono);
+    font-weight: 500;
+  }
+  /* The lever turns about a point near its top. */
+  .lever {
+    transform-box: fill-box;
+    transform-origin: 50% 12%;
+  }
+  .arm {
+    fill: #ffb23e;
+  }
+  .arm.is-armed {
+    fill: #3ddc97;
+  }
+</style>

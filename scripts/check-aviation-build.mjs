@@ -54,8 +54,12 @@ const EXPECTATIONS = {
       'data-aviation-root', 'data-aviation-card', 'data-aviation-log', 'data-aviation-print-header',
       'Selam Girma', 'Crew ID', 'Cabin Crew, 2017', 'Senior Cabin Crew, 2022',
       'DUTY 01', 'DUTY 03', 'Duty roster', 'Call bell', 'selam@example.com',
+      'data-aviation-scene="cabin"', 'data-stage', 'data-row="16"', 'DISARMED', 'Pre-flight',
+      'Calm cabins, happy passengers.', 'data-el="arrive" aria-hidden="true"',
     ],
     mustNot: ['WPT 01', 'LEG 01', 'TASK 01', 'Boarding pass', 'Parts order', 'Task card', '<form', 'undefined', 'NaN'],
+    // One seat row per window, and the wall has an opening for each.
+    count: { 'data-row="': 17 },
   },
 };
 

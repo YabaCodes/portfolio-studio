@@ -7,6 +7,7 @@ import {
   cabinStep,
   rowX,
   sceneWidth,
+  windowPath,
 } from '../../src/packs/aviation/lib/cabinScene';
 
 describe('layout', () => {
@@ -18,6 +19,18 @@ describe('layout', () => {
   it('puts the exit window over the last row', () => {
     expect(EXIT_WINDOW).toEqual({ x: 1770, y: 290, w: 46, h: 80 });
     expect(EXIT_WINDOW.x).toBe(rowX(ROW_COUNT - 1) + 20);
+  });
+  it('draws each window as a rounded opening beside its seat', () => {
+    expect(windowPath(0)).toBe(
+      'M-315 250H-305Q-287 250 -287 268V312Q-287 330 -305 330H-315Q-333 330 -333 312V268Q-333 250 -315 250Z',
+    );
+  });
+  it('centres the exit window on the last row\'s opening', () => {
+    // The last opening runs from x 1747 to 1793 and y 250 to 330.
+    expect(windowPath(ROW_COUNT - 1)).toContain('Q1793 250 1793 268');
+    expect(windowPath(ROW_COUNT - 1)).toContain('Q1747 330 1747 312');
+    expect(EXIT_WINDOW.x).toBe((1747 + 1793) / 2);
+    expect(EXIT_WINDOW.y).toBe((250 + 330) / 2);
   });
   it('sizes the scene wider than the other themes on phones', () => {
     expect(sceneWidth(390, 780)).toBeCloseTo(1380.6);
@@ -106,6 +119,31 @@ describe('cabinFrame', () => {
       const unit = sceneWidth(w, h) / 1200;
       expect(EXIT_WINDOW.w * unit * f.zoom.scale).toBeGreaterThanOrEqual(w);
       expect(EXIT_WINDOW.h * unit * f.zoom.scale).toBeGreaterThanOrEqual(h);
+    }
+  });
+  it('shows nothing but sky at full zoom: every corner of the stage looks through the glass', () => {
+    // The glass is the window opening less the half of the frame's stroke that
+    // overlaps it: 41 x 75 units with corners of radius 15.5, centred on EXIT_WINDOW.
+    const seenThroughGlass = (x: number, y: number) => {
+      const ax = Math.abs(x);
+      const ay = Math.abs(y);
+      if (ax > 20.5 || ay > 37.5) return false;
+      if (ax <= 5 || ay <= 22) return true;
+      return (ax - 5) ** 2 + (ay - 22) ** 2 <= 15.5 ** 2;
+    };
+    const sizes = [[390, 844], [390, 780], [360, 640], [768, 1024], [1280, 720], [1920, 1080], [2560, 700]];
+    for (const [w, h] of sizes) {
+      const f = cabinFrame(0.86, w, h);
+      const unit = sceneWidth(w, h) / 1200;
+      // The cabin is drawn scaled and tilted about the window, so undo both.
+      const angle = (-f.tilt * Math.PI) / 180;
+      for (const [sx, sy] of [[0, 0], [w, 0], [0, h], [w, h]]) {
+        const dx = (sx - f.zoom.originX) / (unit * f.zoom.scale);
+        const dy = (sy - f.zoom.originY) / (unit * f.zoom.scale);
+        const x = dx * Math.cos(angle) - dy * Math.sin(angle);
+        const y = dx * Math.sin(angle) + dy * Math.cos(angle);
+        expect(seenThroughGlass(x, y), `${w}x${h} corner ${sx},${sy}`).toBe(true);
+      }
     }
   });
   it('is correct at the end without earlier frames', () => {
@@ -223,8 +261,21 @@ describe('cabinFrame timings', () => {
     const full = at(0.86).zoom.scale;
     expect(at(0.72).zoom.scale).toBe(1);
     expect(at(0.79).zoom.scale).toBeCloseTo(1 + (full - 1) * 0.125);
-    expect(full).toBeCloseTo(1.4 * Math.max(390 / (46 * 1.1505), 780 / (80 * 1.1505)));
     expect(at(1).zoom.scale).toBe(full);
+  });
+  it('zooms no further than the window needs to fill the view', () => {
+    // The approved scale: the window 1.4 times the size of the stage. It grows
+    // only where the window sits off-centre and its rounded corners would show.
+    for (const [w, h] of [[390, 780], [1280, 720], [2560, 700]]) {
+      const unit = sceneWidth(w, h) / 1200;
+      const approved = 1.4 * Math.max(w / (46 * unit), h / (80 * unit));
+      const full = cabinFrame(0.86, w, h).zoom.scale;
+      expect(full).toBeGreaterThanOrEqual(approved);
+      expect(full).toBeLessThan(approved * 1.25);
+    }
+    // A wide desktop window needs no more than the approved scale.
+    const unit = sceneWidth(2560, 700) / 1200;
+    expect(cabinFrame(0.86, 2560, 700).zoom.scale).toBeCloseTo(1.4 * (2560 / (46 * unit)));
   });
   it('aims the zoom at the exit window', () => {
     // Scene width 1380.6 on a 390 x 780 stage, so one unit is 1.1505px.
