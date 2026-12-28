@@ -12,6 +12,7 @@ export const ThemePresetSchema = z.enum([
   'aviation-pilot',
   'aviation-supply',
   'aviation-hangar',
+  'aviation-cabin',
 ]);
 
 export const ThemePaletteSchema = z.enum([

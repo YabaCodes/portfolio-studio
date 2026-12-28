@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0",
+  "theme": {
+    "preset": "aviation-cabin",
+    "mode": "light",
+    "accentColor": null,
+    "sectionOrder": [
+      "hero",
+      "metrics",
+      "experience",
+      "competencies",
+      "education",
+      "contact"
+    ]
+  },
+  "seo": {
+    "title": "Selam Girma, Senior Cabin Crew, long-haul (sample profile)",
+    "description": "Sample cabin crew portfolio: a made-up senior crew member, shown as a cabin prepared for departure from lights-up to airborne and a crew-worded career record.",
+    "domain": "",
+    "ogImage": null
+  },
+  "profile": {
+    "name": "Selam Girma",
+    "monogram": "SG",
+    "role": "Senior Cabin Crew, long-haul",
+    "tagline": "Calm cabins, happy passengers.",
+    "location": "Addis Ababa",
+    "avatarUrl": null,
+    "resumeUrl": null,
+    "availability": {
+      "show": true,
+      "label": "Sample profile",
+      "tone": "amber"
+    },
+    "summary": [
+      "Nine years of looking after people at 35,000 feet.",
+      "Senior crew on wide-body long-haul flights, leading the economy cabin and mentoring new joiners through their first months on the line."
+    ]
+  },
+  "metrics": [
+    {
+      "value": "9",
+      "label": "Years flying",
+      "sublabel": "Since 2017"
+    },
+    {
+      "value": "4",
+      "label": "Languages",
+      "sublabel": "Amharic, English, Arabic, French"
+    },
+    {
+      "value": "3",
+      "label": "Aircraft types",
+      "sublabel": "Two wide-body, one narrow-body"
+    },
+    {
+      "value": "42",
+      "label": "Destinations",
+      "sublabel": "Across four continents"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Senior Cabin Crew",
+      "organization": "Abay Air (sample airline)",
+      "location": "Addis Ababa",
+      "period": "2022 – Present",
+      "summary": "Leads the economy cabin on wide-body long-haul flights, briefing and supervising a team of six.",
+      "highlights": [
+        "Mentors new joiners through their first months on the line."
+      ],
+      "tags": [
+        "Long-haul",
+        "Cabin leadership",
+        "Crew briefing"
+      ]
+    },
+    {
+      "role": "Cabin Crew",
+      "organization": "Abay Air (sample airline)",
+      "location": "Addis Ababa",
+      "period": "2019 – 2022",
+      "summary": "Business class service on medium and long-haul routes, with consistently high passenger feedback.",
+      "highlights": [],
+      "tags": [
+        "Business class",
+        "Premium service"
+      ]
+    },
+    {
+      "role": "Cabin Crew",
+      "organization": "Rift Valley Airways (sample airline)",
+      "location": "Addis Ababa",
+      "period": "2017 – 2019",
+      "summary": "Regional and medium-haul flying after initial safety and service training.",
+      "highlights": [],
+      "tags": [
+        "Regional",
+        "Medium-haul"
+      ]
+    }
+  ],
+  "projects": [],
+  "competencies": [
+    {
+      "group": "Safety and first aid",
+      "items": [
+        "Safety and emergency procedures",
+        "Aviation first aid",
+        "Dangerous goods awareness"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "Amharic",
+        "English",
+        "Arabic",
+        "French"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Cabin Crew Initial Training Certificate",
+      "institution": "Highland Aviation Academy (sample school)",
+      "period": "2016 – 2017",
+      "gpa": null,
+      "focus": "Safety and emergency procedures, first aid and passenger service.",
+      "coursework": []
+    }
+  ],
+  "contact": {
+    "heading": "Get in touch",
+    "note": "Sample profile. Selam Girma is made up, and every figure on this page is invented.",
+    "email": "selam@example.com",
+    "calendarUrl": null,
+    "formEndpoint": null,
+    "links": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://example.com/in/sample-profile"
+      },
+      {
+        "platform": "phone",
+        "label": "Phone",
+        "url": "https://example.com/call"
+      }
+    ]
+  }
+}

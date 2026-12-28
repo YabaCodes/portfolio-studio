@@ -18,6 +18,7 @@
     "dev:pilot": "CLIENT=_demo-pilot astro dev",
     "dev:supply": "CLIENT=_demo-supply astro dev",
     "dev:technician": "CLIENT=_demo-technician astro dev",
+    "dev:cabin": "CLIENT=_demo-cabin astro dev",
     "build": "node scripts/validate-client.mjs && astro build",
     "build:showcase": "CLIENT=_showcase astro build",
     "preview": "astro preview",
