@@ -1,8 +1,8 @@
 # Aviation theme family: design
 
-Date: 2026-12-27 (revised three times the same day after Yaba's reviews; the cargo loading scene was replaced by the supply chain scene, and the technician scene was specified from its prototype)
+Date: 2026-12-27 (revised three times the same day after Yaba's reviews; the cargo loading scene was replaced by the supply chain scene, the technician scene was specified from its prototype, and on 2026-12-28 the cabin scene was specified from its prototype)
 Status: approved to build by Yaba on 2026-12-27. Build plan for step 1: `docs/superpowers/plans/2026-12-27-aviation-foundation-pilot.md`
-Prototypes: `docs/superpowers/prototypes/aviation-pilot-liftoff.html` (pilot scene) and `docs/superpowers/prototypes/aviation-supply-part-journey.html` (supply chain scene) and `docs/superpowers/prototypes/aviation-hangar-check.html` (technician scene), all approved as directions
+Prototypes: `docs/superpowers/prototypes/aviation-pilot-liftoff.html` (pilot scene) and `docs/superpowers/prototypes/aviation-supply-part-journey.html` (supply chain scene) and `docs/superpowers/prototypes/aviation-hangar-check.html` (technician scene) and `docs/superpowers/prototypes/aviation-cabin-departure.html` (cabin crew scene), all approved as directions
 
 ## 1. Intent
 
@@ -88,7 +88,7 @@ Kept as **one repo**. Doctors and aviation share the engine (profile format, che
 | `aviation-pilot` | Pilots | Boarding pass | Gate before dawn, take-off roll, rotation, climb through cloud, cruise | Cloud deck |
 | `aviation-supply` | Supply chain, logistics, procurement | Parts order | Aircraft grounded in a hangar at night with a "part required" marker on its engine; the view lifts to a dotted globe where the part travels from a supplier through two hubs to the home airport while a wider network of routes lights up and a clock counts down; the part arrives by cart and is fitted; the aircraft rolls out of the hangar at dawn and flies | Cloud deck |
 | `aviation-hangar` | Technicians, maintenance engineers | Task card | Dark hangar at the start of a shift, lamps come on one by one, the view walks along the aircraft while four open panels are inspected and closed, a "released to service" stamp lands signed with the person's name, a tug tows the aircraft out into the dawn | Cloud deck |
-| `aviation-cabin` | Cabin crew | Crew ID badge | Dim cabin looking down the aisle, cabin lighting comes up, window shades rise row by row onto dawn, the view moves to a window and out into the sky | Sky |
+| `aviation-cabin` | Cabin crew | Crew ID | Dark empty cabin seen from the side, cabin lighting comes up, the view walks up the aisle as passengers board, bins close and window shades rise onto the dawn, the front door is armed, the cabin tilts for take-off and the view pushes through a window into the sky | Cloud deck |
 
 The pilot scene is specified by the approved prototype, frame by frame:
 
@@ -128,7 +128,19 @@ The technician scene is specified by its approved prototype. It reuses the hanga
 
 The four inspection areas, the stamp wording and the task card layout are plausible but generic. They should be checked with a working technician before this theme is sold.
 
-The cabin scene is specified here only as a concept. **It gets its own throwaway prototype, and Yaba approves it, before it is built into the repo.** The cabin interior is the hardest to draw well in code, so its prototype carries the most risk.
+The cabin crew scene is specified by its approved prototype:
+
+| Scroll | Tracker step | What happens |
+|---|---|---|
+| 0 to 10% | Pre-flight | Dark, empty cabin with closed shades, crew ID card, hint to scroll |
+| 10 to 24% | Cabin ready | The lighting strip comes on row by row and the darkness lifts |
+| 24 to 64% | Boarding | The view moves towards the front. A wave runs ahead of it: in each row a passenger appears, then the overhead bin closes, then the window shade rises onto the dawn. A counter runs from 0/17 to 17/17 rows. At the front door the lever swings over |
+| 64 to 70% | Doors armed | The door label changes from "Disarmed" to "Armed" and the seatbelt signs light |
+| 70 to 100% | Airborne | The cabin tilts nose-up, clouds pass the windows, the view pushes through the last window into daylight, and the tagline is the headline above a cloud deck |
+
+The cabin is drawn from the side, like the aircraft in the other three scenes, and not looking down the aisle as first planned: a perspective view is what code draws worst. The windows are real openings, so the sky behind the cabin shows through them.
+
+The push through the window, and the simple shapes used for seats and passengers, are the parts most in need of polish. Crew wording (the step names, "arm doors") should be checked with working cabin crew before this theme is sold.
 
 ### 7.3 Career log (shared)
 
@@ -152,7 +164,7 @@ Blocks follow `theme.sectionOrder`; a block left out of that list is not shown. 
 | Card corner label | `profile.location` |
 | Closing headline and line of each scene | `profile.tagline`, first paragraph of `profile.summary` |
 | Readouts and phase labels inside a scene | Fixed by the theme. They are scenery and identical for everyone |
-| Waypoint labels | Generated: a prefix per preset (`WPT` for pilots, `LEG` for supply chain, `TASK` for technicians) and `01` for the oldest role, counting up |
+| Waypoint labels | Generated: a prefix per preset (`WPT` for pilots, `LEG` for supply chain, `TASK` for technicians, `DUTY` for cabin crew) and `01` for the oldest role, counting up |
 | Home airport label on the supply chain globe | `profile.location` |
 | Signature on the technician scene's release stamp | `profile.name` |
 
@@ -183,7 +195,7 @@ Each step is its own pull request and ends with Yaba looking at it on his phone.
 1. Shared foundation and `aviation-pilot` (already prototyped).
 2. `aviation-supply` (prototype approved). Sister's site follows when her details arrive.
 3. `aviation-hangar` (prototype approved).
-4. `aviation-cabin` prototype, approval, build.
+4. `aviation-cabin` (prototype approved).
 5. Pitch kit: the aviation showcase live on a link, with all four demos.
 
 ### 7.9 How we know it works
