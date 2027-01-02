@@ -1,75 +1,28 @@
 ---
-// The pilot scene's aircraft, and nothing else, so richer artwork can replace
-// it later. Contract with PilotScene: the 600 by 152 box with the wheels on the
-// bottom edge, `[data-gear]` (fades as the gear retracts) and
-// `[data-silhouette]` (fades as dawn lights the airframe).
+import jet from './jet.webp';
 ---
-
-<svg viewBox="0 0 600 152" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="av-pilot-body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fbfcff"></stop>
-      <stop offset=".55" stop-color="#d9deea"></stop>
-      <stop offset="1" stop-color="#8e97ae"></stop>
-    </linearGradient>
-    <path id="av-pilot-fus" d="M36 80C36 67 66 60 108 60L468 60C518 60 560 70 588 85C560 97 520 101 468 101L120 101C80 101 46 93 36 80Z"></path>
-    <path id="av-pilot-fin" d="M58 64L26 8L66 8L138 60Z"></path>
-    <path id="av-pilot-stab" d="M52 79L12 70L30 67L100 77Z"></path>
-    <path id="av-pilot-wing" d="M318 93L226 129L254 129L382 97Z"></path>
-    <rect id="av-pilot-eng" x="292" y="103" width="56" height="19" rx="9"></rect>
-  </defs>
-  <g data-gear stroke="#2a3045" stroke-width="4" fill="#11141f">
-    <path d="M312 100V138M500 98V140" fill="none"></path>
-    <circle cx="303" cy="143" r="8.5"></circle>
-    <circle cx="321" cy="143" r="8.5"></circle>
-    <circle cx="500" cy="145" r="6.5"></circle>
-  </g>
-  <g>
-    <use href="#av-pilot-fin" fill="#16224d"></use>
-    <path class="stripe" d="M41 34L84 34L104 48L49 48Z"></path>
-    <use href="#av-pilot-stab" fill="#aab2c6"></use>
-    <use href="#av-pilot-fus" fill="url(#av-pilot-body)"></use>
-    <path d="M130 75H486" stroke="#1b2540" stroke-width="5" stroke-dasharray="5 8" fill="none"></path>
-    <path d="M527 70L552 72L562 79L530 79Z" fill="#1b2540"></path>
-    <path d="M60 88H560" stroke="#16224d" stroke-width="2.5" fill="none" opacity=".7"></path>
-    <use href="#av-pilot-wing" fill="#8a93aa"></use>
-    <use href="#av-pilot-eng" fill="#e3e7f0"></use>
-    <rect x="336" y="104" width="12" height="17" rx="6" fill="#1b2540"></rect>
-  </g>
-  <g data-silhouette fill="#04060c">
-    <use href="#av-pilot-fin"></use>
-    <use href="#av-pilot-stab"></use>
-    <use href="#av-pilot-fus"></use>
-    <use href="#av-pilot-wing"></use>
-    <use href="#av-pilot-eng"></use>
-    <path d="M108 60L468 60C518 60 560 70 588 85" fill="none" stroke="#ffc680" stroke-width="1.6" opacity=".8"></path>
-    <path d="M527 70L552 72L562 79L530 79Z" fill="#ffd9a0" opacity=".55"></path>
-  </g>
-  <circle class="beacon" cx="300" cy="58" r="3.2" fill="#ff4a3d"></circle>
-</svg>
-
+<div class="airframe" aria-hidden="true">
+  <div class="gear" data-gear>
+    <i class="main"></i><i class="nose"></i>
+  </div>
+  <img src={jet.src} alt="" width={jet.width} height={jet.height} fetchpriority="high" />
+  <div class="shade" data-silhouette style={`mask-image:url(${jet.src})`}></div>
+</div>
 <style>
-  svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
+  .airframe { position: relative; padding-bottom: 3%; }
+  img { position: relative; width: 100%; display: block; }
+  .shade {
+    position: absolute; inset: 0 0 auto; aspect-ratio: 3;
+    background: linear-gradient(transparent 45%, #04121f9c);
+    mask-size: contain;
   }
-  .stripe {
-    fill: var(--theme-accent);
+  .gear { position: absolute; inset: 0; transform-origin: 50% 76%; }
+  i { position: absolute; bottom: 3%; width: .7%; height: 22%; background: #202833; }
+  i::after {
+    content: ''; position: absolute; bottom: -12%; left: -120%;
+    width: 340%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(#8d9296 12%, #252730 23%, #070c15 65%);
   }
-  /* The beacon only flashes while the scene is playing. */
-  :global(.is-live) .beacon {
-    animation: av-pilot-beacon 1.4s steps(1) infinite;
-  }
-  @keyframes av-pilot-beacon {
-    0%,
-    12% {
-      opacity: 1;
-    }
-    13%,
-    100% {
-      opacity: 0;
-    }
-  }
+  .main { left: 46%; }
+  .nose { left: 89%; }
 </style>

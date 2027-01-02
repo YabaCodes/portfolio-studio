@@ -33,6 +33,7 @@ const size = headlineSize(headline);
     <div class="layer sky day" data-el="day"></div>
     <canvas class="stars" data-el="stars" aria-hidden="true"></canvas>
     <div class="clouds far" data-el="farCloud"></div>
+    <div class="panorama" data-el="panorama"></div>
     <div class="ground" data-el="ground">
       <div class="lights" data-el="lights"></div>
       <div class="dashes" data-el="dashes"></div>
@@ -95,6 +96,7 @@ const size = headlineSize(headline);
     if (stars) drawStars(stars, 7);
 
     const el = {
+      panorama: style('panorama'),
       dawn: style('dawn'),
       day: style('day'),
       stars: style('stars'),
@@ -117,7 +119,7 @@ const size = headlineSize(headline);
     const groundSpeed = part('gs');
     const altitude = part('alt');
 
-    function apply(f: PilotFrame) {
+    function apply(f: PilotFrame, progress: number) {
       const set = (target: CSSStyleDeclaration | undefined, property: string, value: string | number) => {
         target?.setProperty(property, String(value));
       };
@@ -126,6 +128,11 @@ const size = headlineSize(headline);
       set(el.pass, 'opacity', 1 - f.passOut);
       set(el.hint, 'opacity', f.hintOpacity);
       set(el.hud, 'opacity', f.hudOpacity);
+      // The terminal drifts more slowly than the runway in the foreground.
+      const roll = Math.max(0, Math.min(1, (progress - 0.1) / 0.55));
+      set(el.panorama, 'transform', `translate3d(${-14 * roll * roll}%, ${f.groundY}px, 0)`);
+      set(el.panorama, 'opacity', 1 - f.day);
+      set(el.gear, 'transform', `scaleY(${f.gear})`);
       // Runway
       set(el.lights, 'transform', `translate3d(${f.lightsX}px, 0, 0)`);
       set(el.dashes, 'transform', `translate3d(${f.dashesX}px, 0, 0)`);
@@ -144,7 +151,8 @@ const size = headlineSize(headline);
       set(el.deck, 'opacity', f.deckVisible ? 1 : 0);
       set(el.deck, 'transform', `translate3d(${f.deckX}%, ${f.deckY}%, 0)`);
       // Aircraft
-      set(el.plane, 'transform', `translate(${f.plane.x}%, ${f.plane.y}px) rotate(${f.plane.pitch}deg) scale(${f.plane.scale})`);
+      const lift = f.groundY * 0.23;
+      set(el.plane, 'transform', `translate(${f.plane.x}%, ${f.plane.y - lift}px) rotate(${f.plane.pitch}deg) scale(${f.plane.scale})`);
       set(el.gear, 'opacity', f.gear);
       set(el.silhouette, 'opacity', f.silhouette);
       // Readouts
@@ -168,7 +176,7 @@ const size = headlineSize(headline);
     }
 
     playScene(track, stage, {
-      render: (progress) => apply(pilotFrame(progress, stage.offsetHeight, stage.offsetWidth > 800)),
+      render: (progress) => apply(pilotFrame(progress, stage.offsetHeight, stage.offsetWidth > 800), progress),
       reset,
     });
   }
@@ -193,7 +201,7 @@ const size = headlineSize(headline);
 
   /* Live: the track is the scroll distance and the stage pins inside it. */
   .track.is-live {
-    height: 520vh;
+    height: 410vh;
   }
   .track.is-live .stage {
     position: sticky;
@@ -207,6 +215,11 @@ const size = headlineSize(headline);
     position: absolute;
     inset: 0;
   }
+  .panorama {
+    position: absolute;
+    inset: 0 -20% 0 0;
+    background: linear-gradient(transparent 76%, #051322d9), url('./runway.webp') center bottom / cover;
+  }
   .sky.night {
     background: linear-gradient(#060918 0%, #111a3d 48%, #3b2b52 64%, #b9653a 71%, #ffb86b 73%);
   }
@@ -215,7 +228,7 @@ const size = headlineSize(headline);
     opacity: 0;
   }
   .sky.day {
-    background: linear-gradient(#0b3fb0 0%, #2c6fe6 50%, #9cc7ff 100%);
+    background: linear-gradient(#00132866, transparent 60%), url('./cruise.webp') center / cover;
     opacity: 0;
   }
   .stars {
@@ -229,9 +242,9 @@ const size = headlineSize(headline);
     position: absolute;
     left: 0;
     right: 0;
-    top: 70%;
+    top: 83%;
     height: 100%;
-    background: linear-gradient(#0b0d14, #05060a 40%);
+    background: linear-gradient(transparent, #02111d 20%);
     border-top: 1px solid rgba(255, 190, 110, 0.55);
     will-change: transform;
   }
@@ -249,7 +262,7 @@ const size = headlineSize(headline);
       repeat-x;
   }
   .dashes {
-    top: 17%;
+    top: 10%;
     height: 4px;
     opacity: 0.55;
     background: repeating-linear-gradient(90deg, #e9ecf5 0 64px, transparent 64px 160px);
@@ -277,15 +290,10 @@ const size = headlineSize(headline);
     left: -10%;
     width: 120%;
     bottom: 0;
-    height: 40%;
+    height: 37%;
     opacity: 0;
     will-change: transform;
-    background:
-      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 2% 34%/30% 44% no-repeat,
-      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 30% 22%/34% 50% no-repeat,
-      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 62% 36%/32% 44% no-repeat,
-      radial-gradient(closest-side, var(--paper) 50%, rgba(244, 246, 251, 0)) 96% 24%/34% 50% no-repeat,
-      linear-gradient(rgba(244, 246, 251, 0) 28%, var(--paper) 52%);
+    background: linear-gradient(transparent, var(--paper) 22%);
   }
   .whiteout {
     background: var(--paper);
@@ -295,8 +303,8 @@ const size = headlineSize(headline);
   .plane {
     position: absolute;
     left: 50%;
-    bottom: calc(30% - 5px);
-    width: min(128vw, 960px);
+    bottom: 14%;
+    width: min(84vw, 84svh, 920px);
     transform: translate(-56%, 0);
     transform-origin: 50% 96%;
     will-change: transform;
@@ -313,6 +321,10 @@ const size = headlineSize(headline);
     padding: 18px max(16px, 4vw);
     opacity: 0;
     color: #fff;
+  }
+  .hud {
+    background: linear-gradient(#001321a8, transparent);
+    padding-block: 28px;
   }
   .phase::before {
     content: '';
@@ -360,8 +372,8 @@ const size = headlineSize(headline);
   .pass {
     position: absolute;
     left: max(16px, 6vw);
-    top: 11%;
-    width: min(430px, calc(100% - 32px));
+    top: 5%;
+    width: min(430px, 88vw);
     will-change: transform;
   }
 
@@ -389,7 +401,7 @@ const size = headlineSize(headline);
     position: absolute;
     left: max(16px, 6vw);
     right: max(16px, 6vw);
-    top: 68%;
+    top: 71%;
     margin: 0;
     max-width: 58ch;
     color: var(--ink);
